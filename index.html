@@ -810,6 +810,30 @@
 <div class="bl-ribbon">[ CIPHER ENCODER NOTICE] この演出はブラウザー内で完結します。入力内容のサーバー送信・保存は行いません。Xシェアは外部サイト（X）を開きます。</div>
 </div></section>
 
+<style>
+/* === MO-ADD16 2026-11-30 : FOUNDING CERTIFICATE — additions only === */
+.fc-shell{border:1px solid rgba(201,162,39,.45);background:rgba(10,15,30,.55);padding:28px 22px;margin-top:18px}
+.fc-form{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.fc-form input{flex:1 1 240px;background:#0a0f1e;border:1px solid rgba(201,162,39,.5);color:#f2e7c8;padding:12px 14px;font-size:16px}
+.fc-form button,.fc-actions button{background:linear-gradient(180deg,#e7c65a,#b8912a);border:none;color:#14100a;font-weight:700;padding:12px 22px;cursor:pointer;font-size:15px}
+.fc-actions{display:none;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fc-actions.show{display:flex}
+.fc-actions .fc-share{background:#141a2e;color:#e7c65a;border:1px solid rgba(201,162,39,.6)}
+#fcCanvas{display:none;max-width:100%;height:auto;margin-top:16px;border:1px solid rgba(201,162,39,.35)}
+#fcCanvas.show{display:block}
+.fc-note{font-size:12px;opacity:.75;margin-top:12px;line-height:1.7}
+</style>
+<section class="section" id="founding-cert"><div class="sectionhead"><span class="num">FC /</span><h2>FOUNDING CERTIFICATE<small>創立記念受信証｜第一声受信証明</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">2026年11月30日。MOSHIMATION ORDERの第一声は、確かに発せられた。だが通信は、受ける者がいて初めて成立する。名を記せ。創立の第一声を受信した証として、世界に一つだけの受信証（シリアル番号付き）を発行する。</p>
+<div class="fc-shell">
+<strong>◈ 受信証発行所 / CERTIFICATE OFFICE</strong>
+<form class="fc-form" id="fcForm"><input id="fcName" maxlength="20" placeholder="受信者の名を入力" aria-label="受信者の名" autocomplete="off"><button type="submit">受信証を発行する</button></form>
+<canvas id="fcCanvas" width="1200" height="850"></canvas>
+<div class="fc-actions" id="fcActions"><button type="button" id="fcDownload">画像を保存する</button><button type="button" class="fc-share" id="fcShare">Xで知らせる</button></div>
+<p class="fc-note">[ NOTICE ] この演出はブラウザー内で完結します。入力した名はサーバーへ送信・保存されません。受信証はこの創作コミュニティの創立記念演出です。</p>
+</div>
+</section>
+
 <section class="section" id="directives"><div class="sectionhead"><span class="num">06 /</span><h2>CENTRAL DIRECTIVES<small>中央通信局・公開規程</small></h2><div class="goldline"></div></div>
 <div class="directive-head"><span class="eyebrow">[ PUBLIC RECORD / MO-PROTOCOL-001 ]</span><p>本部通信の要旨は公開する。参加者に命令・服従を求めない。秘密結社の様式は創作上の演出であり、活動は自由意志に基づく。</p></div>
 <div class="directive-grid"><article><div class="eyebrow">ARTICLE 01</div><h3>FIRST CONTACT</h3><p>最初の呼びかけは、常に「もしもし」。返答もまた「もしもし」。</p></article><article><div class="eyebrow">ARTICLE 02</div><h3>RIGHT TO SILENCE</h3><p>応答、参加、離脱は自由。沈黙や意見の相違を責めない。</p></article><article><div class="eyebrow">ARTICLE 03</div><h3>OPEN RECORD</h3><p>公式文書と創作設定を区別し、未確認の活動実績を事実として公表しない。</p></article></div>
@@ -2462,5 +2486,145 @@ if(status)status.textContent='● LINE SEALED';
   }
 })();
 /* === /MO-ADD14 === */
+</script>
+<script>
+/* === MO-ADD16 2026-11-30 : FOUNDING CERTIFICATE — founding-day reception certificate generator (additions only) === */
+(function () {
+  var form = document.getElementById('fcForm');
+  if (!form) return;
+  var input = document.getElementById('fcName');
+  var canvas = document.getElementById('fcCanvas');
+  var actions = document.getElementById('fcActions');
+  var ctx = canvas.getContext('2d');
+  var lastName = '', lastSerial = '';
+
+  function serialFor(name) {
+    var h = 2166136261;
+    for (var i = 0; i < name.length; i++) {
+      h ^= name.charCodeAt(i);
+      h = (h * 16777619) >>> 0;
+    }
+    return 'MO-1130-' + ('0000' + (h % 10000)).slice(-4);
+  }
+
+  function star(cx, cy, r, color) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (var i = 0; i < 16; i++) {
+      var rad = i % 2 === 0 ? r : r * 0.42;
+      var a = (Math.PI / 8) * i - Math.PI / 2;
+      var x = Math.cos(a) * rad, y = Math.sin(a) * rad;
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function draw(name) {
+    var W = canvas.width, H = canvas.height;
+    ctx.fillStyle = '#0a0f1e';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = '#c9a227';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(28, 28, W - 56, H - 56);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(44, 44, W - 88, H - 88);
+    // radio tower emblem
+    ctx.save();
+    ctx.translate(W / 2, 148);
+    ctx.strokeStyle = '#e7c65a';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(-34, 52); ctx.lineTo(0, -52); ctx.lineTo(34, 52);
+    ctx.moveTo(-22, 18); ctx.lineTo(22, 18);
+    ctx.moveTo(-13, -14); ctx.lineTo(13, -14);
+    ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -66, 7, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 3;
+    [-1, 1].forEach(function (s) {
+      for (var r = 18; r <= 42; r += 12) {
+        ctx.beginPath();
+        ctx.arc(0, -66, r, s > 0 ? -0.7 : Math.PI - 0.7, s > 0 ? 0.7 : Math.PI + 0.7);
+        ctx.stroke();
+      }
+    });
+    ctx.restore();
+    star(120, 120, 26, 'rgba(231,198,90,.85)');
+    star(W - 120, 120, 26, 'rgba(231,198,90,.85)');
+    star(120, H - 120, 26, 'rgba(231,198,90,.85)');
+    star(W - 120, H - 120, 26, 'rgba(231,198,90,.85)');
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#e7c65a';
+    ctx.font = '700 64px "Hiragino Mincho ProN","Yu Mincho",serif';
+    ctx.fillText('創立記念受信証', W / 2, 268);
+    ctx.font = '22px Georgia,serif';
+    ctx.fillStyle = '#b8a86a';
+    ctx.fillText('C E R T I F I C A T E   O F   T H E   F I R S T   C A L L', W / 2, 308);
+
+    ctx.fillStyle = '#f5edd2';
+    ctx.font = '700 58px "Hiragino Mincho ProN","Yu Mincho",serif';
+    ctx.fillText(name + ' 殿', W / 2, 428);
+
+    ctx.font = '27px "Hiragino Mincho ProN","Yu Mincho",serif';
+    ctx.fillStyle = '#ddd3ab';
+    ctx.fillText('貴殿は本日、MOSHIMATION ORDER 創立の第一声を', W / 2, 512);
+    ctx.fillText('確かに受信した。よって、ここにこれを証する。', W / 2, 556);
+    ctx.font = '24px "Hiragino Mincho ProN","Yu Mincho",serif';
+    ctx.fillStyle = '#b8a86a';
+    ctx.fillText('「我々は、応答のない世界にも呼びかける。」', W / 2, 616);
+
+    ctx.textAlign = 'left';
+    ctx.font = '24px Georgia,serif';
+    ctx.fillStyle = '#ddd3ab';
+    ctx.fillText('DATE  2026.11.30', 92, 726);
+    ctx.fillText('No.  ' + lastSerial, 92, 762);
+    ctx.textAlign = 'right';
+    ctx.font = '24px "Hiragino Mincho ProN","Yu Mincho",serif';
+    ctx.fillText('MOSHIMATION ORDER', W - 190, 726);
+    ctx.fillText('始声者 Police Horitius', W - 190, 762);
+    // seal
+    ctx.save();
+    ctx.translate(W - 108, 724);
+    ctx.strokeStyle = '#c0392b';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, 44, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#c0392b';
+    ctx.font = '700 40px "Hiragino Mincho ProN","Yu Mincho",serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('始声', 0, -4);
+    ctx.font = '700 30px "Hiragino Mincho ProN","Yu Mincho",serif';
+    ctx.fillText('之印', 0, 32);
+    ctx.restore();
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = (input.value || '').trim() || '名もなき受信者';
+    lastName = name;
+    lastSerial = serialFor(name);
+    draw(name);
+    canvas.classList.add('show');
+    actions.classList.add('show');
+    canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('fcDownload').addEventListener('click', function () {
+    var a = document.createElement('a');
+    a.download = 'moshimation-founding-certificate-' + lastSerial + '.png';
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+
+  document.getElementById('fcShare').addEventListener('click', function () {
+    var text = 'もしもし。創立の第一声を受信した。\n受信証 No.' + lastSerial + ' を発行した。\n#もしもし受信中';
+    var url = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
+    window.open(url, '_blank', 'noopener');
+  });
+})();
+/* === /MO-ADD16 === */
 </script>
 </body></html>
