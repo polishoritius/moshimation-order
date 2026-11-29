@@ -307,6 +307,11 @@
 #daily-cipher .bl-body{min-height:0}
 .dc-cipher{font:700 clamp(19px,3.4vw,27px) 'Noto Serif JP',serif;letter-spacing:.32em;line-height:2;color:#f1d39c;border:1px solid #5b4c31;background:#060707;padding:20px 22px;margin:12px 0 4px;word-break:break-all}
 #daily-cipher .bl-data strong{color:#f1d39c;font-size:17px;letter-spacing:.14em}
+/* === MO-ADD12 2026-11-29 : CIPHER ENCODER (additions only) === */
+#ceApp{margin-top:26px}
+.ce-offset{background:#060707;color:#f1d39c;border:1px solid #5b4c31;font:600 14px 'Space Mono',monospace;padding:4px 8px;letter-spacing:.1em}
+.ce-special{border:1px dashed #846b3a;color:#edd08f;font-size:13px;line-height:2;padding:12px 16px;margin-top:14px}
+/* === /MO-ADD12 CSS === */
 /* === MO-ADD8 2026-11-27 : MORSE TRANSMITTER (additions only) === */
 #morse-transmitter .bl-body{min-height:0}
 .mt-codes{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 6px}
@@ -750,6 +755,20 @@
 </div>
 </div>
 <div class="bl-ribbon">[ DAILY CIPHER NOTICE] この演出はブラウザー内で完結します。入力内容のサーバー送信・保存は行いません。出題は日本時間の日付で切り替わります。</div>
+</div>
+<div class="bl-shell" id="ceApp">
+<div class="bl-top"><strong>◈ CIPHER ENCODER / MO-CE</strong><span class="bl-status" id="ceStatus">● ENCODER READY</span></div>
+<div class="bl-stage" id="ceStage">REVERSE CHANNEL — 復号の次は、暗号化だ。</div>
+<div class="bl-body">
+<p class="bl-copy">自分の言葉を、カタカナの置換式暗号に変換する送信装置。ひらがなはカタカナに直してから暗号化する。漢字・英数字・記号はそのまま残る。オフセットは復号する相手と共有せよ。</p>
+<form class="bl-inputrow" id="ceForm"><input id="ceInput" maxlength="60" placeholder="暗号にしたい文を入力（例：モシモシ）" aria-label="暗号化する文" autocomplete="off"><button type="submit">ENCODE</button></form>
+<div class="bl-freqrow"><span>FREQUENCY OFFSET — <select id="ceOffset" class="ce-offset" aria-label="周波数オフセット"></select></span><span class="bl-dec">ENCRYPTION: KANA SHIFT CIPHER</span></div>
+<p class="dc-cipher" id="ceOutput">―― AWAITING SIGNAL ――</p>
+<p class="bl-feedback" id="ceFeedback" role="status" aria-live="polite"></p>
+<div class="bl-controls"><button type="button" id="ceCopy" class="secondary">暗号文をコピー</button><a href="#" id="ceShare" class="bl-share" target="_blank" rel="noopener">Xでシェア</a></div>
+<p class="ce-special bl-hidden" id="ceSpecial">FOUNDING DAY — 創立の日。あなたの「第一声」を暗号にして、回線の向こうへ送れ。応答は、義務ではない。</p>
+</div>
+<div class="bl-ribbon">[ CIPHER ENCODER NOTICE] この演出はブラウザー内で完結します。入力内容のサーバー送信・保存は行いません。Xシェアは外部サイト（X）を開きます。</div>
 </div></section>
 
 <section class="section" id="directives"><div class="sectionhead"><span class="num">06 /</span><h2>CENTRAL DIRECTIVES<small>中央通信局・公開規程</small></h2><div class="goldline"></div></div>
@@ -1733,6 +1752,90 @@ if(status)status.textContent='● LINE SEALED';
   });
 })();
 /* === /MO-ADD6 === */
+</script>
+<script>
+/* === MO-ADD12 2026-11-29 : CIPHER ENCODER — reverse of DAILY CIPHER, same kana-shift (additions only) === */
+(function () {
+  'use strict';
+  var input = document.getElementById('ceInput');
+  if (!input) return;
+  var form = document.getElementById('ceForm');
+  var offsetSel = document.getElementById('ceOffset');
+  var output = document.getElementById('ceOutput');
+  var feedback = document.getElementById('ceFeedback');
+  var copyBtn = document.getElementById('ceCopy');
+  var shareA = document.getElementById('ceShare');
+  var statusEl = document.getElementById('ceStatus');
+  var stageEl = document.getElementById('ceStage');
+  var specialEl = document.getElementById('ceSpecial');
+
+  var KANA = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+  function shiftText(text, n) {
+    var out = '', i, idx, j;
+    for (i = 0; i < text.length; i++) {
+      idx = KANA.indexOf(text.charAt(i));
+      if (idx < 0) { out += text.charAt(i); continue; }
+      j = (idx + n) % KANA.length; if (j < 0) j += KANA.length;
+      out += KANA.charAt(j);
+    }
+    return out;
+  }
+  function toKatakana(s) {
+    return (s || '').replace(/[ぁ-ん]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); });
+  }
+
+  var i, opt;
+  for (i = 1; i <= 25; i++) {
+    opt = document.createElement('option');
+    opt.value = i; opt.textContent = '+' + i;
+    if (i === 11) opt.selected = true;
+    offsetSel.appendChild(opt);
+  }
+
+  var cipher = '';
+  function encode() {
+    var raw = input.value;
+    if (!raw) {
+      cipher = '';
+      output.textContent = '―― AWAITING SIGNAL ――';
+      shareA.setAttribute('href', '#');
+      return;
+    }
+    cipher = shiftText(toKatakana(raw), parseInt(offsetSel.value, 10));
+    output.textContent = cipher;
+    shareA.setAttribute('href', 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(cipher + ' #もしもし受信中'));
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); encode(); if (cipher) feedback.textContent = 'ENCODED — オフセット +' + offsetSel.value + ' で暗号化した。'; });
+  input.addEventListener('input', encode);
+  offsetSel.addEventListener('change', encode);
+
+  copyBtn.addEventListener('click', function () {
+    if (!cipher) { feedback.textContent = 'コピーする暗号文がまだない。まず文を入力せよ。'; return; }
+    function done() { feedback.textContent = '暗号文をコピーした。オフセット +' + offsetSel.value + ' を相手に伝えよ。'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(cipher).then(done, function () { feedback.textContent = 'コピーに失敗した。暗号文を長押し／選択してコピーせよ。'; });
+    } else {
+      feedback.textContent = 'このブラウザーでは自動コピーに未対応。暗号文を選択してコピーせよ。';
+    }
+  });
+  shareA.addEventListener('click', function (e) {
+    if (!cipher) { e.preventDefault(); feedback.textContent = 'シェアする暗号文がまだない。まず文を入力せよ。'; }
+  });
+
+  /* FOUNDING DAY hook: 2026-11-30 (JST) */
+  var now = new Date();
+  var jst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+  function p(n) { return (n < 10 ? '0' : '') + n; }
+  var key = jst.getFullYear() + '-' + p(jst.getMonth() + 1) + '-' + p(jst.getDate());
+  var m = /[?&]date=(\d{4}-\d{2}-\d{2})/.exec(window.location.search || '');
+  if (m) key = m[1];
+  if (key === '2026-11-30') {
+    statusEl.textContent = '● FOUNDING DAY';
+    stageEl.textContent = 'FOUNDING DAY SPECIAL — 創立の日、あなたの第一声を暗号にせよ。';
+    specialEl.classList.remove('bl-hidden');
+  }
+})();
+/* === /MO-ADD12 === */
 </script>
 <script>
 /* === MO-ADD8 2026-11-27 : MORSE TRANSMITTER — manual morse key, replies, local record (additions only) === */
