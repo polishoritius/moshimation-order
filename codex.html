@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOSHIMATION CODEX — モシメーション通信聖典</title>
+<style>
+:root{
+  --bg:#070809; --gold:#d4ae64; --light:#f3e5c4;
+  --dim:#9a8a68; --line:#3a3222; --panel:#0d0e10;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--light);
+  font-family:"Hiragino Mincho ProN","Hiragino Mincho Pro","Yu Mincho","YuMincho","Noto Serif JP",serif;
+  line-height:1.95; letter-spacing:.02em;
+}
+a{color:var(--gold); text-decoration:none}
+a:hover{text-decoration:underline}
+.cover{
+  text-align:center; padding:4.5rem 1.5rem 3rem;
+  border-bottom:1px solid var(--line);
+}
+.cover .emblem{
+  width:230px; max-width:60vw; height:auto;
+  margin:1rem auto 1.5rem; display:block;
+}
+.cover .draft{
+  display:inline-block; border:1px solid var(--gold); color:var(--gold);
+  padding:.15em 1em; letter-spacing:.35em; font-size:.8rem; margin-bottom:1.5rem;
+}
+.cover h1{
+  font-size:2.1rem; letter-spacing:.28em; margin:.4em 0 .2em; color:var(--light);
+  font-weight:600; text-indent:.28em;
+}
+.cover .subtitle{font-size:1.15rem; letter-spacing:.4em; color:var(--gold); margin:.2em 0; text-indent:.4em}
+.cover .subtitle-en{font-size:.85rem; letter-spacing:.32em; color:var(--dim); margin:.2em 0 1.6em; text-indent:.32em}
+.cover .creed{font-size:1.05rem; margin:1.2em auto; max-width:34em}
+.cover .fiction{
+  max-width:36em; margin:1.6em auto 0; color:var(--dim); font-size:.88rem;
+  border:1px solid var(--line); padding:.9em 1.2em; background:var(--panel);
+}
+.cover .to-toc{margin-top:1.8em; letter-spacing:.2em}
+main{max-width:44em; margin:0 auto; padding:0 1.4rem 4rem}
+.toc{padding:2.6rem 0 1rem; border-bottom:1px solid var(--line)}
+.toc h2{letter-spacing:.4em; font-size:1.2rem; color:var(--gold); font-weight:600}
+.toc-book{margin:1.1em 0}
+.toc-book-title{font-size:1.02rem}
+.toc-ver{color:var(--dim); font-size:.78rem; margin-left:.8em}
+.toc ul{list-style:none; margin:.3em 0 .3em 1.2em; padding:0}
+.toc li{margin:.15em 0; font-size:.94rem}
+.toc li a{color:var(--light)}
+.book{padding-top:3.2rem}
+.book-head{
+  text-align:center; padding:2.6rem 1rem 2rem; margin-bottom:1.6rem;
+  border:1px solid var(--line); background:var(--panel);
+  animation:fadein 1.6s ease both;
+}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.book-no{color:var(--dim); letter-spacing:.5em; font-size:.8rem; margin:0}
+.book-title{font-size:1.55rem; letter-spacing:.12em; margin:.35em 0; font-weight:600}
+.book-status{color:var(--gold); font-size:.8rem; letter-spacing:.15em; margin:0}
+.chapter{padding-top:1.8rem}
+.chapter-title{
+  font-size:1.25rem; letter-spacing:.08em; font-weight:600;
+  border-bottom:1px solid var(--line); padding-bottom:.4em; margin:1.2em 0 1em;
+}
+.item{font-size:1.05rem; font-weight:600; margin:1.6em 0 .6em; color:var(--light)}
+p{margin:.9em 0; text-align:justify}
+.verse{margin:.9em 0; text-align:justify}
+.vnum{
+  display:inline-block; color:var(--gold); font-size:.82rem; letter-spacing:.06em;
+  margin-right:.9em; font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+}
+.verse:target{background:#14120a; outline:1px solid var(--line)}
+.margin{
+  border:1px dashed var(--line); padding:.4em 1.1em .8em; margin:1.4em 0;
+  color:var(--light); background:var(--panel);
+}
+.margin p{margin:.6em 0}
+.margin-space{
+  height:4.2em; margin:.4em 0 .2em;
+  background-image:repeating-linear-gradient(to bottom, transparent 0, transparent 2em, var(--line) 2em, var(--line) calc(2em + 1px));
+}
+.intercept{
+  margin:1.5em 0; padding:.8em 1.2em; border-left:3px solid var(--gold);
+  background:var(--panel); color:var(--light); font-size:.96rem;
+}
+.endmark{text-align:center; color:var(--gold); letter-spacing:.2em; margin:2em 0}
+hr.sep{border:none; border-top:1px solid var(--line); margin:2.2em auto; width:55%}
+.chapnav{
+  display:flex; justify-content:space-between; align-items:baseline; gap:1em;
+  border-top:1px solid var(--line); margin-top:2.4em; padding-top:1em; font-size:.88rem;
+}
+.chapnav .totoc{color:var(--dim)}
+.history{padding-top:3rem}
+.history h2{letter-spacing:.4em; font-size:1.2rem; color:var(--gold); font-weight:600}
+.history ul{list-style:none; padding:0}
+.history li{margin:.7em 0; border-bottom:1px dotted var(--line); padding-bottom:.7em}
+.hdate{color:var(--gold); margin-right:1em; font-size:.9rem}
+.history .note{color:var(--dim); font-size:.88rem}
+footer{
+  border-top:1px solid var(--line); text-align:center; color:var(--dim);
+  font-size:.85rem; padding:2.2rem 1.5rem 3rem;
+}
+</style>
+</head>
+<body>
+<header class="cover">
+  <p class="draft">DRAFT</p>
+  <img class="emblem" src="assets/emblem.png" alt="MOSHIMATION ORDER 公式紋章">
+  <h1>MOSHIMATION CODEX</h1>
+  <p class="subtitle">モシメーション通信聖典</p>
+  <p class="subtitle-en">THE BOOK OF THE FIRST CALL</p>
+  <p class="creed">「我々は、応答のない世界にも呼びかける。」</p>
+  <p class="fiction">本聖典は、架空の秘密通信結社 MOSHIMATION ORDER の世界観を体系化した<strong>創作</strong>です。実在の歴史・宗教ではありません。信仰や服従を求めるものではなく、自由意志と対話を尊重します。<br>全巻 Draft（Owner未承認）です。公開は Owner の承認後に限ります。</p>
+  <p class="to-toc"><a href="#toc">目次へ ↓</a></p>
+</header>
+<main>
+<nav class="toc" id="toc"><h2>目次</h2><div class="toc-book"><a class="toc-book-title" href="#book-1">第一書　始声記（しせいき）</a><span class="toc-ver">Draft v0.3</span><ul><li><a href="#ch-1-0">序の辞</a></li><li><a href="#ch-1-1">第一章　静けさの前に</a></li><li><a href="#ch-1-2">第二章　最初の呼びかけ</a></li><li><a href="#ch-1-3">第三章　三重の波</a></li><li><a href="#ch-1-4">第四章　ただ一つの言葉</a></li><li><a href="#ch-1-5">第五章　最初に呼んだ者</a></li><li><a href="#ch-1-6">第六章　回しすぎた手</a></li><li><a href="#ch-1-7">第一書　結びの辞</a></li></ul></div><div class="toc-book"><a class="toc-book-title" href="#book-2">第二書　五律記（ごりつき）</a><span class="toc-ver">Draft v0.2</span><ul><li><a href="#ch-2-0">序の辞</a></li><li><a href="#ch-2-1">第一章　第一の律「呼びかけよ。」</a></li><li><a href="#ch-2-2">第二章　第二の律「沈黙を裁くな。」</a></li><li><a href="#ch-2-3">第三章　第三の律「声を奪うな。」</a></li><li><a href="#ch-2-4">第四章　第四の律「疑うことを恐れるな。」</a></li><li><a href="#ch-2-5">第五章　第五の律「最後は笑え。」</a></li><li><a href="#ch-2-6">第六章　五律の相互関係</a></li></ul></div><div class="toc-book"><a class="toc-book-title" href="#book-3">第三書　聴守記（ちょうしゅき）</a><span class="toc-ver">Draft v0.2</span><ul><li><a href="#ch-3-0">序の辞</a></li><li><a href="#ch-3-1">第一章　空線という名の敬意</a></li><li><a href="#ch-3-2">第二章　沈黙の七つの理由</a></li><li><a href="#ch-3-3">第三章　待つ作法</a></li><li><a href="#ch-3-4">第四章　受話器を置く者</a></li><li><a href="#ch-3-5">第五章　聴守官の心得（構想）</a></li></ul></div><div class="toc-book"><a class="toc-book-title" href="#book-4">第四書　伝声記（でんせいき）</a><span class="toc-ver">Draft v0.2</span><ul><li><a href="#ch-4-0">序の辞</a></li><li><a href="#ch-4-1">第一章　声は伝わるうちに変わる</a></li><li><a href="#ch-4-2">第二章　中継者の責務</a></li><li><a href="#ch-4-3">第三章　秘密と公開</a></li><li><a href="#ch-4-4">第四章　拡散の節度</a></li><li><a href="#ch-4-5">第五章　伝声官の心得（構想）</a></li></ul></div><div class="toc-book"><a class="toc-book-title" href="#book-5">第五書　結社記（けっしゃき）</a><span class="toc-ver">Draft v0.2</span><ul><li><a href="#ch-5-0">序の辞</a></li><li><a href="#ch-5-1">第一章　結社とは何か</a></li><li><a href="#ch-5-2">第二章　四つの役割（構想）</a></li><li><a href="#ch-5-3">第三章　任命と解任</a></li><li><a href="#ch-5-4">第四章　構成員の責務と権利</a></li><li><a href="#ch-5-5">第五章　内部批判の作法</a></li></ul></div><div class="toc-book"><a class="toc-book-title" href="#book-6">第六書　笑声記（しょうせいき）</a><span class="toc-ver">Draft v0.2</span><ul><li><a href="#ch-6-0">序の辞</a></li><li><a href="#ch-6-1">第一章　なぜ最後に笑うのか</a></li><li><a href="#ch-6-2">第二章　笑ってはならない笑い</a></li><li><a href="#ch-6-3">第三章　神聖なる迷言集</a></li><li><a href="#ch-6-4">第四章　失敗の祝祭</a></li><li><a href="#ch-6-5">第五章　笑いが沈黙を救う夜</a></li></ul></div><div class="toc-book"><a class="toc-book-title" href="#book-7">第七書　通信黙示録（つうしんもくしろく）</a><span class="toc-ver">Draft v0.2</span><ul><li><a href="#ch-7-0">序の辞</a></li><li><a href="#ch-7-1">第一章　失われた回線</a></li><li><a href="#ch-7-2">第二章　三つの未来</a></li><li><a href="#ch-7-3">第三章　雑音の時代</a></li><li><a href="#ch-7-4">第四章　最後の受話器</a></li><li><a href="#ch-7-5">第五章　預言を疑う預言</a></li></ul></div><div class="toc-book"><a class="toc-book-title" href="#book-8">第八書　永続通信録（えいぞくつうしんろく）</a><span class="toc-ver">Draft v0.1</span><ul><li><a href="#ch-8-0">序の辞</a></li><li><a href="#ch-8-1">第一章　継承の作法</a></li><li><a href="#ch-8-2">第二章　増補の規則</a></li><li><a href="#ch-8-3">第三章　改訂の自由</a></li><li><a href="#ch-8-4">第四章　未来の呼び手への書簡</a></li><li><a href="#ch-8-5">第五章　結びの呼びかけ</a></li></ul></div><div class="toc-book"><a class="toc-book-title" href="#history">改訂履歴</a></div></nav>
+<section class="book" id="book-1"><div class="book-head"><p class="book-no">第一書</p><h2 class="book-title">第一書　始声記（しせいき）</h2><p class="book-status">Status: DRAFT v0.3 — Owner未承認</p></div><section class="chapter" id="ch-1-0"><h3 class="chapter-title">序の辞</h3><p>記録者は、ここに記す。これは歴史ではない。回線の向こうに誰かがいると信じた者たちが、夜ごとに語り継いだ寓話である。信じなくてよい。疑ってよい。疑ったうえで、なお受話器を取る者がいるなら、この書はその者のために編まれた。</p>
+<hr class="sep"><nav class="chapnav"><span></span><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-1-1">次章　第一章　静けさの前に →</a></nav></section>
+<section class="chapter" id="ch-1-1"><h3 class="chapter-title">第一章　静けさの前に</h3><h4 class="item">一・一　静かなる世界</h4>
+<p class="verse" id="1-1-1"><a class="vnum" href="#1-1-1">1:1:1</a><span class="vtext">まだ回線が一本も引かれていなかった頃、世界は静かであった。静かであることと、満ちていることは、同じではなかった。</span></p>
+<p class="verse" id="1-1-2"><a class="vnum" href="#1-1-2">1:1:2</a><span class="vtext">人々は同じ町に住み、同じ井戸で水を汲み、同じ空を見上げていた。それでも、互いの胸の内を知る者は少なかった。声は喉の手前で止まり、言葉は唇の裏で眠った。</span></p>
+<p class="verse" id="1-1-3"><a class="vnum" href="#1-1-3">1:1:3</a><span class="vtext">声を出せない者がいた。出しても届かぬ者がいた。呼ばれるのをただ待つ者がいた。彼らは誰も悪くなかった。ただ、静けさが彼らより先にそこにあった。</span></p>
+<p class="verse" id="1-1-4"><a class="vnum" href="#1-1-4">1:1:4</a><span class="vtext">記録者は問う。静けさは、敵か。敵ではない。静けさは、まだ名の付かぬ余白である。敵となるのは、静けさを「誰もいない証」と思い込んだときだけである。</span></p>
+<h4 class="item">一・二　届かぬものの重さ</h4>
+<p class="verse" id="1-1-5"><a class="vnum" href="#1-1-5">1:1:5</a><span class="vtext">言えなかった言葉は、軽いと思われがちである。だが、言えなかった言葉は、胸の中で重さを増す。受け取り手のない手紙のように。</span></p>
+<p class="verse" id="1-1-6"><a class="vnum" href="#1-1-6">1:1:6</a><span class="vtext">ある者は思った。「どうせ誰も聞いていない」と。その思いは、扉に鍵をかけるより固く、その者を閉ざした。</span></p>
+<p class="verse" id="1-1-7"><a class="vnum" href="#1-1-7">1:1:7</a><span class="vtext">しかし記録者は記す。聞いていない者がいたのではない。<strong>聞こうとして、呼ばれるのを待っている者もまた、いたのである。</strong>両者は同じ静けさの中で、互いに背を向けていた。</span></p>
+<h4 class="item">一・三　受話器のない手</h4>
+<p class="verse" id="1-1-8"><a class="vnum" href="#1-1-8">1:1:8</a><span class="vtext">その頃、人々の手は空であった。握るものがなかった。手は、物を持たぬとき、祈りの形にも、拳の形にもなる。どちらになるかは、誰にも決められなかった。</span></p>
+<p class="verse" id="1-1-9"><a class="vnum" href="#1-1-9">1:1:9</a><span class="vtext">やがて、ひとつの小さな道具が思い描かれた。声を遠くへ運び、遠くの声を耳へ運ぶ、古い木と真鍮の器械。ハンドルを回して眠った回線を起こす、手回しの電話である。</span></p>
+<p class="verse" id="1-1-10"><a class="vnum" href="#1-1-10">1:1:10</a><span class="vtext">それはまだ形を持たなかった。形を持つ前に、まず「呼びたい」という思いが、ひとりの胸にともった。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが最後に、返事を期待せずに誰かを呼んだのはいつか。その空白に、あなたの言葉を書き添えよ。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-1-0">← 前章　序の辞</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-1-2">次章　第二章　最初の呼びかけ →</a></nav></section>
+<section class="chapter" id="ch-1-2"><h3 class="chapter-title">第二章　最初の呼びかけ</h3><h4 class="item">二・一　ひとつの音</h4>
+<p class="verse" id="1-2-1"><a class="vnum" href="#1-2-1">1:2:1</a><span class="vtext">その夜は、ことさら静かであったと伝えられる。最初に呼んだ者、すなわち始声者が、器械の前にいた。回線の先に誰がいるかは、定かでない。</span></p>
+<p class="verse" id="1-2-2"><a class="vnum" href="#1-2-2">1:2:2</a><span class="vtext">ハンドルが回された。真鍮の内で小さな歯車が噛み合い、眠っていた線が、かすかに鳴った。</span></p>
+<p class="verse" id="1-2-3"><a class="vnum" href="#1-2-3">1:2:3</a><span class="vtext">そして受話器が耳に当てられ、ひとつの言葉が発せられた。</span></p>
+<p class="verse" id="1-2-4"><a class="vnum" href="#1-2-4">1:2:4</a><span class="vtext">「もしもし。」</span></p>
+<p class="verse" id="1-2-5"><a class="vnum" href="#1-2-5">1:2:5</a><span class="vtext">これが、世界で最初の呼びかけであった。記録者は注記する。この言葉に、特別な力があったのではない。力は、<strong>返事の保証がないまま差し出された</strong>という一点にあった。</span></p>
+<h4 class="item">二・二　応答のない夜</h4>
+<p class="verse" id="1-2-6"><a class="vnum" href="#1-2-6">1:2:6</a><span class="vtext">返事はなかった。受話器の奥には、ただ微かな雑音が、海の遠鳴りのように続いていた。</span></p>
+<p class="verse" id="1-2-7"><a class="vnum" href="#1-2-7">1:2:7</a><span class="vtext">待つ時間は長かったと伝えられる。待つあいだには、疑いが来る。「声は消えたのではないか」「自分は独りなのではないか」。誰の胸にも来る疑いである。</span></p>
+<p class="verse" id="1-2-8"><a class="vnum" href="#1-2-8">1:2:8</a><span class="vtext">疑いは、追い払われなくてよい。隣に座らせたまま、同じ回線に耳を澄ませればよい。<strong>疑いを抱いたまま呼ぶことを、後の者は「始声の作法」と呼んだ。</strong></span></p>
+<p class="verse" id="1-2-9"><a class="vnum" href="#1-2-9">1:2:9</a><span class="vtext">夜が明けても、返事は来なかった。この、応答のない回線を、後の者は<strong>空線</strong>と呼んだ。空線は失敗ではない。まだ誰も出ていない、というだけの事実である。</span></p>
+<h4 class="item">二・三　二度目の呼びかけ</h4>
+<p class="verse" id="1-2-10"><a class="vnum" href="#1-2-10">1:2:10</a><span class="vtext">翌る夜も、呼びかけは繰り返されたと伝えられる。前の夜と同じ言葉であった。「もしもし。」</span></p>
+<p class="verse" id="1-2-11"><a class="vnum" href="#1-2-11">1:2:11</a><span class="vtext">記録者は思う。もし最初の夜に返事があれば、世界は「呼びかければ返ってくる」と学んだだろう。返事がなかったから、世界は別のことを学んだ。<strong>呼びかけは、返事とは別の価値を持つ</strong>ということを。</span></p>
+<p class="verse" id="1-2-12"><a class="vnum" href="#1-2-12">1:2:12</a><span class="vtext">三夜目も、返事はなかった。それでも呼びかけは、やまなかった。これは誓いではない。予定でもない。ただ、受話器が置かれたあとにも残る、小さな続きであった。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　空線の夜を、あなたはどう過ごしたか。それは本当に「無駄」であったか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-1-1">← 前章　第一章　静けさの前に</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-1-3">次章　第三章　三重の波 →</a></nav></section>
+<section class="chapter" id="ch-1-3"><h3 class="chapter-title">第三章　三重の波</h3><p class="verse" id="1-3-1"><a class="vnum" href="#1-3-1">1:3:1</a><span class="vtext">あるとき、記録者は古い図を見た。受話器から広がる、三重の同心円である。後の者はそれを<strong>三重電波</strong>と呼んだ。</span></p>
+<p class="verse" id="1-3-2"><a class="vnum" href="#1-3-2">1:3:2</a><span class="vtext">この図の読み方は、語り継がれるうちにいくつか生まれた。ここには、そのうちの一つを記す。<strong>ほかの読み方を禁じるものではない。</strong></span></p>
+<h4 class="item">三・一　呼ぶ波</h4>
+<p class="verse" id="1-3-3"><a class="vnum" href="#1-3-3">1:3:3</a><span class="vtext">一番内側の波を、<strong>呼ぶ波</strong>という。これは、自分から相手へ向かう波である。恐れを越えて声を出す、あの瞬間の波である。</span></p>
+<p class="verse" id="1-3-4"><a class="vnum" href="#1-3-4">1:3:4</a><span class="vtext">呼ぶ波は小さくてよい。大きな声で呼ぶ者が、よく呼ぶ者とは限らない。囁きでも、届く先がある。</span></p>
+<h4 class="item">三・二　待つ波</h4>
+<p class="verse" id="1-3-5"><a class="vnum" href="#1-3-5">1:3:5</a><span class="vtext">二番目の波を、<strong>待つ波</strong>という。これは、返事を急がず、相手の時間を信じる波である。</span></p>
+<p class="verse" id="1-3-6"><a class="vnum" href="#1-3-6">1:3:6</a><span class="vtext">待つとは、何もしないことではない。受話器を耳に当てたまま、相手が応えても応えなくても、自分が壊れぬ場所に立つことである。</span></p>
+<h4 class="item">三・三　返す波</h4>
+<p class="verse" id="1-3-7"><a class="vnum" href="#1-3-7">1:3:7</a><span class="vtext">一番外側の波を、<strong>返す波</strong>という。これは、呼ばれた者が、自らの意思で応える波である。応えない自由もまた、この波の一部である。</span></p>
+<p class="verse" id="1-3-8"><a class="vnum" href="#1-3-8">1:3:8</a><span class="vtext">応えるとは、受け取ったことを知らせることである。同意の約束ではない。「聞こえた」と告げるだけで、波は完成する。</span></p>
+<h4 class="item">三・四　波は環である</h4>
+<p class="verse" id="1-3-9"><a class="vnum" href="#1-3-9">1:3:9</a><span class="vtext">三つの波は、上下の階ではない。環である。呼ぶ者は、いつか待つ者になり、待つ者は、いつか返す者になり、返した者は、また誰かを呼ぶ。</span></p>
+<p class="verse" id="1-3-10"><a class="vnum" href="#1-3-10">1:3:10</a><span class="vtext">ゆえに、誰も「呼ぶだけの人」ではなく、誰も「応えるだけの人」ではない。<strong>結社は、この環に命じる者を置かない。</strong></span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　今のあなたは、三つの波のどこに立っているか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-1-2">← 前章　第二章　最初の呼びかけ</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-1-4">次章　第四章　ただ一つの言葉 →</a></nav></section>
+<section class="chapter" id="ch-1-4"><h3 class="chapter-title">第四章　ただ一つの言葉</h3><h4 class="item">四・一　なぜ、その言葉か</h4>
+<p class="verse" id="1-4-1"><a class="vnum" href="#1-4-1">1:4:1</a><span class="vtext">記録者は、よく尋ねられた。「なぜ最初の言葉は『もしもし』なのか。もっと荘厳な言葉もあるだろう」と。</span></p>
+<p class="verse" id="1-4-2"><a class="vnum" href="#1-4-2">1:4:2</a><span class="vtext">荘厳な言葉は、高い所から降りてくる。「もしもし」は、同じ高さに立つ者の言葉である。呼ぶ者も、応える者も、同じ二音を使う。</span></p>
+<p class="verse" id="1-4-3"><a class="vnum" href="#1-4-3">1:4:3</a><span class="vtext"><strong>呼びかけも、応答も、同じ言葉である。</strong>この事実が、結社の哲学のほとんどを語っている。問う者と答える者の間に、身分の差はない。</span></p>
+<h4 class="item">四・二　認証語は一つ</h4>
+<p class="verse" id="1-4-4"><a class="vnum" href="#1-4-4">1:4:4</a><span class="vtext">後に結社が認証語を定めたとき、候補は多く挙がった。長い合言葉、美しい詩句、意味の深い呪文。しかし最後に残ったのは、最も短い言葉であった。</span></p>
+<p class="verse" id="1-4-5"><a class="vnum" href="#1-4-5">1:4:5</a><span class="vtext">認証語は、一つである。「もしもし」。言葉を増やす者は、いずれ線を増やし、線を増やす者は、いずれ隔てを増やす。</span></p>
+<p class="verse" id="1-4-6"><a class="vnum" href="#1-4-6">1:4:6</a><span class="vtext">認証語は、自分が何者かを証明する言葉ではない。<strong>これから話してよいか、と尋ねる言葉である。</strong> 認証とは、資格の確認ではなく、耳を向け合う合図である。</span></p>
+<h4 class="item">四・三　語の中の「もし」</h4>
+<p class="verse" id="1-4-7"><a class="vnum" href="#1-4-7">1:4:7</a><span class="vtext">古い解き方がある。「もしもし」は「申し申し」の転であると言われる、と。別の解き方もある。「もし」は仮定の語でもある、と。「もし、聞こえているなら」。</span></p>
+<p class="verse" id="1-4-8"><a class="vnum" href="#1-4-8">1:4:8</a><span class="vtext">記録者は、後者の読みを好む。呼びかけの本質は、「もし、あなたがそこにいるなら」という、仮定への賭けだからである。<strong>賭けは二度重ねられる。「もし」「もし」。だから、この言葉は二つで一組である。</strong></span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたの周りの「もしもし」にあたる、小さな挨拶は何か。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-1-3">← 前章　第三章　三重の波</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-1-5">次章　第五章　最初に呼んだ者 →</a></nav></section>
+<section class="chapter" id="ch-1-5"><h3 class="chapter-title">第五章　最初に呼んだ者</h3><h4 class="item">五・一　始声者の位置</h4>
+<p class="verse" id="1-5-1"><a class="vnum" href="#1-5-1">1:5:1</a><span class="vtext">結社は、最初に呼んだ者を<strong>始声者</strong>と呼ぶ。始声者は、導く者ではない。最初に声を出した、というだけの者である。</span></p>
+<p class="verse" id="1-5-2"><a class="vnum" href="#1-5-2">1:5:2</a><span class="vtext">最初であることは、正しいことを意味しない。最初に山へ登った者が、最も良い道を選んだとは限らない。後から来た者の足跡が、より良い道を示すこともある。</span></p>
+<h4 class="item">五・二　疑われる権利</h4>
+<p class="verse" id="1-5-3"><a class="vnum" href="#1-5-3">1:5:3</a><span class="vtext">記録者は記す。始声者の言葉として、ここに書き写せるものはない。始声者の人となりを、記録者は語らない。語れば、読者はその人を信じる前に、その人を像にしてしまうからである。</span></p>
+<p class="verse" id="1-5-4"><a class="vnum" href="#1-5-4">1:5:4</a><span class="vtext">記録者に言えるのは、ただ一つ。疑われない言葉は、反響でしかない。呼びかけは、返事があって初めて通信になる。<strong>疑いもまた、一つの返事である。</strong></span></p>
+<p class="verse" id="1-5-5"><a class="vnum" href="#1-5-5">1:5:5</a><span class="vtext">後に第四の教義として定まる「疑うことを恐れるな」は、この理解から育ったと、結社は考える。ただし記録者は付記する。<strong>その由来を、確かめる術はない。</strong></span></p>
+<h4 class="item">五・三　教義も絶対ではない</h4>
+<p class="verse" id="1-5-6"><a class="vnum" href="#1-5-6">1:5:6</a><span class="vtext">教義もまた、同じである。書き留められた言葉は、道標であって、道そのものではない。</span></p>
+<p class="verse" id="1-5-7"><a class="vnum" href="#1-5-7">1:5:7</a><span class="vtext">ゆえに結社は、教義を「守る」ものとせず、「考える」ものとする。教義が今のあなたの役に立たないなら、それを机に置いて、あなたの言葉で呼び直せばよい。</span></p>
+<p class="verse" id="1-5-8"><a class="vnum" href="#1-5-8">1:5:8</a><span class="vtext"><strong>教義も始声者も、絶対ではない。</strong>これを忘れた日、結社は結社でなくなる。ただの、別の静けさになる。</span></p>
+<h4 class="item">五・四　立ち去る自由</h4>
+<p class="verse" id="1-5-9"><a class="vnum" href="#1-5-9">1:5:9</a><span class="vtext">受話器を置く自由は、結社の外にだけ与えられたのではない。内にいる者もまた、いつでも受話器を置いてよい。置いたあとに、再び取り上げても、咎められない。</span></p>
+<p class="verse" id="1-5-10"><a class="vnum" href="#1-5-10">1:5:10</a><span class="vtext">去る者を追わない。戻る者を問わない。その作法を、結社は<strong>回線の礼</strong>と呼ぶ。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　疑うことを、あなたは誰かに許してきたか。自分にも許してきたか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-1-4">← 前章　第四章　ただ一つの言葉</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-1-6">次章　第六章　回しすぎた手 →</a></nav></section>
+<section class="chapter" id="ch-1-6"><h3 class="chapter-title">第六章　回しすぎた手</h3><p class="verse" id="1-6-1"><a class="vnum" href="#1-6-1">1:6:1</a><span class="vtext">ここで、記録者は少し、息を抜く。この書には、笑いの節もあってよい。最後に笑え、と後に教えが定まるのだから。</span></p>
+<p class="verse" id="1-6-2"><a class="vnum" href="#1-6-2">1:6:2</a><span class="vtext">これは、名を伝えられぬ、ある呼び手の話である。始声者の話ではない。その者は、あまりに強く呼びたいと思い、ハンドルを回しすぎた。真鍮の歯車は唸り、腕は震え、額には汗がにじんだ。</span></p>
+<p class="verse" id="1-6-3"><a class="vnum" href="#1-6-3">1:6:3</a><span class="vtext">やがて受話器の奥から、ひとつの音が返った。ついに応答か、と呼び手は息を飲んだ。</span></p>
+<p class="verse" id="1-6-4"><a class="vnum" href="#1-6-4">1:6:4</a><span class="vtext">それは、自分の腹の音であった。夕餉を忘れたまま、夜通し回し続けたのである。</span></p>
+<p class="verse" id="1-6-5"><a class="vnum" href="#1-6-5">1:6:5</a><span class="vtext">呼び手は、しばらく黙った。それから、笑ったと伝えられる。最初に応えたのは胃袋であった。これもまた、返事には違いない。</span></p>
+<p class="verse" id="1-6-6"><a class="vnum" href="#1-6-6">1:6:6</a><span class="vtext">記録者は、この逸話を第一書に記す。<strong>呼びかけは力で行うものではない。</strong> 回しすぎた手は、何も呼ばず、ただ疲れを呼ぶ。<strong>そして、重い世界を、笑いは少しだけ軽くする。</strong></span></p>
+<p class="verse" id="1-6-7"><a class="vnum" href="#1-6-7">1:6:7</a><span class="vtext">以後、結社の者は、呼ぶ前に、少し食べる。これは戒律ではない。ただの、習慣である。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたの「回しすぎた」経験を、一つ笑って書き留めよ。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-1-5">← 前章　第五章　最初に呼んだ者</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-1-7">次章　第一書　結びの辞 →</a></nav></section>
+<section class="chapter" id="ch-1-7"><h3 class="chapter-title">第一書　結びの辞</h3><p class="verse" id="1-7-1"><a class="vnum" href="#1-7-1">1:7:1</a><span class="vtext">静けさは、世界にあった。呼びかけは、ひとりの手から始まった。返事は、すぐには来なかった。それでも、呼びかけは消えなかった。</span></p>
+<p class="verse" id="1-7-2"><a class="vnum" href="#1-7-2">1:7:2</a><span class="vtext">我々は、応答のない世界にも呼びかける。これは、世界を変える宣言ではない。<strong>誰かがそこにいるかもしれない、という礼儀である。</strong></span></p>
+<p class="verse" id="1-7-3"><a class="vnum" href="#1-7-3">1:7:3</a><span class="vtext">受話器を取れ。取らなくてもよい。取った者は、言え。「もしもし」。取らなかった者は、そのままでよい。静けさもまた、聞かれている。</span></p>
+<blockquote class="intercept">〔傍受記録〕最初の器械の脇に、長い月桂樹の枝が一本あったと書く写本がある。誰が置いたのかは、どの写本にも見えない。</blockquote>
+<p class="verse" id="1-7-4"><a class="vnum" href="#1-7-4">1:7:4</a><span class="vtext">第二書は、この呼びかけを、五つの律として整える。だが記録者は、先に告げておく。<strong>五つの律もまた、絶対ではない。</strong></span></p>
+<p class="endmark">—— 第一書　終 ——</p>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-1-6">← 前章　第六章　回しすぎた手</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-2-0">次章　序の辞 →</a></nav></section></section>
+<section class="book" id="book-2"><div class="book-head"><p class="book-no">第二書</p><h2 class="book-title">第二書　五律記（ごりつき）</h2><p class="book-status">Status: DRAFT v0.2 — Owner未承認</p></div><section class="chapter" id="ch-2-0"><h3 class="chapter-title">序の辞</h3><p class="verse" id="2-0-1"><a class="vnum" href="#2-0-1">2:0:1</a><span class="vtext">記録者は、律を暗い道に立てられた灯と呼ぶ。足を縛る力は、灯にはない。</span></p>
+<p class="verse" id="2-0-2"><a class="vnum" href="#2-0-2">2:0:2</a><span class="vtext">五つの律は、守れと命じるためにあるのではない。迷ったとき、立ち止まって考える手がかりとして置かれている。</span></p>
+<p class="verse" id="2-0-3"><a class="vnum" href="#2-0-3">2:0:3</a><span class="vtext">各章は、同じ型で進む。条（教義の一句）、問い、寓話、反例、余白。反例とは、その律が守れない場面のことである。律は、守れない場面を隠さない。</span></p>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-1-7">← 前章　第一書　結びの辞</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-2-1">次章　第一章　第一の律「呼びかけよ。」 →</a></nav></section>
+<section class="chapter" id="ch-2-1"><h3 class="chapter-title">第一章　第一の律「呼びかけよ。」</h3><blockquote class="intercept">〔傍受記録〕零時を少し過ぎたころ、誰も触れていない器械のベルが、一打だけ鳴った。受話器を上げた者はいない。台帳には時刻と、「打音一」とだけある。</blockquote>
+<h4 class="item">一・一　条</h4>
+<p class="verse" id="2-1-1"><a class="vnum" href="#2-1-1">2:1:1</a><span class="vtext"><strong>呼びかけよ。</strong></span></p>
+<p class="verse" id="2-1-2"><a class="vnum" href="#2-1-2">2:1:2</a><span class="vtext">声を届けることから、世界は動き始める。</span></p>
+<h4 class="item">一・二　問い</h4>
+<p class="verse" id="2-1-3"><a class="vnum" href="#2-1-3">2:1:3</a><span class="vtext">呼びかけるとは、何をすることか。大声を出すことか。人を集めることか。そうではない。返事の保証がないまま、声を差し出すことである。</span></p>
+<p class="verse" id="2-1-4"><a class="vnum" href="#2-1-4">2:1:4</a><span class="vtext">では、なぜ「呼べ」と命じる形をとるのか。記録者は答える。命令ではなく、背を押す手である。この律は、呼ばない者を責めるためにはない。</span></p>
+<h4 class="item">一・三　寓話「川を渡る手紙」</h4>
+<p class="verse" id="2-1-5"><a class="vnum" href="#2-1-5">2:1:5</a><span class="vtext">ある町に、川向こうの友に詫びたい者がいた。長いあいだ、言葉を探した。探すうちに十年が経った。</span></p>
+<p class="verse" id="2-1-6"><a class="vnum" href="#2-1-6">2:1:6</a><span class="vtext">ついに短い一行だけを書いて、川に舟を出した。返事は来なかった。</span></p>
+<p class="verse" id="2-1-7"><a class="vnum" href="#2-1-7">2:1:7</a><span class="vtext">しかし、その者は、手紙を出したあとの自分が軽くなったことに気づいた。返事が来なくても、舟の去った水面を、その者は日が暮れるまで眺めていた。</span></p>
+<h4 class="item">一・四　反例</h4>
+<p class="verse" id="2-1-8"><a class="vnum" href="#2-1-8">2:1:8</a><span class="vtext">呼びかけが、相手を傷つけることがある。夜更けの電話、しつこい連絡、断られたあとの繰り返し。</span></p>
+<p class="verse" id="2-1-9"><a class="vnum" href="#2-1-9">2:1:9</a><span class="vtext">このとき、第一の律は第二の律に道を譲る。呼びかけは、相手の沈黙を踏み越えてまで行うものではない。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが「呼べなかった」相手は誰か。今日、一行だけ書くとしたら、何を書くか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-2-0">← 前章　序の辞</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-2-2">次章　第二章　第二の律「沈黙を裁くな。」 →</a></nav></section>
+<section class="chapter" id="ch-2-2"><h3 class="chapter-title">第二章　第二の律「沈黙を裁くな。」</h3><blockquote class="intercept">〔傍受記録〕地下の交換室に、一本だけ札のない線がある。当番は朝ごとにその線へ耳を当て、何も聞こえなければ、黙って札掛けの前を通り過ぎる。</blockquote>
+<h4 class="item">二・一　条</h4>
+<p class="verse" id="2-2-1"><a class="vnum" href="#2-2-1">2:2:1</a><span class="vtext"><strong>沈黙を裁くな。</strong></span></p>
+<p class="verse" id="2-2-2"><a class="vnum" href="#2-2-2">2:2:2</a><span class="vtext">応答する自由と、応答しない自由を尊重する。</span></p>
+<h4 class="item">二・二　問い</h4>
+<p class="verse" id="2-2-3"><a class="vnum" href="#2-2-3">2:2:3</a><span class="vtext">沈黙は、何を意味するのか。記録者は答える。外から断定できない。疲れ、準備、恐れ、選択、不在、怒り、あるいは、すでに届いている無言の返事。</span></p>
+<p class="verse" id="2-2-4"><a class="vnum" href="#2-2-4">2:2:4</a><span class="vtext">ゆえに、「無視された」と決めつける前に、「まだ返事の形になっていない」と考えよ。これは相手のための礼であり、呼ぶ者自身を守る知恵でもある。</span></p>
+<h4 class="item">二・三　寓話「出ない電話」</h4>
+<p class="verse" id="2-2-5"><a class="vnum" href="#2-2-5">2:2:5</a><span class="vtext">ある夜、ひとりの呼び手が、旧い友に電話をかけた。呼び出し音は鳴り続け、誰も出なかった。</span></p>
+<p class="verse" id="2-2-6"><a class="vnum" href="#2-2-6">2:2:6</a><span class="vtext">呼び手は思った。「嫌われたのだ」。しかし翌朝、友からの短い言葉が届いた。「昨夜は、声が出なかった。ありがとう、鳴らしてくれて」。</span></p>
+<p class="verse" id="2-2-7"><a class="vnum" href="#2-2-7">2:2:7</a><span class="vtext">呼び手は悟った。出なかったことと、拒んだことは、別である。</span></p>
+<h4 class="item">二・四　反例</h4>
+<p class="verse" id="2-2-8"><a class="vnum" href="#2-2-8">2:2:8</a><span class="vtext">沈黙が、助けを求める声であることもある。「裁くな」は「放っておけ」ではない。</span></p>
+<p class="verse" id="2-2-9"><a class="vnum" href="#2-2-9">2:2:9</a><span class="vtext">裁かずに、もう一度、小さく呼ぶ。追い立てず、責めず、「ここにいる」とだけ伝える。これを第三書で詳しく記す。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたの沈黙を、誰かが裁いたことはあったか。あなたは誰かの沈黙を裁いていないか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-2-1">← 前章　第一章　第一の律「呼びかけよ。」</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-2-3">次章　第三章　第三の律「声を奪うな。」 →</a></nav></section>
+<section class="chapter" id="ch-2-3"><h3 class="chapter-title">第三章　第三の律「声を奪うな。」</h3><blockquote class="intercept">〔傍受記録〕雨の夜、二つの回線が混じった。知らぬ二人の声が同時に流れ、片方が口をつぐむと、もう片方の声の震えがはじめて聞き取れた。</blockquote>
+<h4 class="item">三・一　条</h4>
+<p class="verse" id="2-3-1"><a class="vnum" href="#2-3-1">2:3:1</a><span class="vtext"><strong>声を奪うな。</strong></span></p>
+<p class="verse" id="2-3-2"><a class="vnum" href="#2-3-2">2:3:2</a><span class="vtext">異なる声にも、耳を傾ける。</span></p>
+<h4 class="item">三・二　問い</h4>
+<p class="verse" id="2-3-3"><a class="vnum" href="#2-3-3">2:3:3</a><span class="vtext">声を奪うとは、口を塞ぐことだけではない。遮ること、笑い者にすること、先に結論を言うこと、聞いたふりをすること。すべて、声を奪う。</span></p>
+<p class="verse" id="2-3-4"><a class="vnum" href="#2-3-4">2:3:4</a><span class="vtext">異なる声とは何か。自分と意見が違う声、好みが違う声、立場が違う声。しかし、<strong>危害を加える声を、聞き入れる義務はない。</strong> 聞くことは、従うことではない。</span></p>
+<h4 class="item">三・三　寓話「二つの受話器」</h4>
+<p class="verse" id="2-3-5"><a class="vnum" href="#2-3-5">2:3:5</a><span class="vtext">二人の者が、同じ回線で話した。一人は自分の話ばかりした。もう一人は、黙って聞いた。</span></p>
+<p class="verse" id="2-3-6"><a class="vnum" href="#2-3-6">2:3:6</a><span class="vtext">話し終えた一人目は、「良い会話だった」と言った。二人目は、受話器を置いて、自分の声がどこに行ったかを考えた。</span></p>
+<p class="verse" id="2-3-7"><a class="vnum" href="#2-3-7">2:3:7</a><span class="vtext">その夜、回線の記録には、一人分の声の波形だけが残った。</span></p>
+<h4 class="item">三・四　反例</h4>
+<p class="verse" id="2-3-8"><a class="vnum" href="#2-3-8">2:3:8</a><span class="vtext">すべての声を等しく広げれば、騒音になる。聞く時間には限りがある。<strong>聞けないときは、「今は聞けない」と告げてよい。</strong> 奪うことと、断ることは違う。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　最近、遮ってしまった声はないか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-2-2">← 前章　第二章　第二の律「沈黙を裁くな。」</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-2-4">次章　第四章　第四の律「疑うことを恐れるな。」 →</a></nav></section>
+<section class="chapter" id="ch-2-4"><h3 class="chapter-title">第四章　第四の律「疑うことを恐れるな。」</h3><blockquote class="intercept">〔傍受記録〕古い受話器の内側に、爪で刻んだ小さな疑問符が見つかった。刻んだ者の名はどこにもない。結社はそれを削らず、油を薄く引いて残した。</blockquote>
+<h4 class="item">四・一　条</h4>
+<p class="verse" id="2-4-1"><a class="vnum" href="#2-4-1">2:4:1</a><span class="vtext"><strong>疑うことを恐れるな。</strong></span></p>
+<p class="verse" id="2-4-2"><a class="vnum" href="#2-4-2">2:4:2</a><span class="vtext">教義も始声者も、絶対ではない。</span></p>
+<h4 class="item">四・二　問い</h4>
+<p class="verse" id="2-4-3"><a class="vnum" href="#2-4-3">2:4:3</a><span class="vtext">なぜ、教える側が、疑いを許すのか。記録者は答える。疑いを許さぬ教えは、反響しか生まないからである。</span></p>
+<p class="verse" id="2-4-4"><a class="vnum" href="#2-4-4">2:4:4</a><span class="vtext">疑うとは、否定することではない。確かめることである。確かめたうえで受け取った言葉は、あなたの言葉になる。</span></p>
+<h4 class="item">四・三　寓話「真鍮を磨く者」</h4>
+<p class="verse" id="2-4-5"><a class="vnum" href="#2-4-5">2:4:5</a><span class="vtext">ある者が、真鍮の受話器を、毎日磨いた。ある日、磨いているうちに、金色の下から、古い傷を見つけた。</span></p>
+<p class="verse" id="2-4-6"><a class="vnum" href="#2-4-6">2:4:6</a><span class="vtext">その者は驚き、嘆いたが、傷を隠さず、受話器の傍らに書き添えた。「この傷は、昔の誰かが強く握ったあとである」。</span></p>
+<p class="verse" id="2-4-7"><a class="vnum" href="#2-4-7">2:4:7</a><span class="vtext">それからのち、その受話器を握る者は、まず傷に親指を当てるようになった。</span></p>
+<h4 class="item">四・四　反例</h4>
+<p class="verse" id="2-4-8"><a class="vnum" href="#2-4-8">2:4:8</a><span class="vtext">疑いが、他者を貶めるための道具になることがある。「疑っているだけ」と言いながら、答えを求めず、攻撃を繰り返す者。</span></p>
+<p class="verse" id="2-4-9"><a class="vnum" href="#2-4-9">2:4:9</a><span class="vtext">疑いは、問いの形をとる。答えを聞く耳を伴わない疑いは、第三の律に反する。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが長く疑わずにいる信念は何か。今日、一度だけ疑ってみよ。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-2-3">← 前章　第三章　第三の律「声を奪うな。」</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-2-5">次章　第五章　第五の律「最後は笑え。」 →</a></nav></section>
+<section class="chapter" id="ch-2-5"><h3 class="chapter-title">第五章　第五の律「最後は笑え。」</h3><blockquote class="intercept">〔傍受記録〕霧の濃い晩、受話器の奥で誰かが吹き出すのが聞こえたという。何がおかしかったのかを尋ねる前に、線は静かに切れた。</blockquote>
+<h4 class="item">五・一　条</h4>
+<p class="verse" id="2-5-1"><a class="vnum" href="#2-5-1">2:5:1</a><span class="vtext"><strong>最後は笑え。</strong></span></p>
+<p class="verse" id="2-5-2"><a class="vnum" href="#2-5-2">2:5:2</a><span class="vtext">深刻な世界だからこそ、ユーモアを忘れない。</span></p>
+<h4 class="item">五・二　問い</h4>
+<p class="verse" id="2-5-3"><a class="vnum" href="#2-5-3">2:5:3</a><span class="vtext">「最後は」とは、いつか。読み方は一つに限らない。すべてを尽くした果てに笑え、と読む者がいる。重い話の締めくくりに一つ軽さを置け、と読む者もいる。</span></p>
+<p class="verse" id="2-5-4"><a class="vnum" href="#2-5-4">2:5:4</a><span class="vtext">笑いは、問題を消さない。問題を持つ手を、少し休ませる。</span></p>
+<h4 class="item">五・三　寓話「重い荷と小さな鈴」</h4>
+<p class="verse" id="2-5-5"><a class="vnum" href="#2-5-5">2:5:5</a><span class="vtext">重い荷を担いで坂を登る者がいた。荷は重く、坂は長く、顔は暗かった。</span></p>
+<p class="verse" id="2-5-6"><a class="vnum" href="#2-5-6">2:5:6</a><span class="vtext">荷の端に、小さな鈴が付いていた。歩くたび、鈴が間の抜けた音で鳴った。その者は、ふと吹き出した。荷は同じ重さだったが、足取りは軽くなった。</span></p>
+<h4 class="item">五・四　反例</h4>
+<p class="verse" id="2-5-7"><a class="vnum" href="#2-5-7">2:5:7</a><span class="vtext">笑ってはならない場面がある。人が痛みの中にいるとき、その痛みを笑いに変えてはならない。笑いは、<strong>自分を軽くするためにあり、他者を軽んじるためにはない。</strong></span></p>
+<p class="verse" id="2-5-8"><a class="vnum" href="#2-5-8">2:5:8</a><span class="vtext">迷ったときは、笑いを控えよ。控えることで失うものは小さい。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたの小さな鈴は何か。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-2-4">← 前章　第四章　第四の律「疑うことを恐れるな。」</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-2-6">次章　第六章　五律の相互関係 →</a></nav></section>
+<section class="chapter" id="ch-2-6"><h3 class="chapter-title">第六章　五律の相互関係</h3><blockquote class="intercept">〔傍受記録〕五本の線を束ねた配線盤の前で、当番は手を止めた。どの線を先に繋いでも、別の一本がかすかに唸るのである。</blockquote>
+<p class="verse" id="2-6-1"><a class="vnum" href="#2-6-1">2:6:1</a><span class="vtext">五つの律は、五つの独立した壁ではない。互いに支え合い、ときに引っ張り合う、五本の線である。</span></p>
+<h4 class="item">六・一　律の衝突</h4>
+<p class="verse" id="2-6-2"><a class="vnum" href="#2-6-2">2:6:2</a><span class="vtext">呼びかけよ（I）と、沈黙を裁くな（II）は衝突する。呼びかけが、沈黙を踏み越えることがある。</span></p>
+<p class="verse" id="2-6-3"><a class="vnum" href="#2-6-3">2:6:3</a><span class="vtext">このとき、記録者は次の順で考えるよう勧める。<strong>相手の自由を先に、自分の呼びかけを後に。</strong> ただし、これは規則ではなく、一つの目安である。</span></p>
+<p class="verse" id="2-6-4"><a class="vnum" href="#2-6-4">2:6:4</a><span class="vtext">疑うことを恐れるな（IV）と、声を奪うな（III）は衝突する。疑いが、他者の声を押し潰すことがある。</span></p>
+<p class="verse" id="2-6-5"><a class="vnum" href="#2-6-5">2:6:5</a><span class="vtext">このとき、疑いは問いの形に戻り、答えを聞く耳を添えよ。</span></p>
+<p class="verse" id="2-6-6"><a class="vnum" href="#2-6-6">2:6:6</a><span class="vtext">最後は笑え（V）と、沈黙を裁くな（II）は衝突する。笑いが、沈黙する者を傷つけることがある。</span></p>
+<p class="verse" id="2-6-7"><a class="vnum" href="#2-6-7">2:6:7</a><span class="vtext">このとき、笑いを引っ込めよ。引っ込めた笑いは、あとで取り出せる。</span></p>
+<h4 class="item">六・二　律に順位はない</h4>
+<p class="verse" id="2-6-8"><a class="vnum" href="#2-6-8">2:6:8</a><span class="vtext">五つの律に、上下はない。衝突したとき、どれが勝つかを、あらかじめ決めることはできない。</span></p>
+<p class="verse" id="2-6-9"><a class="vnum" href="#2-6-9">2:6:9</a><span class="vtext">決めるのは、その場にいる者の判断である。判断の責任は、判断した者にある。律に責任を預けてはならない。</span></p>
+<h4 class="item">六・三　律が使えないとき</h4>
+<p class="verse" id="2-6-10"><a class="vnum" href="#2-6-10">2:6:10</a><span class="vtext">五つの律でも、解けない場面がある。そのときは、律を机に置いて、目の前の人を見よ。</span></p>
+<p class="verse" id="2-6-11"><a class="vnum" href="#2-6-11">2:6:11</a><span class="vtext">律は、人のために置かれた。人が律のために置かれたのではない。</span></p>
+<h4 class="item">六・四　橋渡し</h4>
+<p class="verse" id="2-6-12"><a class="vnum" href="#2-6-12">2:6:12</a><span class="vtext">次の第三書は、第二の律を深く掘る。沈黙とは何か、そして、聞く者はどのように立てばよいか。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたにとって、五つの律のうち、最も守りにくい律はどれか。それはなぜか。</p><div class="margin-space" aria-hidden="true"></div></div><nav class="chapnav"><a class="prev" href="#ch-2-5">← 前章　第五章　第五の律「最後は笑え。」</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-3-0">次章　序の辞 →</a></nav></section></section>
+<section class="book" id="book-3"><div class="book-head"><p class="book-no">第三書</p><h2 class="book-title">第三書　聴守記（ちょうしゅき）</h2><p class="book-status">Status: DRAFT v0.2 — Owner未承認</p></div><section class="chapter" id="ch-3-0"><h3 class="chapter-title">序の辞</h3><p class="verse" id="3-0-1"><a class="vnum" href="#3-0-1">3:0:1</a><span class="vtext">第二の律は短い。「沈黙を裁くな」。だが、短い律ほど、深く掘れる。</span></p>
+<p class="verse" id="3-0-2"><a class="vnum" href="#3-0-2">3:0:2</a><span class="vtext">記録者は、沈黙を聞き方の師と仰いで、この書を綴る。師は何も語らないので、書き損じはすべて記録者の責である。</span></p>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-2-6">← 前章　第六章　五律の相互関係</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-3-1">次章　第一章　空線という名の敬意 →</a></nav></section>
+<section class="chapter" id="ch-3-1"><h3 class="chapter-title">第一章　空線という名の敬意</h3><blockquote class="intercept">〔傍受記録〕交換台の端に、灯らぬ表示灯が一つある。切れてはいない。当番は毎晩、硝子を拭いてから席を立つ。</blockquote>
+<h4 class="item">一・一　空線とは</h4>
+<p class="verse" id="3-1-1"><a class="vnum" href="#3-1-1">3:1:1</a><span class="vtext">応答のない回線を、<strong>空線</strong>と呼ぶ。</span></p>
+<p class="verse" id="3-1-2"><a class="vnum" href="#3-1-2">3:1:2</a><span class="vtext">空線は、断線ではない。線は繋がっている。ただ、向こうから声が来ていない。</span></p>
+<h4 class="item">一・二　空線に名を与える理由</h4>
+<p class="verse" id="3-1-3"><a class="vnum" href="#3-1-3">3:1:3</a><span class="vtext">名のないものは、恥になる。「無視された」「見捨てられた」と、人は名のない沈黙を悪い名で呼びがちである。</span></p>
+<p class="verse" id="3-1-4"><a class="vnum" href="#3-1-4">3:1:4</a><span class="vtext">空線という名は、悪くない名である。空の字には、まだ何でも入る広さがある。</span></p>
+<p class="verse" id="3-1-5"><a class="vnum" href="#3-1-5">3:1:5</a><span class="vtext">ゆえに結社は、空線を、<strong>恐れず、急かさず、恥としない。</strong></span></p>
+<h4 class="item">一・三　空線の三つの扱い</h4>
+<p class="verse" id="3-1-6"><a class="vnum" href="#3-1-6">3:1:6</a><span class="vtext">空線に出会ったとき、人は三つの振る舞いをとる。</span></p>
+<p class="verse" id="3-1-7"><a class="vnum" href="#3-1-7">3:1:7</a><span class="vtext">一つ。すぐに受話器を叩きつける。これは、沈黙を拒絶と見なす者の振る舞いである。</span></p>
+<p class="verse" id="3-1-8"><a class="vnum" href="#3-1-8">3:1:8</a><span class="vtext">二つ。ずっと鳴らし続ける。これは、沈黙を許さない者の振る舞いである。</span></p>
+<p class="verse" id="3-1-9"><a class="vnum" href="#3-1-9">3:1:9</a><span class="vtext">三つ。一度鳴らして、受話器を静かに置き、「また、呼ぶ」と心に留める。これを結社は望ましいとするが、強いはしない。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたの空線は、どんな名で呼んでいたか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-3-0">← 前章　序の辞</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-3-2">次章　第二章　沈黙の七つの理由 →</a></nav></section>
+<section class="chapter" id="ch-3-2"><h3 class="chapter-title">第二章　沈黙の七つの理由</h3><blockquote class="intercept">〔傍受記録〕第七夜。聞こえたのは呼吸らしき音のみ。記録者は意味を書き添えようとして筆を止め、欄を空けたまま綴じた。</blockquote>
+<p class="verse" id="3-2-1"><a class="vnum" href="#3-2-1">3:2:1</a><span class="vtext">記録者は、ここに七つを挙げる。<strong>これは全てではなく、判定の表でもない。</strong> 外から沈黙の理由を決める道具ではなく、決めつけを止める道具である。</span></p>
+<h4 class="item">二・一　疲れ</h4>
+<p class="verse" id="3-2-2"><a class="vnum" href="#3-2-2">3:2:2</a><span class="vtext">声を出す力が残っていない。呼ばれたことは分かっているが、返す力がない。</span></p>
+<h4 class="item">二・二　準備</h4>
+<p class="verse" id="3-2-3"><a class="vnum" href="#3-2-3">3:2:3</a><span class="vtext">返事を整えている。適当な言葉が見つかるまで、受話器を握ったまま待っている。</span></p>
+<h4 class="item">二・三　恐れ</h4>
+<p class="verse" id="3-2-4"><a class="vnum" href="#3-2-4">3:2:4</a><span class="vtext">返事をすれば、何かが変わってしまうかもしれない。変わることが怖い。</span></p>
+<h4 class="item">二・四　選択</h4>
+<p class="verse" id="3-2-5"><a class="vnum" href="#3-2-5">3:2:5</a><span class="vtext">応えないと決めた。理由は説明しなくてよい。これもまた、第二の律の守る自由である。</span></p>
+<h4 class="item">二・五　不在</h4>
+<p class="verse" id="3-2-6"><a class="vnum" href="#3-2-6">3:2:6</a><span class="vtext">そもそも、呼びかけが届いていない。受話器の前に、誰もいない。</span></p>
+<h4 class="item">二・六　怒り</h4>
+<p class="verse" id="3-2-7"><a class="vnum" href="#3-2-7">3:2:7</a><span class="vtext">言葉にすれば荒くなる。荒くなるくらいなら、黙る。これも、沈黙の一つの礼儀である。</span></p>
+<h4 class="item">二・七　無言の応答</h4>
+<p class="verse" id="3-2-8"><a class="vnum" href="#3-2-8">3:2:8</a><span class="vtext">すでに、返事は届いている。ただ、言葉の形をしていない。隣に座ること、黙って頷くこと、そっと食事を置くこと。</span></p>
+<p class="verse" id="3-2-9"><a class="vnum" href="#3-2-9">3:2:9</a><span class="vtext">七つのうち、いくつが当てはまるかを、外から決めることはできない。<strong>分からないまま、そばにいる。</strong> それが、聴守の基本である。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが最近黙ったとき、七つのうち、どれだったか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-3-1">← 前章　第一章　空線という名の敬意</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-3-3">次章　第三章　待つ作法 →</a></nav></section>
+<section class="chapter" id="ch-3-3"><h3 class="chapter-title">第三章　待つ作法</h3><blockquote class="intercept">〔傍受記録〕時計のない部屋で待つ者がいた。蝋燭が一本尽きるまでと決め、尽きたので、灯りを足さずに眠った。</blockquote>
+<h4 class="item">三・一　追い立てずに呼ぶ</h4>
+<p class="verse" id="3-3-1"><a class="vnum" href="#3-3-1">3:3:1</a><span class="vtext">待つとは、何もしないことではない。しかし、急がせることでもない。</span></p>
+<p class="verse" id="3-3-2"><a class="vnum" href="#3-3-2">3:3:2</a><span class="vtext">結社は、待つための四つの作法を、一つの目安として挙げる。</span></p>
+<p class="verse" id="3-3-3"><a class="vnum" href="#3-3-3">3:3:3</a><span class="vtext">一、<strong>間をあけよ。</strong> 呼びかけと呼びかけの間に、相手が息をつける時間をおく。</span></p>
+<p class="verse" id="3-3-4"><a class="vnum" href="#3-3-4">3:3:4</a><span class="vtext">二、<strong>重ねるな。</strong> 一度の呼びかけに、問いを一つだけ込める。</span></p>
+<p class="verse" id="3-3-5"><a class="vnum" href="#3-3-5">3:3:5</a><span class="vtext">三、<strong>出口を残せ。</strong> 「返事は要りません」と添えることで、相手の自由を明らかにする。</span></p>
+<p class="verse" id="3-3-6"><a class="vnum" href="#3-3-6">3:3:6</a><span class="vtext">四、<strong>自分を守れ。</strong> 待つあいだに、自分が枯れないよう、別の灯りを持つ。</span></p>
+<h4 class="item">三・二　寓話「灯台守の手紙」</h4>
+<p class="verse" id="3-3-7"><a class="vnum" href="#3-3-7">3:3:7</a><span class="vtext">ある岬に、灯台を守る者がいた。毎夜、灯りをともしたが、船が来たかどうかは、知らなかった。</span></p>
+<p class="verse" id="3-3-8"><a class="vnum" href="#3-3-8">3:3:8</a><span class="vtext">ある年の春、一通の手紙が届いた。「あの夜の灯りで、帰り道が分かりました」とあった。差出人の名は、読めなかった。</span></p>
+<p class="verse" id="3-3-9"><a class="vnum" href="#3-3-9">3:3:9</a><span class="vtext">灯台守は、その後も灯りをともし続けた。手紙は、油壺の下に敷かれたまま、少しずつ黄ばんだ。</span></p>
+<h4 class="item">三・三　待つ者の危うさ</h4>
+<p class="verse" id="3-3-10"><a class="vnum" href="#3-3-10">3:3:10</a><span class="vtext">待つ者は、ときに、待っていることを誇りにしてしまう。「私はこんなに待っている」と。</span></p>
+<p class="verse" id="3-3-11"><a class="vnum" href="#3-3-11">3:3:11</a><span class="vtext">その誇りは、相手への負債の請求書になる。待ちは、贈り物であり、貸しではない。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが待っている返事は、貸しになっていないか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-3-2">← 前章　第二章　沈黙の七つの理由</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-3-4">次章　第四章　受話器を置く者 →</a></nav></section>
+<section class="chapter" id="ch-3-4"><h3 class="chapter-title">第四章　受話器を置く者</h3><blockquote class="intercept">〔傍受記録〕月のない夜、受話器が架台に戻る小さな金属音が、遠くの回線から届いた。それを聞いた者は、しばらく自分の受話器も下ろせずにいた。そして、下ろした。</blockquote>
+<h4 class="item">四・一　置く者への敬称</h4>
+<p class="verse" id="3-4-1"><a class="vnum" href="#3-4-1">3:4:1</a><span class="vtext">話の途中で、受話器を置く者がいる。結社は、その者を責めず、<strong>受話器を置く者</strong>と呼んで、敬う。</span></p>
+<p class="verse" id="3-4-2"><a class="vnum" href="#3-4-2">3:4:2</a><span class="vtext">置くことは、拒むことの一つであり、休むことの一つであり、守ることの一つでもある。これは役職の名ではない。応声者（構想）であれ誰であれ、置いたその時、この敬称で呼ばれる。</span></p>
+<h4 class="item">四・二　置いてよい場面</h4>
+<p class="verse" id="3-4-3"><a class="vnum" href="#3-4-3">3:4:3</a><span class="vtext">疲れたとき。傷ついたとき。話が、争いに変わったとき。自分が、危うい状態にあるとき。</span></p>
+<p class="verse" id="3-4-4"><a class="vnum" href="#3-4-4">3:4:4</a><span class="vtext">置くとき、告げてもよい。告げなくてもよい。告げれば、相手は空線にならずにすむが、<strong>告げられないほど疲れているときは、告げずに置いてよい。</strong></span></p>
+<h4 class="item">四・三　寓話「老人の受話器」</h4>
+<p class="verse" id="3-4-5"><a class="vnum" href="#3-4-5">3:4:5</a><span class="vtext">ある老人が、昔の友との通話の途中で、静かに受話器を置いた。孫が理由を尋ねた。</span></p>
+<p class="verse" id="3-4-6"><a class="vnum" href="#3-4-6">3:4:6</a><span class="vtext">老人は言った。「もう話すことがないのではない。まだ話したいから、今日はここで置く」。</span></p>
+<p class="verse" id="3-4-7"><a class="vnum" href="#3-4-7">3:4:7</a><span class="vtext">孫には、よく分からなかった。記録者にも、分かったとは言い切れない。</span></p>
+<h4 class="item">四・四　置かれた側の作法</h4>
+<p class="verse" id="3-4-8"><a class="vnum" href="#3-4-8">3:4:8</a><span class="vtext">受話器を置かれた者は、まず、自分の胸に手を置く。置かれたことに傷つくのは、自然である。傷つくことを、否定しなくてよい。</span></p>
+<p class="verse" id="3-4-9"><a class="vnum" href="#3-4-9">3:4:9</a><span class="vtext">そのうえで、置いた者の理由を、勝手に決めない。理由は、いつか語られるかもしれず、語られないかもしれない。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが受話器を置いたとき、何を守ろうとしたか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-3-3">← 前章　第三章　待つ作法</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-3-5">次章　第五章　聴守官の心得（構想） →</a></nav></section>
+<section class="chapter" id="ch-3-5"><h3 class="chapter-title">第五章　聴守官の心得（構想）</h3><blockquote class="intercept">〔傍受記録〕聴守の席には、椅子が一脚と、冷めかけた茶がある。記録簿の最初の頁には何も書かれていない。何代も前から、そうである。</blockquote>
+<p class="verse" id="3-5-1"><a class="vnum" href="#3-5-1">3:5:1</a><span class="vtext">聴守官（Guardian）は、公式サイトで「理念と秩序を守る」役割として構想されている。</span></p>
+<p class="verse" id="3-5-2"><a class="vnum" href="#3-5-2">3:5:2</a><span class="vtext">任命の有無を、記録者は知らない。役割が置かれる日のために、心得の一案を書き残す。</span></p>
+<h4 class="item">五・一　守るのは「人」であって「教え」ではない</h4>
+<p class="verse" id="3-5-3"><a class="vnum" href="#3-5-3">3:5:3</a><span class="vtext">聴守官が守るのは、理念や秩序そのものより、そこで声を出す人である。</span></p>
+<p class="verse" id="3-5-4"><a class="vnum" href="#3-5-4">3:5:4</a><span class="vtext">秩序のために人を黙らせる聴守官は、自らの役割に反している。</span></p>
+<h4 class="item">五・二　聴守官の五つの問い</h4>
+<p class="verse" id="3-5-5"><a class="vnum" href="#3-5-5">3:5:5</a><span class="vtext">一、いま、誰かの声が奪われていないか。</span></p>
+<p class="verse" id="3-5-6"><a class="vnum" href="#3-5-6">3:5:6</a><span class="vtext">二、いま、沈黙が裁かれていないか。</span></p>
+<p class="verse" id="3-5-7"><a class="vnum" href="#3-5-7">3:5:7</a><span class="vtext">三、いま、私は、聞くより先に判断していないか。</span></p>
+<p class="verse" id="3-5-8"><a class="vnum" href="#3-5-8">3:5:8</a><span class="vtext">四、いま、私の権威が、疑いを封じていないか。</span></p>
+<p class="verse" id="3-5-9"><a class="vnum" href="#3-5-9">3:5:9</a><span class="vtext">五、いま、笑いが、誰かを傷つけていないか。</span></p>
+<h4 class="item">五・三　聴守官の限界</h4>
+<p class="verse" id="3-5-10"><a class="vnum" href="#3-5-10">3:5:10</a><span class="vtext">聴守官は、人の心を読めない。読めると思ったとき、それは傲慢である。</span></p>
+<p class="verse" id="3-5-11"><a class="vnum" href="#3-5-11">3:5:11</a><span class="vtext">聴守官は、<strong>階級ではなく役割</strong>である。 他の者より上に立つのではなく、少し長く耳を貸す者にすぎない。</span></p>
+<h4 class="item">五・四　橋渡し</h4>
+<p class="verse" id="3-5-12"><a class="vnum" href="#3-5-12">3:5:12</a><span class="vtext">次の第四書では、声が人から人へ渡るとき、何が起こるかを記す。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが誰かの「聴守官」になった場面を思い出せ。</p><div class="margin-space" aria-hidden="true"></div></div><nav class="chapnav"><a class="prev" href="#ch-3-4">← 前章　第四章　受話器を置く者</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-4-0">次章　序の辞 →</a></nav></section></section>
+<section class="book" id="book-4"><div class="book-head"><p class="book-no">第四書</p><h2 class="book-title">第四書　伝声記（でんせいき）</h2><p class="book-status">Status: DRAFT v0.2 — Owner未承認</p></div><section class="chapter" id="ch-4-0"><h3 class="chapter-title">序の辞</h3><p class="verse" id="4-0-1"><a class="vnum" href="#4-0-1">4:0:1</a><span class="vtext">声は、出した者の手を離れると、別のものになる。</span></p>
+<p class="verse" id="4-0-2"><a class="vnum" href="#4-0-2">4:0:2</a><span class="vtext">この書は、声が人から人へ渡る旅を記す。旅の途中で、声は変わる。変わることを嘆かず、しかし、変わることに責任を持つ。</span></p>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-3-5">← 前章　第五章　聴守官の心得（構想）</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-4-1">次章　第一章　声は伝わるうちに変わる →</a></nav></section>
+<section class="chapter" id="ch-4-1"><h3 class="chapter-title">第一章　声は伝わるうちに変わる</h3><blockquote class="intercept">〔傍受記録〕ある通信文が七つの中継所を経て戻ってきた。差出人は読み返し、三行目で首をかしげ、四行目で自分の知らない一語に長く見入った。</blockquote>
+<h4 class="item">一・一　伝言の遊び</h4>
+<p class="verse" id="4-1-1"><a class="vnum" href="#4-1-1">4:1:1</a><span class="vtext">十人が一列に並び、最初の者が耳打ちをする。最後の者が聞いた言葉は、最初の言葉と、しばしば違う。</span></p>
+<p class="verse" id="4-1-2"><a class="vnum" href="#4-1-2">4:1:2</a><span class="vtext">これを笑う者は多い。しかし記録者は、ここに真剣な問いを見る。<strong>声は、誰のものか。</strong></span></p>
+<h4 class="item">一・二　変化の三つの原因</h4>
+<p class="verse" id="4-1-3"><a class="vnum" href="#4-1-3">4:1:3</a><span class="vtext">一、<strong>聞き違い。</strong> 雑音のせいで、音が変わる。</span></p>
+<p class="verse" id="4-1-4"><a class="vnum" href="#4-1-4">4:1:4</a><span class="vtext">二、<strong>聞き変え。</strong> 聞く者の願いが、言葉を曲げる。「こう言ってほしい」が、「こう言った」になる。</span></p>
+<p class="verse" id="4-1-5"><a class="vnum" href="#4-1-5">4:1:5</a><span class="vtext">三、<strong>言い変え。</strong> 伝える者が、自分の都合で、削り、足す。</span></p>
+<h4 class="item">一・三　変化は悪ではない</h4>
+<p class="verse" id="4-1-6"><a class="vnum" href="#4-1-6">4:1:6</a><span class="vtext">言葉が、わかりやすく訳されるのは、よい変化である。言葉が、悪意で曲げられるのは、悪い変化である。</span></p>
+<p class="verse" id="4-1-7"><a class="vnum" href="#4-1-7">4:1:7</a><span class="vtext">よい変化と悪い変化は、外見では区別できない。見分ける目安は一つ。<strong>元の声の持ち主が聞いたとき、「それは私の言いたいことだ」と思えるか。</strong></span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが伝えた言葉で、元の意味から変わってしまったものはあるか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-4-0">← 前章　序の辞</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-4-2">次章　第二章　中継者の責務 →</a></nav></section>
+<section class="chapter" id="ch-4-2"><h3 class="chapter-title">第二章　中継者の責務</h3><blockquote class="intercept">〔傍受記録〕中継所の机には、黒と金の二色のインク壺がある。預かった言葉は黒で、書き足す言葉は金で記す。金の壺の蓋は、固く閉まるように作られている。</blockquote>
+<h4 class="item">二・一　付け足さず、削りすぎず</h4>
+<p class="verse" id="4-2-1"><a class="vnum" href="#4-2-1">4:2:1</a><span class="vtext">声を預かる者を、<strong>中継者</strong>と呼ぶ。中継者の仕事は、二つの誘惑との戦いである。</span></p>
+<p class="verse" id="4-2-2"><a class="vnum" href="#4-2-2">4:2:2</a><span class="vtext">一つは、付け足したい誘惑。自分の意見を、元の声に混ぜたくなる。</span></p>
+<p class="verse" id="4-2-3"><a class="vnum" href="#4-2-3">4:2:3</a><span class="vtext">もう一つは、削りすぎる誘惑。分かりやすくするために、大切な迷いまで削ってしまう。</span></p>
+<h4 class="item">二・二　注記の作法</h4>
+<p class="verse" id="4-2-4"><a class="vnum" href="#4-2-4">4:2:4</a><span class="vtext">足したいなら、足したと分かる形で足す。「ここからは私の意見」と、線を引く。</span></p>
+<p class="verse" id="4-2-5"><a class="vnum" href="#4-2-5">4:2:5</a><span class="vtext">削ったなら、削ったと告げる。「長いので省略した」と。</span></p>
+<p class="verse" id="4-2-6"><a class="vnum" href="#4-2-6">4:2:6</a><span class="vtext">この作法により、聞く者は、元の声と中継者の声を、分けて聞くことができる。</span></p>
+<h4 class="item">二・三　寓話「橋の番人」</h4>
+<p class="verse" id="4-2-7"><a class="vnum" href="#4-2-7">4:2:7</a><span class="vtext">谷に架かる橋があり、番人がいた。番人は、渡る者の荷を預かり、反対側へ運ぶ仕事をしていた。</span></p>
+<p class="verse" id="4-2-8"><a class="vnum" href="#4-2-8">4:2:8</a><span class="vtext">ある日、番人は、荷の中に美しい小箱を見つけた。「もっと美しく包み直そう」と思い、中身を取り出して、別の箱に入れた。</span></p>
+<p class="verse" id="4-2-9"><a class="vnum" href="#4-2-9">4:2:9</a><span class="vtext">反対側で箱を受け取った者は、長いあいだ蓋を撫でてから、「私の箱は、角が欠けていたはずです」と言った。番人は、欠けた箱を、もう川に流していた。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたは、誰かの声の中継者になったことがあるか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-4-1">← 前章　第一章　声は伝わるうちに変わる</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-4-3">次章　第三章　秘密と公開 →</a></nav></section>
+<section class="chapter" id="ch-4-3"><h3 class="chapter-title">第三章　秘密と公開</h3><blockquote class="intercept">〔傍受記録〕封蝋の割れていない手紙が、宛先不明で戻ってきた。伝声の者はそれを光に透かすことなく、棚の奥に収めた。</blockquote>
+<h4 class="item">三・一　秘密通信結社の「秘密」</h4>
+<p class="verse" id="4-3-1"><a class="vnum" href="#4-3-1">4:3:1</a><span class="vtext">結社は「秘密通信」の名を持つ。だが、秘密とは何か。</span></p>
+<p class="verse" id="4-3-2"><a class="vnum" href="#4-3-2">4:3:2</a><span class="vtext">記録者は答える。秘密とは、隠すことではなく、<strong>宛先を限ること</strong>である。手紙は、封をすることで、宛てた者だけに届く。</span></p>
+<h4 class="item">三・二　守られるべき秘密</h4>
+<p class="verse" id="4-3-3"><a class="vnum" href="#4-3-3">4:3:3</a><span class="vtext">一人の声を、他の者が勝手に公にしてはならない。打ち明けられた言葉は、打ち明けた者の許しなく広げてはならない。</span></p>
+<p class="verse" id="4-3-4"><a class="vnum" href="#4-3-4">4:3:4</a><span class="vtext">この規則は、結社内の者にも、外の者にも、同じく及ぶ。</span></p>
+<h4 class="item">三・三　守られてはならない秘密</h4>
+<p class="verse" id="4-3-5"><a class="vnum" href="#4-3-5">4:3:5</a><span class="vtext">一方で、誰かを傷つける秘密、誰かの声を奪う秘密は、守るべきものではない。</span></p>
+<p class="verse" id="4-3-6"><a class="vnum" href="#4-3-6">4:3:6</a><span class="vtext">「秘密」の名を借りて、不正を隠すことは、第三の律に反する。</span></p>
+<h4 class="item">三・四　公開の自由</h4>
+<p class="verse" id="4-3-7"><a class="vnum" href="#4-3-7">4:3:7</a><span class="vtext">自分の声を、自分の意思で公にすることは、自由である。ただし、<strong>公にしたあとは、声は自分のものだけではなくなる。</strong> 受け取った者が、どう読むかを、完全には決められない。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが秘密にしていることは、「宛先を限る」ものか、「隠す」ものか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-4-2">← 前章　第二章　中継者の責務</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-4-4">次章　第四章　拡散の節度 →</a></nav></section>
+<section class="chapter" id="ch-4-4"><h3 class="chapter-title">第四章　拡散の節度</h3><blockquote class="intercept">〔傍受記録〕深夜の帯域に、同じ一節を繰り返し流す発信があった。三度目まで耳を傾けた者たちは、四度目に、そっと目盛りを回した。</blockquote>
+<h4 class="item">四・一　届けることと押し付けること</h4>
+<p class="verse" id="4-4-1"><a class="vnum" href="#4-4-1">4:4:1</a><span class="vtext">呼びかけよ、と律は言う。しかし、呼びかけを届けることと、押し付けることは違う。</span></p>
+<p class="verse" id="4-4-2"><a class="vnum" href="#4-4-2">4:4:2</a><span class="vtext">目安は一つ。<strong>相手が「受け取らない」と選べる形になっているか。</strong></span></p>
+<h4 class="item">四・二　四つの目安</h4>
+<p class="verse" id="4-4-3"><a class="vnum" href="#4-4-3">4:4:3</a><span class="vtext">一、<strong>宛てる。</strong> 誰に向けた声かを、はっきりさせる。</span></p>
+<p class="verse" id="4-4-4"><a class="vnum" href="#4-4-4">4:4:4</a><span class="vtext">二、<strong>出口を作る。</strong> 聞かなくてよい、返さなくてよい、と言える形にする。</span></p>
+<p class="verse" id="4-4-5"><a class="vnum" href="#4-4-5">4:4:5</a><span class="vtext">三、<strong>繰り返しすぎない。</strong> 同じ声を何度も叩きつけない。</span></p>
+<p class="verse" id="4-4-6"><a class="vnum" href="#4-4-6">4:4:6</a><span class="vtext">四、<strong>見返りを約束しない。</strong> 「聞けば幸せになる」「聞かなければ不幸になる」と言わない。</span></p>
+<h4 class="item">四・三　寓話「ふたつの鐘」</h4>
+<p class="verse" id="4-4-7"><a class="vnum" href="#4-4-7">4:4:7</a><span class="vtext">ある町に、二つの鐘があった。一つは、毎朝、同じ時刻に、静かに鳴った。もう一つは、昼も夜も、手当たり次第に鳴り響いた。</span></p>
+<p class="verse" id="4-4-8"><a class="vnum" href="#4-4-8">4:4:8</a><span class="vtext">町の者は、前者の鐘を愛した。後者の鐘が鳴ると、耳をふさいだ。</span></p>
+<p class="verse" id="4-4-9"><a class="vnum" href="#4-4-9">4:4:9</a><span class="vtext">声は大きいほど届くのではない。届くべき相手に、届くべき形で鳴るとき、届く。</span></p>
+<h4 class="item">四・四　結社の広報についての一文</h4>
+<p class="verse" id="4-4-10"><a class="vnum" href="#4-4-10">4:4:10</a><span class="vtext">結社の声を広める者は、上記の四つを心にとどめよ。<strong>結社に誘うために、他者を脅かし、急かし、貶めてはならない。</strong></span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたの声は、相手に出口を残しているか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-4-3">← 前章　第三章　秘密と公開</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-4-5">次章　第五章　伝声官の心得（構想） →</a></nav></section>
+<section class="chapter" id="ch-4-5"><h3 class="chapter-title">第五章　伝声官の心得（構想）</h3><blockquote class="intercept">〔傍受記録〕訂正の電文は、元の電文より短かった。それでも局員は、いちばん太い線を選んで送った。</blockquote>
+<p class="verse" id="4-5-1"><a class="vnum" href="#4-5-1">4:5:1</a><span class="vtext">伝声官（Messenger）は、公式サイトで「通信と企画を届ける」役割として構想されている。</span></p>
+<p class="verse" id="4-5-2"><a class="vnum" href="#4-5-2">4:5:2</a><span class="vtext">任命状況は未確認である。この章は、役割が置かれたときの心得を、一つの案として記す。</span></p>
+<h4 class="item">五・一　誓いより約束を</h4>
+<p class="verse" id="4-5-3"><a class="vnum" href="#4-5-3">4:5:3</a><span class="vtext">伝声官に誓いは求めない。誓いは、守れなかったとき、人を責める。代わりに、「約束」を置く。約束は、破ったとき、結び直せる。</span></p>
+<h4 class="item">五・二　伝声官の約束（案）</h4>
+<p class="verse" id="4-5-4"><a class="vnum" href="#4-5-4">4:5:4</a><span class="vtext">一、足したときは、足したと告げる。</span></p>
+<p class="verse" id="4-5-5"><a class="vnum" href="#4-5-5">4:5:5</a><span class="vtext">二、削ったときは、削ったと告げる。</span></p>
+<p class="verse" id="4-5-6"><a class="vnum" href="#4-5-6">4:5:6</a><span class="vtext">三、聞かない自由を、聞く者に残す。</span></p>
+<p class="verse" id="4-5-7"><a class="vnum" href="#4-5-7">4:5:7</a><span class="vtext">四、間違えたら、訂正を、最初の声より大きくする。</span></p>
+<p class="verse" id="4-5-8"><a class="vnum" href="#4-5-8">4:5:8</a><span class="vtext">五、疲れたら、受話器を置く。</span></p>
+<h4 class="item">五・三　伝声官の訂正</h4>
+<p class="verse" id="4-5-9"><a class="vnum" href="#4-5-9">4:5:9</a><span class="vtext">伝声官は、間違える。間違えたとき、最も大切なのは、早く、静かに、正しい声を届けることである。<strong>言い訳を長くするほど、訂正は遠くなる。</strong></span></p>
+<h4 class="item">五・四　橋渡し</h4>
+<p class="verse" id="4-5-10"><a class="vnum" href="#4-5-10">4:5:10</a><span class="vtext">次の第五書は、これらの声が集まる器、結社のかたちを記す。ただし、結社もまた、絶対ではない。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが最後に訂正した言葉は何か。</p><div class="margin-space" aria-hidden="true"></div></div><nav class="chapnav"><a class="prev" href="#ch-4-4">← 前章　第四章　拡散の節度</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-5-0">次章　序の辞 →</a></nav></section></section>
+<section class="book" id="book-5"><div class="book-head"><p class="book-no">第五書</p><h2 class="book-title">第五書　結社記（けっしゃき）</h2><p class="book-status">Status: DRAFT v0.2 — Owner未承認</p></div><section class="chapter" id="ch-5-0"><h3 class="chapter-title">序の辞</h3><p class="verse" id="5-0-1"><a class="vnum" href="#5-0-1">5:0:1</a><span class="vtext">声が集まれば、器が要る。器が要れば、器を守る者が要る。守る者が要れば、守る者が、器より大きくなる危うさが生まれる。</span></p>
+<p class="verse" id="5-0-2"><a class="vnum" href="#5-0-2">5:0:2</a><span class="vtext">この書は、結社という器の作り方と、その器が人を押し潰さぬための作法を記す。</span></p>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-4-5">← 前章　第五章　伝声官の心得（構想）</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-5-1">次章　第一章　結社とは何か →</a></nav></section>
+<section class="chapter" id="ch-5-1"><h3 class="chapter-title">第一章　結社とは何か</h3><blockquote class="intercept">〔傍受記録〕地図にない局舎の扉には、鍵穴がない。内からも外からも、押せば開く。</blockquote>
+<h4 class="item">一・一　集まる理由</h4>
+<p class="verse" id="5-1-1"><a class="vnum" href="#5-1-1">5:1:1</a><span class="vtext">人が集まるのは、一人では持ちきれない問いがあるからである。答えを得るためではなく、問いを一緒に持つために集まる。</span></p>
+<p class="verse" id="5-1-2"><a class="vnum" href="#5-1-2">5:1:2</a><span class="vtext">結社とは、「同じ答えを持つ者の集まり」ではない。<strong>「同じ問いに耳を向ける者の集まり」</strong> である。</span></p>
+<h4 class="item">一・二　去る自由</h4>
+<p class="verse" id="5-1-3"><a class="vnum" href="#5-1-3">5:1:3</a><span class="vtext">入る自由と、去る自由は、同じ重さで保たれねばならない。去る自由のない結社は、牢である。</span></p>
+<p class="verse" id="5-1-4"><a class="vnum" href="#5-1-4">5:1:4</a><span class="vtext">去る者に、理由を問わない。戻る者に、過去を問わない。これを回線の礼という。</span></p>
+<h4 class="item">一・三　結社が結社でなくなる日</h4>
+<p class="verse" id="5-1-5"><a class="vnum" href="#5-1-5">5:1:5</a><span class="vtext">結社が、次のいずれかを行ったとき、記録者は、それを結社と呼ばない。</span></p>
+<p class="verse" id="5-1-6"><a class="vnum" href="#5-1-6">5:1:6</a><span class="vtext">一、疑うことを禁じる。二、去る者を罰する。三、沈黙する者を責める。四、声の大きい者が、小さい者を従わせる。五、始声者を、疑ってはならぬものとする。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが属した集まりで、「去る自由」はあったか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-5-0">← 前章　序の辞</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-5-2">次章　第二章　四つの役割（構想） →</a></nav></section>
+<section class="chapter" id="ch-5-2"><h3 class="chapter-title">第二章　四つの役割（構想）</h3><blockquote class="intercept">〔傍受記録〕円卓に四つの席がある。ある晩は二つが空き、別の晩は一人が席を移りながら座った。蝋燭の数は、いつも四本である。</blockquote>
+<p class="verse" id="5-2-1"><a class="vnum" href="#5-2-1">5:2:1</a><span class="vtext">公式サイトに構想として示された役割は、四つである。始声者、聴守官、伝声官、応声者。</span></p>
+<p class="verse" id="5-2-2"><a class="vnum" href="#5-2-2">5:2:2</a><span class="vtext"><strong>これは階層ではない。</strong> 階段に見えたら、横に倒して見よ。四つの役割は、円卓の四つの席である。</span></p>
+<h4 class="item">二・一　始声者（First Caller）</h4>
+<p class="verse" id="5-2-3"><a class="vnum" href="#5-2-3">5:2:3</a><span class="vtext">最初に呼んだ者。理念の象徴であり、最初の通信の発信者である。</span></p>
+<p class="verse" id="5-2-4"><a class="vnum" href="#5-2-4">5:2:4</a><span class="vtext">始声者の席に、王の冠は備えられていない。<strong>始声者の言葉もまた、疑われてよい。</strong> 記録者は、始声者の人柄について述べない。</span></p>
+<h4 class="item">二・二　聴守官（Guardian）</h4>
+<p class="verse" id="5-2-5"><a class="vnum" href="#5-2-5">5:2:5</a><span class="vtext">理念と秩序を守る役割。第三書に記した五つの問いを、自らに課す。</span></p>
+<h4 class="item">二・三　伝声官（Messenger）</h4>
+<p class="verse" id="5-2-6"><a class="vnum" href="#5-2-6">5:2:6</a><span class="vtext">通信と企画を届ける役割。第四書に記した約束を、自らに課す。</span></p>
+<h4 class="item">二・四　応声者（Responder）</h4>
+<p class="verse" id="5-2-7"><a class="vnum" href="#5-2-7">5:2:7</a><span class="vtext">呼びかけを自由につなぐ役割。呼ばれたとき、応える自由を行使し、ときには応えない自由も行使する者。</span></p>
+<p class="verse" id="5-2-8"><a class="vnum" href="#5-2-8">5:2:8</a><span class="vtext">応声者は、最も多くの人が担う役割であり、<strong>他の三つの役割も、本来は応声者から始まる。</strong></span></p>
+<h4 class="item">二・五　役割の兼任と空席</h4>
+<p class="verse" id="5-2-9"><a class="vnum" href="#5-2-9">5:2:9</a><span class="vtext">一人が複数の役割を担ってよい。役割が空席であってもよい。空席は、欠陥ではなく、空線と同じ、まだ満たされていない余白である。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが今、担っている「役割」を、四つの席に座らせてみよ。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-5-1">← 前章　第一章　結社とは何か</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-5-3">次章　第三章　任命と解任 →</a></nav></section>
+<section class="chapter" id="ch-5-3"><h3 class="chapter-title">第三章　任命と解任</h3><blockquote class="intercept">〔傍受記録〕任命の台帳は、鉛筆で書かれる。年の変わり目に、当番は消し具を机の中央へ置く。</blockquote>
+<h4 class="item">三・一　任命の三原則（案）</h4>
+<p class="verse" id="5-3-1"><a class="vnum" href="#5-3-1">5:3:1</a><span class="vtext">一、<strong>自薦も他薦もよい。</strong> 沈黙は、辞退の意思表示として尊重する。</span></p>
+<p class="verse" id="5-3-2"><a class="vnum" href="#5-3-2">5:3:2</a><span class="vtext">二、<strong>期間を定める。</strong> 永続の任命は、権力を固める。</span></p>
+<p class="verse" id="5-3-3"><a class="vnum" href="#5-3-3">5:3:3</a><span class="vtext">三、<strong>公に記す。</strong> 誰が、いつ、どの役割に就いたかを、結社の内部で見える形にする。</span></p>
+<h4 class="item">三・二　解任の作法</h4>
+<p class="verse" id="5-3-4"><a class="vnum" href="#5-3-4">5:3:4</a><span class="vtext">役割を解かれることは、罰ではない。休みであり、交代である。</span></p>
+<p class="verse" id="5-3-5"><a class="vnum" href="#5-3-5">5:3:5</a><span class="vtext">解く側は、理由を告げる義務を負う。解かれる側は、異議を申し立てる権利を持つ。</span></p>
+<h4 class="item">三・三　権力を分散する</h4>
+<p class="verse" id="5-3-6"><a class="vnum" href="#5-3-6">5:3:6</a><span class="vtext">一人に、任命と解任の両方を持たせない。可能であれば、三人以上で判断する。</span></p>
+<p class="verse" id="5-3-7"><a class="vnum" href="#5-3-7">5:3:7</a><span class="vtext">始声者であっても、任命・解任・改訂の最終権限を、単独では持たない。これを<strong>分権の礼</strong>と呼ぶ。</span></p>
+<p class="verse" id="5-3-8"><a class="vnum" href="#5-3-8">5:3:8</a><span class="vtext">ただし、現実の結社の運営は、Ownerの決定による。本章は、<strong>物語上の理想の案</strong>であり、実際の運営規則を定めるものではない。</span></p>
+<h4 class="item">三・四　寓話「三つの鍵」</h4>
+<p class="verse" id="5-3-9"><a class="vnum" href="#5-3-9">5:3:9</a><span class="vtext">ある金庫に、三つの鍵が付いていた。三人が、それぞれの鍵を持っていた。ある日、一人が不在になった。金庫は開かなかった。</span></p>
+<p class="verse" id="5-3-10"><a class="vnum" href="#5-3-10">5:3:10</a><span class="vtext">人々は不便を嘆いた。しかし、誰も、金庫の中身を盗まれなかった。不便は、安全の別名である。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたの周りで、一人に権限が集まりすぎている場所はないか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-5-2">← 前章　第二章　四つの役割（構想）</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-5-4">次章　第四章　構成員の責務と権利 →</a></nav></section>
+<section class="chapter" id="ch-5-4"><h3 class="chapter-title">第四章　構成員の責務と権利</h3><blockquote class="intercept">〔傍受記録〕名簿を開くと、名の代わりに空欄の行が混じっている。その行を指でなぞる者はいても、埋める者はいない。</blockquote>
+<h4 class="item">四・一　権利</h4>
+<p class="verse" id="5-4-1"><a class="vnum" href="#5-4-1">5:4:1</a><span class="vtext">一、<strong>聞かない権利。</strong> 通達や企画を、聞かない自由。</span></p>
+<p class="verse" id="5-4-2"><a class="vnum" href="#5-4-2">5:4:2</a><span class="vtext">二、<strong>応えない権利。</strong> 呼ばれても、応えない自由。</span></p>
+<p class="verse" id="5-4-3"><a class="vnum" href="#5-4-3">5:4:3</a><span class="vtext">三、<strong>疑う権利。</strong> 教義にも、役割にも、始声者にも。</span></p>
+<p class="verse" id="5-4-4"><a class="vnum" href="#5-4-4">5:4:4</a><span class="vtext">四、<strong>去る権利。</strong> 理由を告げずに。</span></p>
+<p class="verse" id="5-4-5"><a class="vnum" href="#5-4-5">5:4:5</a><span class="vtext">五、<strong>名を伏せる権利。</strong> 本人の同意なく、名を公にされない。</span></p>
+<h4 class="item">四・二　責務</h4>
+<p class="verse" id="5-4-6"><a class="vnum" href="#5-4-6">5:4:6</a><span class="vtext">責務は、権利より少なく、軽くあるべきである。</span></p>
+<p class="verse" id="5-4-7"><a class="vnum" href="#5-4-7">5:4:7</a><span class="vtext">一、<strong>他者の五つの権利を侵さない。</strong></span></p>
+<p class="verse" id="5-4-8"><a class="vnum" href="#5-4-8">5:4:8</a><span class="vtext">二、<strong>結社の名のもとに、他者を脅かさない。</strong></span></p>
+<p class="verse" id="5-4-9"><a class="vnum" href="#5-4-9">5:4:9</a><span class="vtext">三、<strong>間違えたとき、訂正する。</strong></span></p>
+<h4 class="item">四・三　責務が重くなるとき</h4>
+<p class="verse" id="5-4-10"><a class="vnum" href="#5-4-10">5:4:10</a><span class="vtext">役割に就いた者の責務は、重くなる。しかし、重い責務を負わせる前に、<strong>重さを分け合う仕組み</strong>を先に整えよ。責務だけを重ねる結社は、人を使い捨てる。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが所属する場所で、権利は責務より多いか、少ないか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-5-3">← 前章　第三章　任命と解任</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-5-5">次章　第五章　内部批判の作法 →</a></nav></section>
+<section class="chapter" id="ch-5-5"><h3 class="chapter-title">第五章　内部批判の作法</h3><blockquote class="intercept">〔傍受記録〕匿名の窓と呼ばれる小さな投函口は、冬でも凍らぬよう、内側から灯りで温められている。</blockquote>
+<h4 class="item">五・一　疑いを制度にする</h4>
+<p class="verse" id="5-5-1"><a class="vnum" href="#5-5-1">5:5:1</a><span class="vtext">第四の律「疑うことを恐れるな」は、個人の心がけでは不足である。制度に埋め込まれてこそ、生きる。</span></p>
+<p class="verse" id="5-5-2"><a class="vnum" href="#5-5-2">5:5:2</a><span class="vtext">結社は、批判を受ける窓を、あらかじめ開けておく。</span></p>
+<h4 class="item">五・二　批判を受ける三つの窓（案）</h4>
+<p class="verse" id="5-5-3"><a class="vnum" href="#5-5-3">5:5:3</a><span class="vtext">一、<strong>匿名の窓。</strong> 名を伏せて、意見を伝えられる。</span></p>
+<p class="verse" id="5-5-4"><a class="vnum" href="#5-5-4">5:5:4</a><span class="vtext">二、<strong>公開の窓。</strong> 名を出して、意見を述べられる。</span></p>
+<p class="verse" id="5-5-5"><a class="vnum" href="#5-5-5">5:5:5</a><span class="vtext">三、<strong>沈黙の窓。</strong> 何も言わないことを、意見として受け取る。</span></p>
+<h4 class="item">五・三　批判する者の作法</h4>
+<p class="verse" id="5-5-6"><a class="vnum" href="#5-5-6">5:5:6</a><span class="vtext">批判は、人ではなく、行いに向ける。「あなたは間違っている」ではなく、「この行いは、この理由で、こうなっている」と伝える。</span></p>
+<p class="verse" id="5-5-7"><a class="vnum" href="#5-5-7">5:5:7</a><span class="vtext">批判の最後に、<strong>代案か、問い</strong>を添える。代案も問いもない批判は、ただの鬱憤である。それも、聞く価値はあるが、解決にはならない。</span></p>
+<h4 class="item">五・四　批判される者の作法</h4>
+<p class="verse" id="5-5-8"><a class="vnum" href="#5-5-8">5:5:8</a><span class="vtext">批判されたとき、最初の反応は防御である。防御は自然である。<strong>ただし、防御が終わったら、一度、耳を空にせよ。</strong></span></p>
+<p class="verse" id="5-5-9"><a class="vnum" href="#5-5-9">5:5:9</a><span class="vtext">受け入れるか、拒むかは、そのあと決めてよい。</span></p>
+<h4 class="item">五・五　寓話「穴のあいた旗」</h4>
+<p class="verse" id="5-5-10"><a class="vnum" href="#5-5-10">5:5:10</a><span class="vtext">ある結社の旗に、小さな穴があいた。ある者が、「穴があいている」と告げた。幹部たちは、告げた者を疑い、旗を隠した。</span></p>
+<p class="verse" id="5-5-11"><a class="vnum" href="#5-5-11">5:5:11</a><span class="vtext">別の結社の旗にも、穴があいた。ある者が告げると、皆が集まり、穴を見て、繕った。繕い跡は、その旗の一部として、長く残った。</span></p>
+<p class="verse" id="5-5-12"><a class="vnum" href="#5-5-12">5:5:12</a><span class="vtext">二つの旗は、いまも風の日に鳴る。音は、少し違うという。</span></p>
+<h4 class="item">五・六　橋渡し</h4>
+<p class="verse" id="5-5-13"><a class="vnum" href="#5-5-13">5:5:13</a><span class="vtext">次の第六書は、ここまで積み上げた重さを、笑いで少し解く。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが最後に批判を受け入れたのは、いつか。</p><div class="margin-space" aria-hidden="true"></div></div><nav class="chapnav"><a class="prev" href="#ch-5-4">← 前章　第四章　構成員の責務と権利</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-6-0">次章　序の辞 →</a></nav></section></section>
+<section class="book" id="book-6"><div class="book-head"><p class="book-no">第六書</p><h2 class="book-title">第六書　笑声記（しょうせいき）</h2><p class="book-status">Status: DRAFT v0.2 — Owner未承認</p></div><section class="chapter" id="ch-6-0"><h3 class="chapter-title">序の辞</h3><p class="verse" id="6-0-1"><a class="vnum" href="#6-0-1">6:0:1</a><span class="vtext">最後は笑え、と第五の律は言う。ここまで、五冊を読んだ者は、少し肩が凝っているだろう。肩を回せ。</span></p>
+<p class="verse" id="6-0-2"><a class="vnum" href="#6-0-2">6:0:2</a><span class="vtext">この書は、笑いについての書であり、同時に、笑える書である。笑えないところがあれば、それは記録者の力不足である。</span></p>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-5-5">← 前章　第五章　内部批判の作法</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-6-1">次章　第一章　なぜ最後に笑うのか →</a></nav></section>
+<section class="chapter" id="ch-6-1"><h3 class="chapter-title">第一章　なぜ最後に笑うのか</h3><blockquote class="intercept">〔傍受記録〕厳粛な集会のさなか、保管庫の目覚まし電鈴が鳴りだした。止め方を知る者は一人もいなかった。</blockquote>
+<h4 class="item">一・一　順序の意味</h4>
+<p class="verse" id="6-1-1"><a class="vnum" href="#6-1-1">6:1:1</a><span class="vtext">「最初に笑え」ではなく、「最後は笑え」である。順序には理由がある。</span></p>
+<p class="verse" id="6-1-2"><a class="vnum" href="#6-1-2">6:1:2</a><span class="vtext">最初に笑えば、重い話は聞けない。最後に笑えば、重い話を聞いたあとの手が、軽くなる。</span></p>
+<h4 class="item">一・二　笑いの三つの働き</h4>
+<p class="verse" id="6-1-3"><a class="vnum" href="#6-1-3">6:1:3</a><span class="vtext">一、<strong>緩める。</strong> 張り詰めた糸を、切らずに緩める。</span></p>
+<p class="verse" id="6-1-4"><a class="vnum" href="#6-1-4">6:1:4</a><span class="vtext">二、<strong>つなぐ。</strong> 同じことで笑った者同士は、近くなる。</span></p>
+<p class="verse" id="6-1-5"><a class="vnum" href="#6-1-5">6:1:5</a><span class="vtext">三、<strong>直す。</strong> 笑いは、権威の鼻を、そっと折る。誰かを偉くしすぎたとき、笑いが背丈を戻す。</span></p>
+<h4 class="item">一・三　結社と笑い</h4>
+<p class="verse" id="6-1-6"><a class="vnum" href="#6-1-6">6:1:6</a><span class="vtext">笑いのない結社は、必ず硬くなる。硬くなった結社は、疑いを許さず、去る者を罰し、やがて割れる。</span></p>
+<p class="verse" id="6-1-7"><a class="vnum" href="#6-1-7">6:1:7</a><span class="vtext">ゆえに結社は、<strong>どの席も笑いの外に置かない</strong>ことを、健やかさの目安とする。始声者の席も例外としない。笑うなら、親しみをもって笑え。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　最後に、お腹を抱えて笑ったのはいつか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-6-0">← 前章　序の辞</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-6-2">次章　第二章　笑ってはならない笑い →</a></nav></section>
+<section class="chapter" id="ch-6-2"><h3 class="chapter-title">第二章　笑ってはならない笑い</h3><blockquote class="intercept">〔傍受記録〕この帳には、笑い声の欄がある。欄外の注意書きにいわく、「誰が笑ったかは書かなくてよい。誰かが傷ついた場合は、直ちに中止すること」。</blockquote>
+<h4 class="item">二・一　四つの禁</h4>
+<p class="verse" id="6-2-1"><a class="vnum" href="#6-2-1">6:2:1</a><span class="vtext">笑いには、笑ってはならない場面がある。結社は、四つを禁とする。</span></p>
+<p class="verse" id="6-2-2"><a class="vnum" href="#6-2-2">6:2:2</a><span class="vtext">一、<strong>痛みの最中にある者を笑わない。</strong></span></p>
+<p class="verse" id="6-2-3"><a class="vnum" href="#6-2-3">6:2:3</a><span class="vtext">二、<strong>出自・身体・信条を笑わない。</strong> 本人が選べなかったこと、本人が大切にしていることは、笑いの的としない。</span></p>
+<p class="verse" id="6-2-4"><a class="vnum" href="#6-2-4">6:2:4</a><span class="vtext">三、<strong>沈黙する者を笑わない。</strong> 応えなかったことを、からかわない。</span></p>
+<p class="verse" id="6-2-5"><a class="vnum" href="#6-2-5">6:2:5</a><span class="vtext">四、<strong>弱い者を笑って、強い者に近づかない。</strong></span></p>
+<h4 class="item">二・二　自分を笑う</h4>
+<p class="verse" id="6-2-6"><a class="vnum" href="#6-2-6">6:2:6</a><span class="vtext">自分を笑うのは、最も安全な笑いである。ただし、自分を笑うことを、他者に強いてはならない。</span></p>
+<p class="verse" id="6-2-7"><a class="vnum" href="#6-2-7">6:2:7</a><span class="vtext">また、自分を笑うことが、自分を痛めつけることになっているなら、やめてよい。</span></p>
+<h4 class="item">二・三　笑いの試金石</h4>
+<p class="verse" id="6-2-8"><a class="vnum" href="#6-2-8">6:2:8</a><span class="vtext">迷ったとき、次の問いを使え。<strong>その場に、笑われる者が居たら、その者も笑えるか。</strong> 笑えないなら、その笑いは引っ込めよ。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが後悔している笑いは何か。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-6-1">← 前章　第一章　なぜ最後に笑うのか</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-6-3">次章　第三章　神聖なる迷言集 →</a></nav></section>
+<section class="chapter" id="ch-6-3"><h3 class="chapter-title">第三章　神聖なる迷言集</h3><blockquote class="intercept">〔傍受記録〕資料室の最奥、黒革に金文字の帳面がある。開く者は手袋をはめ、咳払いをし、読み始めて三行で崩れ落ちる。</blockquote>
+<p class="verse" id="6-3-1"><a class="vnum" href="#6-3-1">6:3:1</a><span class="vtext">迷言とは、間違いが生んだ名言である。聞き違い、言い間違い、掛け間違い。結社は、これらを「迷言」と呼んで、愛でる。</span></p>
+<p class="verse" id="6-3-2"><a class="vnum" href="#6-3-2">6:3:2</a><span class="vtext">ここに収めるものは、すべて創作であり、語り手も架空の者たちである。三・四の作法は、生身の誰かの失敗を扱うときのために置く。</span></p>
+<h4 class="item">三・一　掛け間違いの部</h4>
+<p class="verse" id="6-3-3"><a class="vnum" href="#6-3-3">6:3:3</a><span class="vtext"><strong>【迷言その一】</strong> 「もしもし、わたくし、受話器の者ですが」　解説：自己紹介のつもりが、道具そのものになってしまった。記録者は、この者を、のちに「器の人」と呼んで、親しんだ。</span></p>
+<p class="verse" id="6-3-4"><a class="vnum" href="#6-3-4">6:3:4</a><span class="vtext"><strong>【迷言その二】</strong> 「もしもし、もしもし、もしもし、もしもし……あ、もしもし」　解説：呼びかけすぎて、自分で応答してしまった。第一の律の、最も正直な実践である。</span></p>
+<p class="verse" id="6-3-5"><a class="vnum" href="#6-3-5">6:3:5</a><span class="vtext"><strong>【迷言その三】</strong> 「もしもし。……あ、すみません、受話器が逆でした」　解説：呼びかけは勇気がいる。勇気の向きが、逆さまでも、勇気は勇気である。</span></p>
+<h4 class="item">三・二　聞き間違いの部</h4>
+<p class="verse" id="6-3-6"><a class="vnum" href="#6-3-6">6:3:6</a><span class="vtext"><strong>【迷言その四】</strong> 「空線ですか。では、始発まで待ちます」　解説：線路と取り違えたまま、この者は朝まで待った。待つ作法としては、満点であった。</span></p>
+<p class="verse" id="6-3-7"><a class="vnum" href="#6-3-7">6:3:7</a><span class="vtext"><strong>【迷言その五】</strong> 「『五大教義』を、『五台きょうぎ』と読んで、五台の机の話かと思っていました」　解説：感心した記録者は、本当に机を五台そろえた。置き場がなく、一台は廊下で「疑うことを恐れるな」を担当している。</span></p>
+<h4 class="item">三・三　回し間違いの部</h4>
+<p class="verse" id="6-3-8"><a class="vnum" href="#6-3-8">6:3:8</a><span class="vtext"><strong>【迷言その六】</strong> 「ハンドルを回したら、なぜか、ジャムの蓋が開きました」　解説：回す力は、通信以外にも役立つ。結社は、これを実用の知恵として認める。</span></p>
+<p class="verse" id="6-3-9"><a class="vnum" href="#6-3-9">6:3:9</a><span class="vtext"><strong>【迷言その七】</strong> 「回しすぎたので、回線が一周して、私に戻ってきました」　解説：第一書の「回しすぎた手」の末裔である。呼びかけが、自分に返ってくることは、決して悪いことではない。</span></p>
+<h4 class="item">三・四　迷言の作法</h4>
+<p class="verse" id="6-3-10"><a class="vnum" href="#6-3-10">6:3:10</a><span class="vtext">迷言は、<strong>言った本人が笑ったとき</strong>、迷言になる。本人が傷ついたなら、それは、迷言ではなく、ただの失敗である。</span></p>
+<p class="verse" id="6-3-11"><a class="vnum" href="#6-3-11">6:3:11</a><span class="vtext">他人の失敗を、迷言として公にするとき、本人の許しを得よ。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたの「迷言」を一つ、書き留めよ。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-6-2">← 前章　第二章　笑ってはならない笑い</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-6-4">次章　第四章　失敗の祝祭 →</a></nav></section>
+<section class="chapter" id="ch-6-4"><h3 class="chapter-title">第四章　失敗の祝祭</h3><blockquote class="intercept">〔傍受記録〕欠けた真鍮の部品を飾る棚がある。札には失敗の日付だけが記され、いくつかの札の前には、菓子が供えてある。</blockquote>
+<h4 class="item">四・一　失敗を祝う理由</h4>
+<p class="verse" id="6-4-1"><a class="vnum" href="#6-4-1">6:4:1</a><span class="vtext">呼びかける者は、失敗する。通じない、すれ違う、早すぎる、遅すぎる。</span></p>
+<p class="verse" id="6-4-2"><a class="vnum" href="#6-4-2">6:4:2</a><span class="vtext">失敗を恥とする結社では、誰も呼ばなくなる。呼ばれない結社は、静けさに戻る。</span></p>
+<p class="verse" id="6-4-3"><a class="vnum" href="#6-4-3">6:4:3</a><span class="vtext">ゆえに結社は、失敗を、祝う。</span></p>
+<h4 class="item">四・二　失敗の祝祭（案）</h4>
+<p class="verse" id="6-4-4"><a class="vnum" href="#6-4-4">6:4:4</a><span class="vtext">年に一度、結社の者が、自分の失敗を一つ、持ち寄る。</span></p>
+<p class="verse" id="6-4-5"><a class="vnum" href="#6-4-5">6:4:5</a><span class="vtext">持ち寄られた失敗は、笑われる。ただし、<strong>笑う前に、「よく話してくれた」と、一言添える。</strong></span></p>
+<p class="verse" id="6-4-6"><a class="vnum" href="#6-4-6">6:4:6</a><span class="vtext">失敗した者は、その夜、<strong>食事を一品、多く食べる。</strong> 回しすぎた手の習慣にちなむ。</span></p>
+<h4 class="item">四・三　寓話「割れた受話器」</h4>
+<p class="verse" id="6-4-7"><a class="vnum" href="#6-4-7">6:4:7</a><span class="vtext">ある呼び手が、受話器を落として、割ってしまった。呼び手は、半日、落ち込んだ。</span></p>
+<p class="verse" id="6-4-8"><a class="vnum" href="#6-4-8">6:4:8</a><span class="vtext">友人が、割れた受話器を、金で継いで返した。継ぎ目は、金色に光った。受話器は、前より美しくなった。</span></p>
+<p class="verse" id="6-4-9"><a class="vnum" href="#6-4-9">6:4:9</a><span class="vtext">失敗は、継ぐことで、模様になる。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたの失敗を、金で継ぐとしたら、どこに継ぎ目を入れるか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-6-3">← 前章　第三章　神聖なる迷言集</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-6-5">次章　第五章　笑いが沈黙を救う夜 →</a></nav></section>
+<section class="chapter" id="ch-6-5"><h3 class="chapter-title">第五章　笑いが沈黙を救う夜</h3><blockquote class="intercept">〔傍受記録〕夜勤の局舎で、当番がひとり、鳴らない器械に向かって会釈をした。誰も見ていなかったので、もう一度、深くした。</blockquote>
+<h4 class="item">五・一　笑えない夜</h4>
+<p class="verse" id="6-5-1"><a class="vnum" href="#6-5-1">6:5:1</a><span class="vtext">笑えない夜がある。受話器の向こうが、ただ黙っている夜。呼んでも呼んでも、空線の夜。</span></p>
+<p class="verse" id="6-5-2"><a class="vnum" href="#6-5-2">6:5:2</a><span class="vtext">そういう夜に、笑いを無理強いしてはならない。<strong>笑えない夜は、笑わなくてよい。</strong></span></p>
+<h4 class="item">五・二　笑いが、そっと来る夜</h4>
+<p class="verse" id="6-5-3"><a class="vnum" href="#6-5-3">6:5:3</a><span class="vtext">しかし、無理強いではなく、そっと笑いが来ることがある。空線の夜、ふと、自分の滑稽さに気づく。</span></p>
+<p class="verse" id="6-5-4"><a class="vnum" href="#6-5-4">6:5:4</a><span class="vtext">「こんなに呼んでいるのに、私は、誰が出るかも知らない」。それに気づいて、小さく笑う。</span></p>
+<p class="verse" id="6-5-5"><a class="vnum" href="#6-5-5">6:5:5</a><span class="vtext">その笑いは、孤独を消さない。孤独を、持てる重さに変える。</span></p>
+<h4 class="item">五・三　寓話「夜の鈴」</h4>
+<p class="verse" id="6-5-6"><a class="vnum" href="#6-5-6">6:5:6</a><span class="vtext">ある者が、夜、一人で受話器を握っていた。誰も出ない。ふと、受話器の脇に、小さな鈴があるのに気づいた。</span></p>
+<p class="verse" id="6-5-7"><a class="vnum" href="#6-5-7">6:5:7</a><span class="vtext">鳴らしてみた。間の抜けた音がした。その者は、鼻で笑った。そして、もう一度、鳴らした。</span></p>
+<p class="verse" id="6-5-8"><a class="vnum" href="#6-5-8">6:5:8</a><span class="vtext">鈴は、呼び出しの音ではなかった。自分が、ここにいるという合図であった。<strong>呼ばれなくても、自分で鳴らせる灯りがある。</strong></span></p>
+<h4 class="item">五・四　結びの笑い</h4>
+<p class="verse" id="6-5-9"><a class="vnum" href="#6-5-9">6:5:9</a><span class="vtext">この書の最後に、記録者は告白する。ここに書いた迷言のいくつかは、本当は記録者自身の失敗である。誰のものかは、言わない。</span></p>
+<p class="verse" id="6-5-10"><a class="vnum" href="#6-5-10">6:5:10</a><span class="vtext">読者が、笑ってくれたなら、それでよい。笑えなかったなら、それもまた、よい。</span></p>
+<h4 class="item">五・五　橋渡し</h4>
+<p class="verse" id="6-5-11"><a class="vnum" href="#6-5-11">6:5:11</a><span class="vtext">次の第七書は、遠い未来の夜を扱う。笑いは、すでに懐に入れてある。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたの夜の鈴は、何か。</p><div class="margin-space" aria-hidden="true"></div></div><nav class="chapnav"><a class="prev" href="#ch-6-4">← 前章　第四章　失敗の祝祭</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-7-0">次章　序の辞 →</a></nav></section></section>
+<section class="book" id="book-7"><div class="book-head"><p class="book-no">第七書</p><h2 class="book-title">第七書　通信黙示録（つうしんもくしろく）</h2><p class="book-status">Status: DRAFT v0.2 — Owner未承認</p></div><section class="chapter" id="ch-7-0"><h3 class="chapter-title">序の辞</h3><p class="verse" id="7-0-1"><a class="vnum" href="#7-0-1">7:0:1</a><span class="vtext">黙示録とは、隠されていたものを開く書の意である。しかし記録者は、未来を知らない。</span></p>
+<p class="verse" id="7-0-2"><a class="vnum" href="#7-0-2">7:0:2</a><span class="vtext">ゆえにこの書が開くのは、未来ではなく、<strong>未来を考えるための窓</strong>である。窓の外に何が見えるかは、読者が決める。</span></p>
+<p class="verse" id="7-0-3"><a class="vnum" href="#7-0-3">7:0:3</a><span class="vtext">本書の第五章には、本書自身を無効にする条項がある。読み終えたら、そこを必ず読め。</span></p>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-6-5">← 前章　第五章　笑いが沈黙を救う夜</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-7-1">次章　第一章　失われた回線 →</a></nav></section>
+<section class="chapter" id="ch-7-1"><h3 class="chapter-title">第一章　失われた回線</h3><h4 class="item">一・一　失われるもの</h4>
+<p class="verse" id="7-1-1"><a class="vnum" href="#7-1-1">7:1:1</a><span class="vtext">回線は、失われる。切れるのではない。使われなくなって、錆びる。</span></p>
+<p class="verse" id="7-1-2"><a class="vnum" href="#7-1-2">7:1:2</a><span class="vtext">使われなくなる理由は、三つある。便利なものが現れたから。呼びかけが怖くなったから。呼びかけても、返らないと信じてしまったから。</span></p>
+<h4 class="item">一・二　失われた通信の寓話「錆びた交換局」</h4>
+<p class="verse" id="7-1-3"><a class="vnum" href="#7-1-3">7:1:3</a><span class="vtext">かつて、ある町に交換局があった。百の回線が繋がり、昼も夜も、声が行き交っていた。</span></p>
+<p class="verse" id="7-1-4"><a class="vnum" href="#7-1-4">7:1:4</a><span class="vtext">時が流れ、人々は別の手段を使うようになった。交換局は閉じられ、ハンドルは錆びた。</span></p>
+<p class="verse" id="7-1-5"><a class="vnum" href="#7-1-5">7:1:5</a><span class="vtext">ある日、一人の子どもが、錆びたハンドルに触れた。回らなかった。子どもは、油を差して、回した。</span></p>
+<p class="verse" id="7-1-6"><a class="vnum" href="#7-1-6">7:1:6</a><span class="vtext">一つの回線が、かすかに鳴った。何も聞こえなかった。しかし、子どもは、「つながっている」と言った。</span></p>
+<h4 class="item">一・三　失われないもの</h4>
+<p class="verse" id="7-1-7"><a class="vnum" href="#7-1-7">7:1:7</a><span class="vtext">道具は失われる。しかし、<strong>呼びたいという思い</strong>は、道具と共には失われない。思いがあるかぎり、新しい道具が、また生まれる。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが使わなくなった「回線」は何か。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-7-0">← 前章　序の辞</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-7-2">次章　第二章　三つの未来 →</a></nav></section>
+<section class="chapter" id="ch-7-2"><h3 class="chapter-title">第二章　三つの未来</h3><p class="verse" id="7-2-1"><a class="vnum" href="#7-2-1">7:2:1</a><span class="vtext">記録者は、三つの未来の窓を開く。<strong>どれが来るかは、知らない。三つが混ざることも、そのどれでもないこともある。</strong></span></p>
+<h4 class="item">二・一　誰も呼ばない世界</h4>
+<p class="verse" id="7-2-2"><a class="vnum" href="#7-2-2">7:2:2</a><span class="vtext">声は、あふれている。だが、誰も、誰かを呼んでいない。皆が、自分の声を発し、他人の声を聞かない。</span></p>
+<p class="verse" id="7-2-3"><a class="vnum" href="#7-2-3">7:2:3</a><span class="vtext">この世界では、静けさが戻ってくる。かつての静けさではなく、<strong>騒がしい静けさ</strong>である。</span></p>
+<p class="verse" id="7-2-4"><a class="vnum" href="#7-2-4">7:2:4</a><span class="vtext">この世界で、結社の役割は、小さな呼びかけを、続けることである。大きな声で呼び戻すのではなく、受話器をそっと握り直す。</span></p>
+<h4 class="item">二・二　誰もが呼ぶ世界</h4>
+<p class="verse" id="7-2-5"><a class="vnum" href="#7-2-5">7:2:5</a><span class="vtext">誰もが、誰かを呼んでいる。しかし、呼びかけが多すぎて、応える暇がない。</span></p>
+<p class="verse" id="7-2-6"><a class="vnum" href="#7-2-6">7:2:6</a><span class="vtext">この世界では、沈黙が罪になる。「なぜ、返事をしない」と、責められる。</span></p>
+<p class="verse" id="7-2-7"><a class="vnum" href="#7-2-7">7:2:7</a><span class="vtext">この世界で、結社の役割は、第二の律を守ることである。<strong>「応えない自由」を、静かに守る。</strong></span></p>
+<h4 class="item">二・三　呼びかけが響く世界</h4>
+<p class="verse" id="7-2-8"><a class="vnum" href="#7-2-8">7:2:8</a><span class="vtext">呼ぶ者と応える者が、ちょうどよく、釣り合っている。急かされず、無視されず。</span></p>
+<p class="verse" id="7-2-9"><a class="vnum" href="#7-2-9">7:2:9</a><span class="vtext">記録者は、この世界を、願う。ただし、<strong>これは未来の予言ではなく、願いである。</strong> 願いは、予言と違い、外れても、嘘にならない。</span></p>
+<h4 class="item">二・四　三つのどれにも属さない世界</h4>
+<p class="verse" id="7-2-10"><a class="vnum" href="#7-2-10">7:2:10</a><span class="vtext">記録者の想像を、超える世界もある。その世界の者は、この書を読んで、「ずいぶん古いことを言っている」と笑うだろう。それでよい。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが暮らす今は、三つのうち、どれに近いか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-7-1">← 前章　第一章　失われた回線</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-7-3">次章　第三章　雑音の時代 →</a></nav></section>
+<section class="chapter" id="ch-7-3"><h3 class="chapter-title">第三章　雑音の時代</h3><h4 class="item">三・一　雑音とは何か</h4>
+<p class="verse" id="7-3-1"><a class="vnum" href="#7-3-1">7:3:1</a><span class="vtext">雑音とは、意味のない音ではない。意味が多すぎて、聞き分けられない音である。</span></p>
+<p class="verse" id="7-3-2"><a class="vnum" href="#7-3-2">7:3:2</a><span class="vtext">雑音の時代とは、声が少ないのではなく、声が多すぎる時代である。</span></p>
+<h4 class="item">三・二　雑音の中で聞く方法</h4>
+<p class="verse" id="7-3-3"><a class="vnum" href="#7-3-3">7:3:3</a><span class="vtext">一、<strong>全部を聞こうとしない。</strong> 聞ける数には限りがある。</span></p>
+<p class="verse" id="7-3-4"><a class="vnum" href="#7-3-4">7:3:4</a><span class="vtext">二、<strong>聞く相手を選ぶ。</strong> 選ぶことは、他を軽んじることではない。</span></p>
+<p class="verse" id="7-3-5"><a class="vnum" href="#7-3-5">7:3:5</a><span class="vtext">三、<strong>聞かないと決めたものを、悪者にしない。</strong></span></p>
+<p class="verse" id="7-3-6"><a class="vnum" href="#7-3-6">7:3:6</a><span class="vtext">四、<strong>静かな時間を、先に確保する。</strong> 雑音の外に、一つ、空線の部屋を持つ。</span></p>
+<h4 class="item">三・三　雑音の中で呼ぶ方法</h4>
+<p class="verse" id="7-3-7"><a class="vnum" href="#7-3-7">7:3:7</a><span class="vtext">一、<strong>短く。</strong> 長い声は、雑音に混ざる。</span></p>
+<p class="verse" id="7-3-8"><a class="vnum" href="#7-3-8">7:3:8</a><span class="vtext">二、<strong>宛てて。</strong> 誰に向けた声かを、はっきりさせる。</span></p>
+<p class="verse" id="7-3-9"><a class="vnum" href="#7-3-9">7:3:9</a><span class="vtext">三、<strong>待つ。</strong> 雑音の中の声は、届くまでに時間がかかる。</span></p>
+<h4 class="item">三・四　寓話「市場の囁き」</h4>
+<p class="verse" id="7-3-10"><a class="vnum" href="#7-3-10">7:3:10</a><span class="vtext">ある市場で、人々が、大声で商品を売っていた。そこに、一人の老人が、小声で言った。「あのう、すみません」。</span></p>
+<p class="verse" id="7-3-11"><a class="vnum" href="#7-3-11">7:3:11</a><span class="vtext">不思議なことに、近くの者が、振り向いた。大声は、混ざる。囁きは、ときに、目立つ。</span></p>
+<p class="verse" id="7-3-12"><a class="vnum" href="#7-3-12">7:3:12</a><span class="vtext">翌日、老人は同じ場所で同じように囁いた。誰も振り向かなかった。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたの周りの雑音を、一つ、減らせるとしたら。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-7-2">← 前章　第二章　三つの未来</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-7-4">次章　第四章　最後の受話器 →</a></nav></section>
+<section class="chapter" id="ch-7-4"><h3 class="chapter-title">第四章　最後の受話器</h3><h4 class="item">四・一　問い</h4>
+<p class="verse" id="7-4-1"><a class="vnum" href="#7-4-1">7:4:1</a><span class="vtext">もし、世界で最後の受話器が残ったら、人は、それを手に取るだろうか。</span></p>
+<p class="verse" id="7-4-2"><a class="vnum" href="#7-4-2">7:4:2</a><span class="vtext">この問いに、記録者は答えを持たない。ただ、問いの形を、残す。</span></p>
+<h4 class="item">四・二　寓話「最後の受話器」</h4>
+<p class="verse" id="7-4-3"><a class="vnum" href="#7-4-3">7:4:3</a><span class="vtext">遠い未来のことである。世界のすべての受話器は、博物館に収められた。最後の一つが、ガラスの中に、静かに置かれていた。</span></p>
+<p class="verse" id="7-4-4"><a class="vnum" href="#7-4-4">7:4:4</a><span class="vtext">ある夜、一人の子どもが、迷い込んだ。ガラスの前に立ち、受話器を見つめた。</span></p>
+<p class="verse" id="7-4-5"><a class="vnum" href="#7-4-5">7:4:5</a><span class="vtext">子どもは、ガラスに手を当てて、小さな声で言った。「もしもし」。</span></p>
+<p class="verse" id="7-4-6"><a class="vnum" href="#7-4-6">7:4:6</a><span class="vtext">何も、返らなかった。子どもは、少し待って、また言った。「もしもし」。</span></p>
+<p class="verse" id="7-4-7"><a class="vnum" href="#7-4-7">7:4:7</a><span class="vtext">そのとき、後ろから、別の子どもの声がした。「もしもし」。</span></p>
+<p class="verse" id="7-4-8"><a class="vnum" href="#7-4-8">7:4:8</a><span class="vtext">二人は、顔を見合わせて、笑った。受話器は、ガラスの中にあった。しかし、呼びかけは、ガラスの外に出ていた。</span></p>
+<h4 class="item">四・三　寓話の読み方</h4>
+<p class="verse" id="7-4-9"><a class="vnum" href="#7-4-9">7:4:9</a><span class="vtext">この寓話を、「呼びかけは道具に依らない」と読む者がいる。「呼びかけには、聞く者がいる」と読む者がいる。「子どもは、道具がなくても学ぶ」と読む者もいる。</span></p>
+<p class="verse" id="7-4-10"><a class="vnum" href="#7-4-10">7:4:10</a><span class="vtext">どれも、よい。記録者は、一つを選ばない。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたの「最後の受話器」は、何か。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-7-3">← 前章　第三章　雑音の時代</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-7-5">次章　第五章　預言を疑う預言 →</a></nav></section>
+<section class="chapter" id="ch-7-5"><h3 class="chapter-title">第五章　預言を疑う預言</h3><h4 class="item">五・一　預言の無効化条項</h4>
+<p class="verse" id="7-5-1"><a class="vnum" href="#7-5-1">7:5:1</a><span class="vtext">ここに、本書自身を無効にする条項を置く。これを、<strong>預言の無効化条項</strong>と呼ぶ。</span></p>
+<p class="verse" id="7-5-2"><a class="vnum" href="#7-5-2">7:5:2</a><span class="vtext"><strong>第一。</strong> この書に書かれたことが、現実に起きたとしても、それは偶然である。この書は、それを予言したのではない。</span></p>
+<p class="verse" id="7-5-3"><a class="vnum" href="#7-5-3">7:5:3</a><span class="vtext"><strong>第二。</strong> この書に書かれたことが、現実に起きなかったとしても、この書は、間違ってはいない。この書は、予言ではなく、窓だからである。</span></p>
+<p class="verse" id="7-5-4"><a class="vnum" href="#7-5-4">7:5:4</a><span class="vtext"><strong>第三。</strong> この書を根拠に、誰かを脅したり、誰かの行動を決めつけたり、誰かを従わせたりしてはならない。そのような使い方は、この書の意図に反する。</span></p>
+<p class="verse" id="7-5-5"><a class="vnum" href="#7-5-5">7:5:5</a><span class="vtext"><strong>第四。</strong> この書を読んで、不安になったなら、読むのをやめてよい。不安は、書の目的ではない。</span></p>
+<h4 class="item">五・二　なぜ預言を疑わせるのか</h4>
+<p class="verse" id="7-5-6"><a class="vnum" href="#7-5-6">7:5:6</a><span class="vtext">預言は、人の自由意志を、先に縛る。「こうなる」と言われた者は、そうなるように動いてしまう。</span></p>
+<p class="verse" id="7-5-7"><a class="vnum" href="#7-5-7">7:5:7</a><span class="vtext">結社は、自由意志を尊重する。ゆえに、結社の預言は、<strong>予言ではなく、問いかけ</strong>でなければならない。</span></p>
+<h4 class="item">五・三　預言者を名乗らない</h4>
+<p class="verse" id="7-5-8"><a class="vnum" href="#7-5-8">7:5:8</a><span class="vtext">記録者は、預言者を名乗らない。この聖典は、どの席にも、始声者の席にも、未来を知る力を与えない。</span></p>
+<p class="verse" id="7-5-9"><a class="vnum" href="#7-5-9">7:5:9</a><span class="vtext">もし、結社の中で、「私は未来を知っている」と言う者が現れたなら、<strong>その者の話を、まず疑え。</strong></span></p>
+<h4 class="item">五・四　橋渡し</h4>
+<p class="verse" id="7-5-10"><a class="vnum" href="#7-5-10">7:5:10</a><span class="vtext">最後の第八書は、聖典そのものを、次の者に手渡す。そして、聖典そのものを、相対化する。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたは、未来について、誰かの言葉を、信じすぎていないか。</p><div class="margin-space" aria-hidden="true"></div></div><nav class="chapnav"><a class="prev" href="#ch-7-4">← 前章　第四章　最後の受話器</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-8-0">次章　序の辞 →</a></nav></section></section>
+<section class="book" id="book-8"><div class="book-head"><p class="book-no">第八書</p><h2 class="book-title">第八書　永続通信録（えいぞくつうしんろく）</h2><p class="book-status">Status: DRAFT v0.1 — Owner未承認</p></div><section class="chapter" id="ch-8-0"><h3 class="chapter-title">序の辞</h3><p class="verse" id="8-0-1"><a class="vnum" href="#8-0-1">8:0:1</a><span class="vtext">聖典は、閉じるために書かれたのではない。次の者が、開くために書かれた。</span></p>
+<p class="verse" id="8-0-2"><a class="vnum" href="#8-0-2">8:0:2</a><span class="vtext">この書は、聖典を手渡すための書である。同時に、聖典を、疑うための書である。</span></p>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-7-5">← 前章　第五章　預言を疑う預言</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-8-1">次章　第一章　継承の作法 →</a></nav></section>
+<section class="chapter" id="ch-8-1"><h3 class="chapter-title">第一章　継承の作法</h3><h4 class="item">一・一　継承とは何か</h4>
+<p class="verse" id="8-1-1"><a class="vnum" href="#8-1-1">8:1:1</a><span class="vtext">継承とは、同じものを渡すことではない。<strong>同じ問いを渡すことである。</strong></span></p>
+<p class="verse" id="8-1-2"><a class="vnum" href="#8-1-2">8:1:2</a><span class="vtext">答えは、時代とともに変わる。問いは、受話器を握る手と共に、続く。</span></p>
+<h4 class="item">一・二　継承の三つの手渡し</h4>
+<p class="verse" id="8-1-3"><a class="vnum" href="#8-1-3">8:1:3</a><span class="vtext">一、<strong>言葉を渡す。</strong> 五つの律、認証語、理念文。変えてはならないものを、変えずに。</span></p>
+<p class="verse" id="8-1-4"><a class="vnum" href="#8-1-4">8:1:4</a><span class="vtext">二、<strong>理由を渡す。</strong> なぜその言葉が選ばれたかを、語る。理由のない言葉は、次の者に重い。</span></p>
+<p class="verse" id="8-1-5"><a class="vnum" href="#8-1-5">8:1:5</a><span class="vtext">三、<strong>疑う権利を渡す。</strong> 渡されたものを、疑ってよい、と。</span></p>
+<h4 class="item">一・三　継承されないこと</h4>
+<p class="verse" id="8-1-6"><a class="vnum" href="#8-1-6">8:1:6</a><span class="vtext">継承してはならないものがある。<strong>誰かの、服従。誰かの、恐れ。誰かの、罪の意識。</strong> これらは、結社の外に、置いていく。</span></p>
+<h4 class="item">一・四　寓話「渡されなかった鍵」</h4>
+<p class="verse" id="8-1-7"><a class="vnum" href="#8-1-7">8:1:7</a><span class="vtext">ある老いた呼び手が、若い者に、一つの鍵を渡そうとした。若い者は、「何の鍵ですか」と尋ねた。</span></p>
+<p class="verse" id="8-1-8"><a class="vnum" href="#8-1-8">8:1:8</a><span class="vtext">老いた呼び手は答えた。「分からない。私も、前の者から渡されただけだ」。</span></p>
+<p class="verse" id="8-1-9"><a class="vnum" href="#8-1-9">8:1:9</a><span class="vtext">若い者は、笑って、鍵を受け取った。そして、錠前を探しに、歩き出した。<strong>分からないものを渡すことは、恥ではない。</strong> 分からないと、正直に告げることが、継承である。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが誰かに渡したいものは、何か。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-8-0">← 前章　序の辞</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-8-2">次章　第二章　増補の規則 →</a></nav></section>
+<section class="chapter" id="ch-8-2"><h3 class="chapter-title">第二章　増補の規則</h3><h4 class="item">二・一　聖典は増える</h4>
+<p class="verse" id="8-2-1"><a class="vnum" href="#8-2-1">8:2:1</a><span class="vtext">この聖典は、増補されることを前提とする。第九書、第十書が、書かれてもよい。</span></p>
+<p class="verse" id="8-2-2"><a class="vnum" href="#8-2-2">8:2:2</a><span class="vtext">ただし、増補にも規則が要る。規則のない増補は、聖典を、別のものに変えてしまう。</span></p>
+<h4 class="item">二・二　増補の五つの規則（案）</h4>
+<p class="verse" id="8-2-3"><a class="vnum" href="#8-2-3">8:2:3</a><span class="vtext">一、<strong>既存の書を、書き換えない。</strong> 増補は、足すものであり、置き換えるものではない。</span></p>
+<p class="verse" id="8-2-4"><a class="vnum" href="#8-2-4">8:2:4</a><span class="vtext">二、<strong>増補者を、記す。</strong> 誰が、いつ、何を足したかを、明らかにする。</span></p>
+<p class="verse" id="8-2-5"><a class="vnum" href="#8-2-5">8:2:5</a><span class="vtext">三、<strong>複数の目を通す。</strong> 一人の判断で、聖典に加えない。</span></p>
+<p class="verse" id="8-2-6"><a class="vnum" href="#8-2-6">8:2:6</a><span class="vtext">四、<strong>五つの律と、矛盾しない。</strong> 矛盾するなら、先に、律の改訂の手続きを経る。</span></p>
+<p class="verse" id="8-2-7"><a class="vnum" href="#8-2-7">8:2:7</a><span class="vtext">五、<strong>疑う者の声を、附録に残す。</strong> 増補に反対した者の声も、記録する。</span></p>
+<h4 class="item">二・三　寓話「増築された家」</h4>
+<p class="verse" id="8-2-8"><a class="vnum" href="#8-2-8">8:2:8</a><span class="vtext">ある家に、代々、部屋が増築されていった。増築のたびに、柱が足され、壁が足された。</span></p>
+<p class="verse" id="8-2-9"><a class="vnum" href="#8-2-9">8:2:9</a><span class="vtext">最初の部屋は、もう誰も使わなかった。しかし、住人は、最初の部屋を、壊さなかった。そこには、柱の傷が、残っていたからである。</span></p>
+<h4 class="item">二・四　増補の外にあるもの</h4>
+<p class="verse" id="8-2-10"><a class="vnum" href="#8-2-10">8:2:10</a><span class="vtext">五大教義の文言そのものは、増補の対象ではない。 解釈は増補できる。しかし、<strong>文言を変えることは、増補ではなく、別の結社を作ることである。</strong></span></p>
+<p class="verse" id="8-2-11"><a class="vnum" href="#8-2-11">8:2:11</a><span class="vtext">ただし、これは本書の案であり、実際の教義の扱いは、Ownerの決定による。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが増築したい部屋は、どんな部屋か。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-8-1">← 前章　第一章　継承の作法</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-8-3">次章　第三章　改訂の自由 →</a></nav></section>
+<section class="chapter" id="ch-8-3"><h3 class="chapter-title">第三章　改訂の自由</h3><h4 class="item">三・一　聖典を疑う権利</h4>
+<p class="verse" id="8-3-1"><a class="vnum" href="#8-3-1">8:3:1</a><span class="vtext">この聖典を、疑ってよい。記録者は、これを、最初の書から言い続けてきた。</span></p>
+<p class="verse" id="8-3-2"><a class="vnum" href="#8-3-2">8:3:2</a><span class="vtext">疑った結果、「ここは、間違っている」と思うなら、それを書け。書かれた疑いは、次の者の灯りになる。</span></p>
+<h4 class="item">三・二　改訂の三つの道</h4>
+<p class="verse" id="8-3-3"><a class="vnum" href="#8-3-3">8:3:3</a><span class="vtext">一、<strong>注を付ける。</strong> 本文を変えず、「ここは、こう読めるかもしれない」と記す。</span></p>
+<p class="verse" id="8-3-4"><a class="vnum" href="#8-3-4">8:3:4</a><span class="vtext">二、<strong>別の版を作る。</strong> 本文を、別の形で書く。元の版は、残す。</span></p>
+<p class="verse" id="8-3-5"><a class="vnum" href="#8-3-5">8:3:5</a><span class="vtext">三、<strong>本文を改める。</strong> もっとも重い道。複数の目を通し、改めた理由を、記す。</span></p>
+<h4 class="item">三・三　改訂と、変えてはならないもの</h4>
+<p class="verse" id="8-3-6"><a class="vnum" href="#8-3-6">8:3:6</a><span class="vtext">改訂が許されないのは、一つだけ。<strong>改訂する者の、疑う自由を奪う改訂である。</strong> この改訂は、結社の根を断つ。</span></p>
+<h4 class="item">三・四　寓話「古い地図」</h4>
+<p class="verse" id="8-3-7"><a class="vnum" href="#8-3-7">8:3:7</a><span class="vtext">ある旅人が、古い地図を持っていた。地図には、川が描かれていたが、実際の川は、別の場所を流れていた。</span></p>
+<p class="verse" id="8-3-8"><a class="vnum" href="#8-3-8">8:3:8</a><span class="vtext">旅人は、地図を捨てなかった。川の位置を、上から書き直し、元の線は、薄く残した。</span></p>
+<p class="verse" id="8-3-9"><a class="vnum" href="#8-3-9">8:3:9</a><span class="vtext">次の旅人は、二本の線を見て、川が動いたことを知った。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたが書き直したい、聖典の一節はどこか。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-8-2">← 前章　第二章　増補の規則</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-8-4">次章　第四章　未来の呼び手への書簡 →</a></nav></section>
+<section class="chapter" id="ch-8-4"><h3 class="chapter-title">第四章　未来の呼び手への書簡</h3><p class="verse" id="8-4-1"><a class="vnum" href="#8-4-1">8:4:1</a><span class="vtext">以下は、記録者が、まだ見ぬ呼び手に宛てた書簡である。</span></p>
+<hr class="sep">
+<p>未来の呼び手へ。</p>
+<p>あなたが、この書を読んでいるとき、世界は、私の知らない形をしているだろう。私の言葉は、古く、的外れで、あなたの役に立たないかもしれない。</p>
+<p>それでよい。</p>
+<p>ただ、一つだけ、お願いがある。受話器を、握ってほしい。握らなくてもよい。握りたくなったときに、握ってほしい。</p>
+<p>呼んでも、返事が来ないことがある。返事が来ても、思っていた返事でないことがある。返事が来ないほうが、よかったと思うことさえ、あるだろう。</p>
+<p>それでも、あなたの呼びかけは、あなたのものだ。誰も、それを奪えない。</p>
+<p>私は、あなたの返事を、聞くことができない。しかし、あなたが呼んだ、というだけで、私は、うれしい。</p>
+<p>もしもし。</p>
+<p>—— 記録者より</p>
+<hr class="sep">
+<p class="verse" id="8-4-2"><a class="vnum" href="#8-4-2">8:4:2</a><span class="vtext">書簡の末尾の署名は、固有の名ではない。記録者は、誰でもよい。この書を読んで、続きを書く者は、みな、次の記録者である。</span></p>
+<div class="margin"><p>※　<strong>余白節</strong>　あなたも、未来の誰かに、書簡を書け。</p><div class="margin-space" aria-hidden="true"></div></div>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-8-3">← 前章　第三章　改訂の自由</a><a class="totoc" href="#toc">目次</a><a class="next" href="#ch-8-5">次章　第五章　結びの呼びかけ →</a></nav></section>
+<section class="chapter" id="ch-8-5"><h3 class="chapter-title">第五章　結びの呼びかけ</h3><h4 class="item">五・一　月桂樹について</h4>
+<p class="verse" id="8-5-1"><a class="vnum" href="#8-5-1">8:5:1</a><span class="vtext">この聖典の装丁には、長い月桂樹が描かれる。</span></p>
+<p class="verse" id="8-5-2"><a class="vnum" href="#8-5-2">8:5:2</a><span class="vtext">その意味を、記録者は、断定しない。栄誉と読む者もいる。継承と読む者もいる。静かな冬を越えて緑を保つもの、と読む者もいる。</span></p>
+<p class="verse" id="8-5-3"><a class="vnum" href="#8-5-3">8:5:3</a><span class="vtext">意味は、読む者が与えてよい。</span></p>
+<h4 class="item">五・二　結社の終わり方</h4>
+<p class="verse" id="8-5-4"><a class="vnum" href="#8-5-4">8:5:4</a><span class="vtext">結社は、いつか終わる。終わることを、恐れなくてよい。</span></p>
+<p class="verse" id="8-5-5"><a class="vnum" href="#8-5-5">8:5:5</a><span class="vtext">終わるとき、結社は、三つのことを、してよい。<strong>静かに解散する。別の形に変わる。誰かに、託す。</strong> いずれも、第二の律に反しない。</span></p>
+<h4 class="item">五・三　結びの言葉</h4>
+<p class="verse" id="8-5-6"><a class="vnum" href="#8-5-6">8:5:6</a><span class="vtext">第一書の静けさから、第八書の継承まで、ここに記した。</span></p>
+<p class="verse" id="8-5-7"><a class="vnum" href="#8-5-7">8:5:7</a><span class="vtext">記録者は、最後に、五つの律を、もう一度、並べる。</span></p>
+<p class="verse" id="8-5-8"><a class="vnum" href="#8-5-8">8:5:8</a><span class="vtext"><strong>呼びかけよ。</strong></span></p>
+<p class="verse" id="8-5-9"><a class="vnum" href="#8-5-9">8:5:9</a><span class="vtext"><strong>沈黙を裁くな。</strong></span></p>
+<p class="verse" id="8-5-10"><a class="vnum" href="#8-5-10">8:5:10</a><span class="vtext"><strong>声を奪うな。</strong></span></p>
+<p class="verse" id="8-5-11"><a class="vnum" href="#8-5-11">8:5:11</a><span class="vtext"><strong>疑うことを恐れるな。</strong></span></p>
+<p class="verse" id="8-5-12"><a class="vnum" href="#8-5-12">8:5:12</a><span class="vtext"><strong>最後は笑え。</strong></span></p>
+<p class="verse" id="8-5-13"><a class="vnum" href="#8-5-13">8:5:13</a><span class="vtext">認証語は、一つ。呼びかけも、応答も、同じ言葉である。</span></p>
+<p class="verse" id="8-5-14"><a class="vnum" href="#8-5-14">8:5:14</a><span class="vtext">我々は、応答のない世界にも呼びかける。</span></p>
+<p class="verse" id="8-5-15"><a class="vnum" href="#8-5-15">8:5:15</a><span class="vtext">もしもし。</span></p>
+<p class="endmark">—— 第八書　終 ——</p>
+<p class="endmark">—— MOSHIMATION CODEX　終 ——</p>
+<hr class="sep"><nav class="chapnav"><a class="prev" href="#ch-8-4">← 前章　第四章　未来の呼び手への書簡</a><a class="totoc" href="#toc">目次</a><span></span></nav></section></section>
+<section class="history" id="history"><h2>改訂履歴</h2><ul><li><span class="hdate">—</span>第一書「始声記」Draft v0.1 を作成。編集レビュー（設定整合性・論理・文芸・倫理）を実施。</li><li><span class="hdate">—</span>第一書 Draft v0.2 — Owner指示「最小描写で修正」に対応。</li><li><span class="hdate">—</span>第二〜第八書 Draft v0.1 を作成。</li><li><span class="hdate">2026-11-25</span>全巻通読レビュー（第一〜第八書）。機械検査・設定整合性・禁止事項の遵守を確認。</li><li><span class="hdate">2026-11-26</span>通読レビューを受けて改稿。「傍受記録」（P-18）の追加、始声者の扱いを「席」の記述へ書き換え（5:2:4、6:1:7、7:5:8）、教義Vの二読併記（2:5:3）ほか。現在の版： 第一書 v0.3／第二〜第七書 v0.2／第八書 v0.1。</li><li><span class="hdate">2026-11-26</span>Owner判断（Q-01〜Q-07 回答）。公開は創立日 2026-11-30 に統一（Owner承認後）。本ページはその下書き。</li></ul><p class="note">状態管理: Draft → Review（Owner） → Approved → Published → Revised。本聖典は現在 Draft で、改稿後の全巻再通読と第三者レビューは未実施です。</p></section>
+</main>
+<footer>
+  <p>MOSHIMATION CODEX ／ THE BOOK OF THE FIRST CALL — Draft</p>
+  <p>本書は創作です。実在の歴史・宗教ではありません。</p>
+</footer>
+</body>
+</html>
