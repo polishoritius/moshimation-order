@@ -834,6 +834,46 @@
 </div>
 </section>
 
+<style>
+/* === MO-ADD17 2026-11-30 : TIME CAPSULE — additions only === */
+.tc-shell{border:1px solid rgba(201,162,39,.45);background:rgba(10,15,30,.55);padding:28px 22px;margin-top:18px}
+.tc-shell textarea,.tc-shell input[type="text"]{width:100%;box-sizing:border-box;background:#0a0f1e;border:1px solid rgba(201,162,39,.5);color:#f2e7c8;padding:12px 14px;font-size:16px;margin:10px 0}
+.tc-shell select{background:#0a0f1e;border:1px solid rgba(201,162,39,.5);color:#f2e7c8;padding:11px 12px;font-size:15px;margin:10px 0}
+.tc-shell button{background:linear-gradient(180deg,#e7c65a,#b8912a);border:none;color:#14100a;font-weight:700;padding:12px 22px;cursor:pointer;font-size:15px;margin:6px 8px 6px 0}
+.tc-shell button.tc-sub{background:#141a2e;color:#e7c65a;border:1px solid rgba(201,162,39,.6)}
+.tc-status{border:1px dashed rgba(201,162,39,.55);padding:18px;margin-top:16px;line-height:2}
+.tc-status .tc-signal{color:#e7c65a;font-weight:700;letter-spacing:.14em}
+.tc-msg{white-space:pre-wrap;font-size:18px;color:#f5edd2;line-height:2}
+.tc-fv{color:#b8a86a;margin-top:10px}
+.tc-note{font-size:12px;opacity:.75;margin-top:12px;line-height:1.7}
+.tc-hidden{display:none}
+.tc-feedback{font-size:13px;color:#edd08f;min-height:20px;margin-top:8px}
+</style>
+<section class="section" id="time-capsule"><div class="sectionhead"><span class="num">TC /</span><h2>TIME CAPSULE<small>未来への通信｜時間差通信</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">創立の日に封じる言葉は、未来で開く。いまの言葉を書き、開封日を選んで封じよ。開封日までは回線は開かない。受信証が「創立の日を受け取る」ものなら、これは「創立の日から未来へ送る」ものだ。</p>
+<div class="tc-shell">
+<strong>◈ 封緘所 / CAPSULE OFFICE</strong>
+<form id="tcForm">
+<textarea id="tcMsg" rows="3" maxlength="200" placeholder="未来への言葉を書け（200字まで）" aria-label="未来への言葉"></textarea>
+<label>開封日：<select id="tcOpen">
+<option value="2026-12-30">2026年12月30日（1か月後）</option>
+<option value="2027-05-30">2027年5月30日（半年後）</option>
+<option value="2027-11-30" selected>2027年11月30日（創立1周年）</option>
+</select></label>
+<button type="submit">封じる</button>
+</form>
+<div class="tc-status tc-hidden" id="tcStatus"></div>
+<div class="tc-feedback" id="tcFeedback"></div>
+<div style="margin-top:22px">
+<strong>◈ 封緘文で開封する</strong>
+<input type="text" id="tcPaste" placeholder="封緘文（MO-TC1|…）を貼り付け" aria-label="封緘文">
+<button type="button" class="tc-sub" id="tcOpenBtn">開封する</button>
+<div class="tc-status tc-hidden" id="tcPasteResult"></div>
+</div>
+<p class="tc-note">[ NOTICE ] この演出はブラウザー内で完結します。言葉はサーバーへ送信されません。封書の保存はこの端末のブラウザー内のみで、データ消去や端末変更で失われます。「封緘文」をコピーして持ち出せば、別の端末でも開封できます（封緘文ではカタカナ部分が暗号化されます）。</p>
+</div>
+</section>
+
 <section class="section" id="directives"><div class="sectionhead"><span class="num">06 /</span><h2>CENTRAL DIRECTIVES<small>中央通信局・公開規程</small></h2><div class="goldline"></div></div>
 <div class="directive-head"><span class="eyebrow">[ PUBLIC RECORD / MO-PROTOCOL-001 ]</span><p>本部通信の要旨は公開する。参加者に命令・服従を求めない。秘密結社の様式は創作上の演出であり、活動は自由意志に基づく。</p></div>
 <div class="directive-grid"><article><div class="eyebrow">ARTICLE 01</div><h3>FIRST CONTACT</h3><p>最初の呼びかけは、常に「もしもし」。返答もまた「もしもし」。</p></article><article><div class="eyebrow">ARTICLE 02</div><h3>RIGHT TO SILENCE</h3><p>応答、参加、離脱は自由。沈黙や意見の相違を責めない。</p></article><article><div class="eyebrow">ARTICLE 03</div><h3>OPEN RECORD</h3><p>公式文書と創作設定を区別し、未確認の活動実績を事実として公表しない。</p></article></div>
@@ -2626,5 +2666,179 @@ if(status)status.textContent='● LINE SEALED';
   });
 })();
 /* === /MO-ADD16 === */
+</script>
+<script>
+/* === MO-ADD17 2026-11-30 : TIME CAPSULE — seal a message today, open it on a future date (additions only) === */
+(function () {
+  'use strict';
+  var form = document.getElementById('tcForm');
+  if (!form) return;
+  var msgEl = document.getElementById('tcMsg');
+  var openSel = document.getElementById('tcOpen');
+  var statusEl = document.getElementById('tcStatus');
+  var feedback = document.getElementById('tcFeedback');
+  var pasteEl = document.getElementById('tcPaste');
+  var pasteResult = document.getElementById('tcPasteResult');
+  var KEY = 'mo-timecapsule-v1';
+  var OFFSET = 11;
+  var FV_LINE = 'もしもし、聞こえていますか。';
+
+  var KANA = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+  function shiftText(text, n) {
+    var out = '', i, idx, j;
+    for (i = 0; i < text.length; i++) {
+      idx = KANA.indexOf(text.charAt(i));
+      if (idx < 0) { out += text.charAt(i); continue; }
+      j = (idx + n) % KANA.length; if (j < 0) j += KANA.length;
+      out += KANA.charAt(j);
+    }
+    return out;
+  }
+  function toKatakana(s) {
+    return (s || '').replace(/[ぁ-ん]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); });
+  }
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayKey() {
+    var now = new Date();
+    var jst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+    var key = jst.getFullYear() + '-' + p2(jst.getMonth() + 1) + '-' + p2(jst.getDate());
+    var m = /[?&]date=(\d{4}-\d{2}-\d{2})/.exec(window.location.search || '');
+    if (m) key = m[1];
+    return key;
+  }
+  function daysBetween(a, b) {
+    function t(k) { var s = k.split('-'); return Date.UTC(+s[0], +s[1] - 1, +s[2]); }
+    return Math.round((t(b) - t(a)) / 86400000);
+  }
+  function jpDate(key) {
+    var s = key.split('-');
+    return (+s[0]) + '年' + (+s[1]) + '月' + (+s[2]) + '日';
+  }
+  function serialFor(msg, sealedKey) {
+    var h = 2166136261, src = msg + '|' + sealedKey, i;
+    for (i = 0; i < src.length; i++) { h ^= src.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return 'MO-TC-' + sealedKey.slice(5).replace('-', '') + '-' + ('0000' + (h % 10000)).slice(-4);
+  }
+  function sealTextFor(msg, openKey) {
+    return 'MO-TC1|' + openKey + '|' + shiftText(toKatakana(msg), OFFSET);
+  }
+  function load() {
+    try { var raw = localStorage.getItem(KEY); return raw ? JSON.parse(raw) : null; }
+    catch (e) { return null; }
+  }
+  function save(rec) {
+    try { localStorage.setItem(KEY, JSON.stringify(rec)); } catch (e) {}
+  }
+  function clear() {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
+
+  var currentSealText = '';
+
+  function render() {
+    var rec = load();
+    feedback.textContent = '';
+    if (!rec) {
+      form.classList.remove('tc-hidden');
+      statusEl.classList.add('tc-hidden');
+      statusEl.innerHTML = '';
+      currentSealText = '';
+      return;
+    }
+    form.classList.add('tc-hidden');
+    statusEl.classList.remove('tc-hidden');
+    statusEl.innerHTML = '';
+    currentSealText = sealTextFor(rec.msg, rec.open);
+    var today = todayKey();
+    var head = document.createElement('div');
+    if (today < rec.open) {
+      head.innerHTML = '<span class="tc-signal">● SIGNAL NOT YET RECEIVED</span>';
+      statusEl.appendChild(head);
+      var info = document.createElement('div');
+      info.textContent = '封書 No. ' + rec.serial + ' ／ 封緘日 ' + jpDate(rec.sealed) + ' ／ 開封予定日 ' + jpDate(rec.open) + ' ／ あと ' + daysBetween(today, rec.open) + ' 日';
+      statusEl.appendChild(info);
+      var copyBtn = document.createElement('button');
+      copyBtn.type = 'button'; copyBtn.className = 'tc-sub'; copyBtn.textContent = '封緘文をコピーする';
+      copyBtn.addEventListener('click', copySeal);
+      statusEl.appendChild(copyBtn);
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button'; delBtn.className = 'tc-sub'; delBtn.textContent = '封書を破棄する';
+      delBtn.addEventListener('click', function () { clear(); render(); });
+      statusEl.appendChild(delBtn);
+    } else {
+      head.innerHTML = '<span class="tc-signal">● SIGNAL RECEIVED — 開封</span>';
+      statusEl.appendChild(head);
+      var info2 = document.createElement('div');
+      info2.textContent = '封書 No. ' + rec.serial + ' ／ 封緘日 ' + jpDate(rec.sealed);
+      statusEl.appendChild(info2);
+      var body = document.createElement('div');
+      body.className = 'tc-msg';
+      body.textContent = rec.msg;
+      statusEl.appendChild(body);
+      var fv = document.createElement('div');
+      fv.className = 'tc-fv';
+      fv.textContent = '― 第一声 ― 「' + FV_LINE + '」';
+      statusEl.appendChild(fv);
+      var delBtn2 = document.createElement('button');
+      delBtn2.type = 'button'; delBtn2.className = 'tc-sub'; delBtn2.textContent = '封書を破棄する';
+      delBtn2.addEventListener('click', function () { clear(); render(); });
+      statusEl.appendChild(delBtn2);
+    }
+  }
+
+  function copySeal() {
+    if (!currentSealText) return;
+    function done() { feedback.textContent = '封緘文をコピーした。開封日まで大切に保管せよ。'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(currentSealText).then(done, function () { feedback.textContent = 'コピーに失敗した。封緘文：' + currentSealText; });
+    } else {
+      feedback.textContent = '封緘文：' + currentSealText;
+    }
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = (msgEl.value || '').trim();
+    if (!msg) { feedback.textContent = '言葉がまだ書かれていない。'; return; }
+    var rec = { msg: msg, open: openSel.value, sealed: todayKey(), serial: '' };
+    rec.serial = serialFor(rec.msg, rec.sealed);
+    save(rec);
+    render();
+    feedback.textContent = '封じた。No. ' + rec.serial + ' ― 開封は ' + jpDate(rec.open) + '。';
+  });
+
+  document.getElementById('tcOpenBtn').addEventListener('click', function () {
+    var raw = (pasteEl.value || '').trim();
+    pasteResult.classList.add('tc-hidden');
+    pasteResult.innerHTML = '';
+    var parts = raw.split('|');
+    if (parts.length !== 3 || parts[0] !== 'MO-TC1' || !/^\d{4}-\d{2}-\d{2}$/.test(parts[1])) {
+      pasteResult.classList.remove('tc-hidden');
+      pasteResult.textContent = '封緘文の形式が違う。MO-TC1| で始まる文を貼れ。';
+      return;
+    }
+    var today = todayKey();
+    pasteResult.classList.remove('tc-hidden');
+    if (today < parts[1]) {
+      pasteResult.innerHTML = '<span class="tc-signal">● SIGNAL NOT YET RECEIVED</span>';
+      var info = document.createElement('div');
+      info.textContent = '開封予定日 ' + jpDate(parts[1]) + ' ／ あと ' + daysBetween(today, parts[1]) + ' 日';
+      pasteResult.appendChild(info);
+      return;
+    }
+    var decoded = shiftText(parts[2], -OFFSET);
+    var body = document.createElement('div');
+    body.className = 'tc-msg';
+    body.textContent = decoded;
+    pasteResult.appendChild(body);
+    var fv = document.createElement('div');
+    fv.className = 'tc-fv';
+    fv.textContent = '― 第一声 ― 「' + FV_LINE + '」';
+    pasteResult.appendChild(fv);
+  });
+
+  render();
+})();
+/* === /MO-ADD17 === */
 </script>
 </body></html>
