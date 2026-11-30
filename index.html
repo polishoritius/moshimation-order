@@ -822,12 +822,15 @@
 #fcCanvas{display:none;max-width:100%;height:auto;margin-top:16px;border:1px solid rgba(201,162,39,.35)}
 #fcCanvas.show{display:block}
 .fc-note{font-size:12px;opacity:.75;margin-top:12px;line-height:1.7}
+.fc-denied{display:none;color:#e08a7a;font-size:14px;margin:4px 0 10px;letter-spacing:.06em}
+.fc-denied.show{display:block}
 </style>
 <section class="section" id="founding-cert"><div class="sectionhead"><span class="num">FC /</span><h2>FOUNDING CERTIFICATE<small>創立記念受信証｜第一声受信証明</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">2026年11月30日。MOSHIMATION ORDERの第一声は、確かに発せられた。だが通信は、受ける者がいて初めて成立する。名を記せ。創立の第一声を受信した証として、世界に一つだけの受信証（シリアル番号付き）を発行する。</p>
 <div class="fc-shell">
 <strong>◈ 受信証発行所 / CERTIFICATE OFFICE</strong>
 <form class="fc-form" id="fcForm"><input id="fcName" maxlength="20" placeholder="受信者の名を入力" aria-label="受信者の名" autocomplete="off"><button type="submit">受信証を発行する</button></form>
+<p class="fc-denied" id="fcDenied" aria-live="polite"></p>
 <canvas id="fcCanvas" width="1200" height="850"></canvas>
 <div class="fc-actions" id="fcActions"><button type="button" id="fcDownload">画像を保存する</button><button type="button" class="fc-share" id="fcShare">Xで知らせる</button></div>
 <p class="fc-note">[ NOTICE ] この演出はブラウザー内で完結します。入力した名はサーバーへ送信・保存されません。受信証はこの創作コミュニティの創立記念演出です。</p>
@@ -2537,6 +2540,21 @@ if(status)status.textContent='● LINE SEALED';
   var actions = document.getElementById('fcActions');
   var ctx = canvas.getContext('2d');
   var lastName = '', lastSerial = '';
+  var deniedEl = document.getElementById('fcDenied');
+
+  /* MO-ADD18 2026-11-30 : names that cannot be used on this site (Owner instruction) */
+  var DENIED_NAMES = ['mop', 'mop_fukugyo', 'mopfukugyo', 'モップ', 'もっぷ'];
+  function normalizeName(s) {
+    return (s || '').toLowerCase().replace(/[\s　_＿\-‐ー・.。]/g, '');
+  }
+  function isDeniedName(name) {
+    var n = normalizeName(name);
+    if (!n) return false;
+    for (var i = 0; i < DENIED_NAMES.length; i++) {
+      if (n === normalizeName(DENIED_NAMES[i])) return true;
+    }
+    return false;
+  }
 
   function serialFor(name) {
     var h = 2166136261;
@@ -2644,6 +2662,14 @@ if(status)status.textContent='● LINE SEALED';
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var name = (input.value || '').trim() || '名もなき受信者';
+    if (isDeniedName(name)) {
+      deniedEl.textContent = 'その名は、この回線では使用できません。';
+      deniedEl.classList.add('show');
+      canvas.classList.remove('show');
+      actions.classList.remove('show');
+      return;
+    }
+    deniedEl.classList.remove('show');
     lastName = name;
     lastSerial = serialFor(name);
     draw(name);
