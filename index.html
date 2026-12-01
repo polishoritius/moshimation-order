@@ -911,6 +911,25 @@
 </div>
 <div class="bl-ribbon">[ CIPHER ARCHIVE NOTICE ] この記録はブラウザー内で生成されます。サーバー送信・保存は行いません。</div>
 </div>
+<div class="bl-shell" id="sfApp">
+<div class="bl-top"><strong>◈ SIGNAL FORTUNE / MO-SF</strong><span class="bl-status" id="sfStatus">● FORTUNE STANDBY</span></div>
+<div class="bl-stage">本日の受信運勢 — <span id="sfDate">----.--.--</span>（JST）</div>
+<div class="bl-body">
+<p class="bl-copy">1日1回、回線が今日の運勢を届ける。同じ日の運勢は、誰が引いても同じ。創立記念週間（12/1〜12/6）は特別版となる。</p>
+<div class="bl-controls"><button type="button" id="sfDraw" class="secondary">受信する</button></div>
+<div id="sfResult" class="bl-hidden">
+<div class="bl-data">
+<span id="sfSpecial"></span>
+信号強度：<strong id="sfStars"></strong> <span id="sfStarsLabel"></span><br>
+今日の呼びかけ：<strong id="sfCall"></strong><br>
+教義 <span id="sfArticle"></span>：<span id="sfAdvice"></span><br>
+ラッキー周波数：<strong id="sfFreq"></strong>
+</div>
+<div class="bl-controls"><a href="#" id="sfShare" class="bl-share" target="_blank" rel="noopener">Xでシェア</a></div>
+</div>
+</div>
+<div class="bl-ribbon">[ SIGNAL FORTUNE NOTICE ] この演出はブラウザー内で完結します。運勢は日付から決定的に生成され、サーバー送信・保存は行いません。Xシェアは外部サイト（X）を開きます。</div>
+</div>
 </section>
 
 <style>
@@ -3164,6 +3183,80 @@ if(status)status.textContent='● LINE SEALED';
   }
 })();
 /* === /MO-ADD20 === */
+</script>
+
+
+<script>
+/* === MO-ADD21 2026-12-01 : SIGNAL FORTUNE — daily deterministic fortune (additions only) === */
+(function () {
+  'use strict';
+  var btn = document.getElementById('sfDraw');
+  if (!btn) return;
+  var statusEl = document.getElementById('sfStatus');
+  var dateEl = document.getElementById('sfDate');
+  var resultEl = document.getElementById('sfResult');
+
+  function todayKey() {
+    var m = /[?&]date=(\d{4})-(\d{2})-(\d{2})/.exec(window.location.search || '');
+    if (m) return m[1] + '-' + m[2] + '-' + m[3];
+    var now = new Date();
+    var jst = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return jst.getFullYear() + '-' + p(jst.getMonth() + 1) + '-' + p(jst.getDate());
+  }
+  function hash(str) {
+    var x = 2166136261;
+    for (var i = 0; i < str.length; i++) { x ^= str.charCodeAt(i); x = (x * 16777619) >>> 0; }
+    return x;
+  }
+  var CALLS = [
+    'もしもし、聞こえていますか。',
+    '応答のない世界にも、呼びかけよ。',
+    '沈黙の向こうで、誰かが待っている。',
+    '声は小さくてもいい。届けることが先だ。',
+    '今日、最初の一声を出すのはあなただ。',
+    '回線は開かれている。あとは話すだけだ。',
+    '聞こえないのではない。まだ聞いていないだけだ。',
+    '呼びかけは、義務ではない。自由だ。'
+  ];
+  var ARTICLES = [
+    { no: 'I', name: '呼びかけよ', advice: '今日は、待つより先に声を出す日。' },
+    { no: 'II', name: '沈黙を裁くな', advice: '返事のない相手を、責めるな。自由を守れ。' },
+    { no: 'III', name: '声を奪うな', advice: '自分と違う声にこそ、耳を傾けよ。' },
+    { no: 'IV', name: '疑うことを恐れるな', advice: '当たり前を一つ、疑ってみよ。' },
+    { no: 'V', name: '最後は笑え', advice: '深刻な話の最後に、笑いを一つ置け。' }
+  ];
+  var STAR_LABEL = { 1: 'ノイズ多め — それでも、声は届く', 2: '微弱 — 耳を澄ませ', 3: '通常受信', 4: '良好 — 声が近い', 5: '最強の受信 — 今日は届く' };
+
+  var key = todayKey();
+  dateEl.textContent = key.replace(/-/g, '.');
+  var seed = hash('MO-FORTUNE-' + key);
+  function pick(n, salt) { return (hash('MO-FORTUNE-' + key + '-' + salt) % n); }
+  var stars = 1 + (seed % 5);
+  var call = CALLS[pick(CALLS.length, 'call')];
+  var art = ARTICLES[pick(ARTICLES.length, 'art')];
+  var freq = (10 + (pick(66, 'freq') * 0.05)).toFixed(2) + ' MHz';
+  var special = (key >= '2026-12-01' && key <= '2026-12-06');
+
+  btn.addEventListener('click', function () {
+    var s = '';
+    for (var i = 0; i < 5; i++) s += i < stars ? '★' : '☆';
+    document.getElementById('sfStars').textContent = s;
+    document.getElementById('sfStarsLabel').textContent = '— ' + STAR_LABEL[stars];
+    document.getElementById('sfCall').textContent = '「' + call + '」';
+    document.getElementById('sfArticle').textContent = art.no + '「' + art.name + '」';
+    document.getElementById('sfAdvice').textContent = art.advice;
+    document.getElementById('sfFreq').textContent = freq;
+    document.getElementById('sfSpecial').innerHTML = special ? '【創立記念週間 特別通信】「もしもし、聞こえていますか。」―― 第一声より<br>' : '';
+    statusEl.textContent = '● FORTUNE RECEIVED';
+    resultEl.classList.remove('bl-hidden');
+    btn.disabled = true;
+    btn.textContent = '本日の運勢は受信済み';
+    var text = '【MOSHIMATION ORDER｜本日の受信運勢】\n信号強度 ' + s + '／ラッキー周波数 ' + freq + '\n今日の呼びかけ「' + call + '」\n#もしもし受信中';
+    document.getElementById('sfShare').href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
+  });
+})();
+/* === /MO-ADD21 === */
 </script>
 
 </body></html>
