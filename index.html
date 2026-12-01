@@ -394,6 +394,8 @@
 .ob-replay{background:none;border:none;color:#897e69;font:11px 'Space Mono',monospace;letter-spacing:.09em;cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:0}
 .ob-replay:hover{color:#d4ae64}
 @media (prefers-reduced-motion: reduce){.ob-gate.ob-out{transition:none}.ob-flicker{animation:none}.ob-caret{animation:none}.ob-bar{transition:none}.ob-shake{animation:none}}
+.ob-rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.55}
+@media (prefers-reduced-motion: reduce){.ob-rain{display:none}}
 /* === /MO-ADD10 CSS === */
 
 /* === MO-ADD11 2026-11-28 : WORLD TRANSMISSION (additions only) === */
@@ -416,6 +418,7 @@
 <body><div class="mo-scan" aria-hidden="true"></div>
 <div class="ob-gate" id="obGate" role="dialog" aria-modal="true" aria-label="MOSHIMATION OS — 起動シーケンス">
 <canvas class="ob-noise" id="obNoise" width="160" height="90" aria-hidden="true"></canvas>
+<canvas class="ob-rain" id="obRain" aria-hidden="true"></canvas>
 <div class="ob-screen ob-flicker" id="obScreen">
 <div class="ob-flash" id="obFlash" aria-hidden="true"></div>
 <div class="ob-sweep" id="obSweep" aria-hidden="true"></div>
@@ -3257,6 +3260,66 @@ if(status)status.textContent='● LINE SEALED';
   });
 })();
 /* === /MO-ADD21 === */
+</script>
+
+
+<script>
+/* === MO-ADD22 2026-12-01 : SIGNAL RAIN — gold katakana rain inside the boot sequence only (additions only) === */
+(function () {
+  'use strict';
+  var gate = document.getElementById('obGate');
+  var canvas = document.getElementById('obRain');
+  if (!gate || !canvas) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ctx = canvas.getContext('2d');
+  var CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン0123456789';
+  var FONT = 15, COLW = 20;
+  var cols = [], W = 0, H = 0, timer = null;
+
+  function resize() {
+    W = canvas.width = gate.clientWidth || window.innerWidth;
+    H = canvas.height = gate.clientHeight || window.innerHeight;
+    var n = Math.ceil(W / COLW);
+    cols = [];
+    for (var i = 0; i < n; i++) cols.push({ y: Math.random() * (H / FONT), speed: 0.35 + Math.random() * 0.75, ch: '' });
+  }
+  function frame() {
+    ctx.fillStyle = 'rgba(0,0,0,0.10)';
+    ctx.fillRect(0, 0, W, H);
+    ctx.font = FONT + 'px "Space Mono",monospace';
+    for (var i = 0; i < cols.length; i++) {
+      var c = cols[i];
+      var ch = CHARS.charAt(Math.floor(Math.random() * CHARS.length));
+      var x = i * COLW, y = c.y * FONT;
+      ctx.fillStyle = 'rgba(243,229,196,0.85)';
+      ctx.fillText(ch, x, y);
+      ctx.fillStyle = 'rgba(212,174,100,0.50)';
+      ctx.fillText(CHARS.charAt(Math.floor(Math.random() * CHARS.length)), x, y - FONT);
+      c.y += c.speed;
+      if (y > H && Math.random() > 0.976) { c.y = 0; c.speed = 0.35 + Math.random() * 0.75; }
+    }
+  }
+  function start() {
+    if (timer) return;
+    resize();
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, W, H);
+    timer = setInterval(frame, 50);
+  }
+  function stop() {
+    if (timer) { clearInterval(timer); timer = null; }
+    ctx.clearRect(0, 0, W, H);
+  }
+  function sync() {
+    if (gate.classList.contains('ob-on')) start(); else stop();
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(sync).observe(gate, { attributes: true, attributeFilter: ['class'] });
+  }
+  window.addEventListener('resize', function () { if (timer) resize(); });
+  sync();
+})();
+/* === /MO-ADD22 === */
 </script>
 
 </body></html>
