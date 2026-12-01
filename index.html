@@ -3399,4 +3399,110 @@ if(status)status.textContent='● LINE SEALED';
 /* === /MO-ADD23 === */
 </script>
 
+
+<style>
+/* === MO-ADD24 2026-12-02 : EMBLEM DRAW-IN — emblem draws as gold lines, then lights up (additions only) === */
+.mo-draw-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0}
+.mo-draw-armed .mo-draw-svg{opacity:1}
+.mo-draw-svg .dl{fill:none;stroke:#d4ae64;stroke-width:1.1;stroke-dasharray:100;stroke-dashoffset:100;stroke-linecap:round}
+.mo-draw-svg .dl-thin{stroke-width:.6;stroke:#f3e5c4}
+.mo-draw-play .mo-draw-svg .dl{animation:moDrawStroke 1.05s cubic-bezier(.6,.05,.3,1) forwards}
+.mo-draw-play .mo-draw-svg{animation:moDrawSvgOut .7s ease 1.75s forwards}
+@keyframes moDrawStroke{to{stroke-dashoffset:0}}
+@keyframes moDrawSvgOut{to{opacity:0}}
+.mo-draw-armed .mo-emblem-img{opacity:0}
+.mo-draw-play .mo-emblem-img{animation:moDrawImg 2.35s ease forwards}
+@keyframes moDrawImg{
+0%{opacity:0;filter:grayscale(1) brightness(2.4) contrast(.55)}
+30%{opacity:.5;filter:grayscale(1) brightness(2.0) contrast(.7)}
+62%{opacity:.85;filter:grayscale(.35) brightness(1.35) contrast(.92)}
+82%{opacity:1;filter:grayscale(0) brightness(1.14) contrast(1)}
+100%{opacity:1;filter:none}}
+.mo-draw-glow{position:absolute;inset:-8%;border-radius:50%;pointer-events:none;opacity:0;background:radial-gradient(circle,rgba(212,174,100,.55),rgba(212,174,100,.12) 45%,transparent 68%);mix-blend-mode:screen}
+.mo-draw-play .mo-draw-glow{animation:moDrawGlow 2.35s ease forwards}
+@keyframes moDrawGlow{0%,52%{opacity:0}78%{opacity:.95}100%{opacity:0}}
+.mo-draw-shine{position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 32%,rgba(243,229,196,.38) 50%,transparent 68%);background-size:260% 100%;background-position:115% 0;mix-blend-mode:screen}
+.mo-draw-play .mo-draw-shine{animation:moDrawShine 2.35s ease forwards}
+@keyframes moDrawShine{0%,55%{opacity:0;background-position:115% 0}72%{opacity:1}92%,100%{opacity:0;background-position:-115% 0}}
+@media (prefers-reduced-motion: reduce){
+.mo-draw-svg,.mo-draw-glow,.mo-draw-shine{display:none!important}
+.mo-draw-armed .mo-emblem-img{opacity:1}
+.mo-draw-play .mo-emblem-img{animation:none}}
+/* === /MO-ADD24 CSS === */
+</style>
+
+
+<script>
+/* === MO-ADD24 2026-12-02 : EMBLEM DRAW-IN — after the boot sequence, the official emblem is drawn in gold lines and lights up (additions only) === */
+(function () {
+  'use strict';
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var anchor = document.querySelector('.mo-pulse-anchor');
+  var gate = document.getElementById('obGate');
+  if (!anchor) return;
+
+  var SVG =
+    '<svg class="mo-draw-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">' +
+    '<circle class="dl" cx="50" cy="50" r="47.5" pathLength="100" style="animation-delay:0s"/>' +
+    '<circle class="dl dl-thin" cx="50" cy="50" r="43.5" pathLength="100" style="animation-delay:.22s"/>' +
+    '<path class="dl" d="M41.5 40.9 A9 9 0 0 1 58.5 40.9" pathLength="100" style="animation-delay:.5s"/>' +
+    '<path class="dl" d="M35.9 38.9 A15 15 0 0 1 64.1 38.9" pathLength="100" style="animation-delay:.64s"/>' +
+    '<path class="dl" d="M30.3 36.8 A21 21 0 0 1 69.7 36.8" pathLength="100" style="animation-delay:.78s"/>' +
+    '<path class="dl dl-thin" d="M50 1.5 L50 6 M50 94 L50 98.5 M1.5 50 L6 50 M94 50 L98.5 50" pathLength="100" style="animation-delay:.95s"/>' +
+    '</svg>';
+
+  var svgEl = null, glowEl = null, shineEl = null, played = false, cleanTimer = null;
+
+  function build() {
+    if (svgEl) return;
+    var wrap = document.createElement('span');
+    wrap.innerHTML = SVG;
+    svgEl = wrap.firstChild;
+    glowEl = document.createElement('span'); glowEl.className = 'mo-draw-glow';
+    shineEl = document.createElement('span'); shineEl.className = 'mo-draw-shine';
+    anchor.appendChild(glowEl);
+    anchor.appendChild(svgEl);
+    anchor.appendChild(shineEl);
+  }
+  function teardown() {
+    if (svgEl) { svgEl.remove(); svgEl = null; }
+    if (glowEl) { glowEl.remove(); glowEl = null; }
+    if (shineEl) { shineEl.remove(); shineEl = null; }
+  }
+  function arm() {
+    if (played) return;
+    build();
+    anchor.classList.remove('mo-draw-play');
+    anchor.classList.add('mo-draw-armed');
+  }
+  function play() {
+    if (played) return;
+    played = true;
+    build();
+    /* restart animations cleanly */
+    anchor.classList.remove('mo-draw-play');
+    void anchor.offsetWidth;
+    anchor.classList.add('mo-draw-armed');
+    anchor.classList.add('mo-draw-play');
+    if (cleanTimer) clearTimeout(cleanTimer);
+    cleanTimer = setTimeout(function () {
+      anchor.classList.remove('mo-draw-armed');
+      anchor.classList.remove('mo-draw-play');
+      teardown();
+    }, 2650);
+  }
+  function sync() {
+    if (!gate) { play(); return; }
+    if (gate.classList.contains('ob-on')) { played = false; arm(); }
+    else play();
+  }
+  if (gate && window.MutationObserver) {
+    new MutationObserver(sync).observe(gate, { attributes: true, attributeFilter: ['class'] });
+  }
+  if (gate && gate.classList.contains('ob-on')) arm();
+  else setTimeout(play, 400);
+})();
+/* === /MO-ADD24 === */
+</script>
+
 </body></html>
