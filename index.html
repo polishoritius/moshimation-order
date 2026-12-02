@@ -525,6 +525,39 @@
 </div></section>
 
 
+
+<section class="section" id="signal-training">
+<div class="sectionhead"><span class="num">ST /</span><h2>SIGNAL TRAINING<small>受信訓練所｜聴く訓練</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">発信機が「打つ」訓練なら、訓練所は「聴く」訓練。流れるモールス符号音を、耳で解読せよ。級を選んで受信開始。3問連続正解で、その級の受信技能認定が MY SIGNAL LOG に記録される。音が出せない環境では、受信ランプの点滅でも読み取れる。</p>
+<div class="bl-shell" id="stApp">
+<div class="bl-top"><strong>◈ SIGNAL TRAINING / MO-ST</strong><span class="bl-status" id="stStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="wt-tabs" role="tablist" aria-label="訓練レベル">
+<button type="button" class="wt-tab st-lv" data-lv="0" aria-selected="true">初級 — 一語</button>
+<button type="button" class="wt-tab st-lv" data-lv="1" aria-selected="false">中級 — 短文</button>
+<button type="button" class="wt-tab st-lv" data-lv="2" aria-selected="false">上級 — 一行</button>
+</div>
+<div class="st-row"><span class="st-lamp" id="stLamp" aria-hidden="true"></span><span class="st-live" id="stLive">級を選んで「受信開始」を押せ。</span><button type="button" class="st-snd" id="stSound">音声 ON</button></div>
+<div class="st-controls">
+<button type="button" class="btn gold" id="stStart">受信開始</button>
+<button type="button" class="btn" id="stReplay" disabled>もう一度聴く（残り3回）</button>
+</div>
+<div class="st-choices" id="stChoices"></div>
+<p class="bl-feedback" id="stFeedback" role="status" aria-live="polite"></p>
+<div id="stCert" class="bl-hidden">
+<p class="bl-complete">◈ RECEIVING CERTIFIED — <span id="stCertLv"></span> 受信技能認定</p>
+<div class="bl-data">3問連続正解を確認。この認定は MY SIGNAL LOG に記録された。<br><a class="btn" id="stShare" href="#" target="_blank" rel="noopener" style="margin-top:14px">Xで共有する</a></div>
+</div>
+<div class="st-foot">
+<button type="button" class="secondary" id="stChartBtn">符号表を見る</button>
+<span class="st-streak" id="stStreak">連続正解 0 / 3</span>
+</div>
+<div class="st-chart bl-hidden" id="stChart"></div>
+<p class="st-record" id="stRecord"></p>
+</div>
+<div class="bl-ribbon">[ SIGNAL TRAINING NOTICE ] この訓練はブラウザー内で完結します。認定記録はこのブラウザー内にのみ保存され、外部へ送信・投稿されることはありません。</div>
+</div></section>
+
 <section class="section" id="black-line">
 <div class="sectionhead"><span class="num">BL /</span><h2>BLACK LINE<small>機密通信局｜公開体験版</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">公式サイトの隠された回線に接続し、認証語を送信して、機密記録を解読する。これは誰でも遊べる公開体験版。Xサブスクリプションの加入確認や課金機能ではありません。</p>
@@ -3206,6 +3239,7 @@ if(status)status.textContent='● LINE SEALED';
     var ciphers = (L.cipher || []).slice().sort();
     row('DAILY CIPHER', ciphers.length ? '復号 ' + ciphers.length + ' 日分（最新 ' + jp(ciphers[ciphers.length - 1]) + '）' : '記録なし');
     row('BLACK LINE STAGE 04', L.bl4 ? 'CLEARED（' + jp(L.bl4) + '）' : '未制覇');
+    row('受信訓練 SIGNAL TRAINING', L.training ? L.training.level + ' 認定（' + jp(L.training.date) + '）' : '未認定');
     var hq = null;
     try { hq = JSON.parse(localStorage.getItem('mo-hq-v2') || 'null'); } catch (e) {}
     row('機密文書 / 傍受', hq ? '解読 ' + (hq.files ? hq.files.filter(Boolean).length : 0) + ' / 2 件 ／ 周波数傍受 ' + (hq.radio ? '済' : '未') : '記録なし');
@@ -3784,6 +3818,288 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
   render();
 })();
 /* === /MO-ADD30 === */
+</script>
+
+
+<style>
+/* === MO-ADD31 2026-12-02 : SIGNAL TRAINING (additions only) === */
+.st-row{display:flex;align-items:center;gap:12px;margin:16px 0 6px;flex-wrap:wrap}
+.st-lamp{width:16px;height:16px;border-radius:50%;background:#2c2417;border:1px solid #55462e;flex:none}
+.st-lamp.on{background:#eacb8b;box-shadow:0 0 16px 4px rgba(212,174,100,.75)}
+.st-live{font:12px 'Space Mono',monospace;color:#cfb47e;letter-spacing:.1em;flex:1;min-width:200px}
+.st-snd{border:1px solid #5b4c31;background:#0a0a09;color:#b6a788;padding:7px 13px;font:600 11px 'Space Mono',monospace;letter-spacing:.12em;cursor:pointer}
+.st-snd:hover{border-color:#b18a45;color:#edd08f}
+.st-controls{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.st-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.st-choice{border:1px solid #5b4c31;background:#0a0a09;color:#ded3bb;padding:15px 14px;font:600 15px 'Noto Serif JP',serif;letter-spacing:.08em;cursor:pointer;text-align:center}
+.st-choice:hover{border-color:#b18a45;color:#f1d39c}
+.st-choice:disabled{opacity:.55;cursor:default}
+.st-choice.st-ok{border-color:#d4ae64;background:#d4ae64;color:#14120c}
+.st-choice.st-ng{border-color:#a34d3a;color:#e09a86}
+.st-foot{display:flex;align-items:center;gap:16px;margin-top:20px;flex-wrap:wrap}
+.st-streak{font:11px 'Space Mono',monospace;color:#9e8b66;letter-spacing:.14em}
+.st-chart{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.st-chart span{border:1px solid #3d3222;background:#060707;padding:5px 8px;font:11px 'Space Mono',monospace;color:#b6a788;letter-spacing:.06em}
+.st-chart span b{color:#f1d39c;font-family:'Noto Serif JP',serif;font-size:13px;margin-right:5px}
+.st-record{margin-top:16px;border:1px dashed #846b3a;color:#b6a788;font-size:12px;line-height:2;padding:12px 16px}
+@media (max-width:640px){.st-choices{grid-template-columns:1fr}}
+/* === /MO-ADD31 CSS === */
+</style>
+
+
+<script>
+/* === MO-ADD31 2026-12-02 : SIGNAL TRAINING — listen and decode morse (additions only) === */
+(function () {
+  'use strict';
+  var startBtn = document.getElementById('stStart');
+  if (!startBtn) return;
+  var statusEl = document.getElementById('stStatus');
+  var liveEl = document.getElementById('stLive');
+  var lampEl = document.getElementById('stLamp');
+  var replayBtn = document.getElementById('stReplay');
+  var choicesEl = document.getElementById('stChoices');
+  var fbEl = document.getElementById('stFeedback');
+  var streakEl = document.getElementById('stStreak');
+  var certEl = document.getElementById('stCert');
+  var certLvEl = document.getElementById('stCertLv');
+  var shareEl = document.getElementById('stShare');
+  var recordEl = document.getElementById('stRecord');
+  var soundBtn = document.getElementById('stSound');
+  var chartBtn = document.getElementById('stChartBtn');
+  var chartEl = document.getElementById('stChart');
+  var lvBtns = document.querySelectorAll('.st-lv');
+
+  /* Wabun morse — same table as MORSE TRANSMITTER */
+  var MORSE = {
+    'ア': '--.--', 'イ': '.-', 'ウ': '..-', 'エ': '-.---', 'オ': '.-...',
+    'カ': '.-..', 'キ': '-.-..', 'ク': '...-', 'ケ': '-.--', 'コ': '----',
+    'サ': '-.-.-', 'シ': '--.-.', 'ス': '---.-', 'セ': '.---.', 'ソ': '---.',
+    'タ': '-.', 'チ': '..-.', 'ツ': '.--.', 'テ': '.-.--', 'ト': '..-..',
+    'ナ': '.-.', 'ニ': '-.-.', 'ヌ': '....', 'ネ': '--.-', 'ノ': '..--',
+    'ハ': '-...', 'ヒ': '--..-', 'フ': '--..', 'ヘ': '.', 'ホ': '-..',
+    'マ': '-..-', 'ミ': '..-.-', 'ム': '-', 'メ': '-...-', 'モ': '-..-.',
+    'ヤ': '.--', 'ユ': '-..--', 'ヨ': '--', 'ラ': '...', 'リ': '--.',
+    'ル': '-.--.', 'レ': '---', 'ロ': '.-.-', 'ワ': '-.-', 'ヲ': '.---', 'ン': '.-.-.'
+  };
+  var LEVELS = [
+    { name: '初級', unit: 100, pool: ['モシモシ', 'キコエル', 'ヒカリ', 'ツウシン', 'カイセン', 'セカイ', 'ホシ', 'ツキ'] },
+    { name: '中級', unit: 90, pool: ['モシモシ キコエル', 'ツウシン カイシ', 'ヒカリ ノ セカイ', 'ウミ ノ オト', 'ヨル ノ ツキ', 'コエ ノ ヒカリ'] },
+    { name: '上級', unit: 75, pool: ['モシモシキコエテイマスカ', 'コエハチイサクテモイイ', 'カイセンハヒラカレテイル', 'ツウシンハオワラナイ'] }
+  ];
+  var RANK = { '初級': 1, '中級': 2, '上級': 3 };
+
+  function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+  function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+  function jstKey(d) {
+    var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return j.getFullYear() + '-' + p(j.getMonth() + 1) + '-' + p(j.getDate());
+  }
+  function renderRecord() {
+    var L = loadLog();
+    recordEl.textContent = L.training
+      ? '認定記録 — ' + L.training.level + ' 受信技能認定（' + L.training.date.replace(/-/g, '.') + '）'
+      : '認定記録 — まだ認定はない。3問連続正解で認定される。';
+  }
+
+  /* chart */
+  var chartBuilt = false;
+  chartBtn.addEventListener('click', function () {
+    if (!chartBuilt) {
+      var html = '';
+      Object.keys(MORSE).forEach(function (k) {
+        html += '<span><b>' + k + '</b>' + MORSE[k].replace(/-/g, '－').replace(/\./g, '・') + '</span>';
+      });
+      chartEl.innerHTML = html;
+      chartBuilt = true;
+    }
+    chartEl.classList.toggle('bl-hidden');
+    chartBtn.textContent = chartEl.classList.contains('bl-hidden') ? '符号表を見る' : '符号表を閉じる';
+  });
+
+  /* audio */
+  var actx = null, soundOn = true, playing = false, timers = [];
+  soundBtn.addEventListener('click', function () {
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? '音声 ON' : '音声 OFF（ランプで受信）';
+  });
+  function ensureAudio() {
+    if (!soundOn) return null;
+    if (actx) { if (actx.state === 'suspended') actx.resume(); return actx; }
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      actx = new AC();
+      return actx;
+    } catch (e) { return null; }
+  }
+  function clearTimers() { timers.forEach(function (t) { clearTimeout(t); }); timers = []; }
+  function later(fn, ms) { var id = setTimeout(fn, ms); timers.push(id); return id; }
+
+  function playMorse(text, unit) {
+    if (playing) return;
+    playing = true;
+    replayBtn.disabled = true;
+    startBtn.disabled = true;
+    statusEl.textContent = '● RECEIVING';
+    liveEl.textContent = '受信中……耳を澄ませ。';
+    var ctx = ensureAudio();
+    var osc = null, gain = null;
+    if (ctx) {
+      osc = ctx.createOscillator(); gain = ctx.createGain();
+      osc.type = 'sine'; osc.frequency.value = 620;
+      gain.gain.value = 0;
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start();
+    }
+    var t = 350; /* ms lead-in */
+    var events = [];
+    function tone(durUnits) {
+      events.push({ at: t, on: true });
+      t += durUnits * unit;
+      events.push({ at: t, on: false });
+    }
+    var words = text.split(' ');
+    words.forEach(function (word, wi) {
+      for (var i = 0; i < word.length; i++) {
+        var code = MORSE[word.charAt(i)];
+        if (!code) continue;
+        for (var j = 0; j < code.length; j++) {
+          tone(code.charAt(j) === '-' ? 3 : 1);
+          if (j < code.length - 1) t += unit;         /* element gap */
+        }
+        if (i < word.length - 1) t += 3 * unit;        /* char gap */
+      }
+      if (wi < words.length - 1) t += 7 * unit;        /* word gap */
+    });
+    events.forEach(function (ev) {
+      later(function () {
+        lampEl.classList.toggle('on', ev.on);
+        if (ctx && gain) {
+          var now = ctx.currentTime;
+          gain.gain.cancelScheduledValues(now);
+          gain.gain.setValueAtTime(ev.on ? 0.14 : 0.0, now);
+        }
+      }, ev.at);
+    });
+    later(function () {
+      lampEl.classList.remove('on');
+      if (osc) { try { osc.stop(); } catch (e) {} }
+      playing = false;
+      startBtn.disabled = false;
+      statusEl.textContent = '● SIGNAL PLAYED';
+      liveEl.textContent = '聞き取った言葉を選べ。';
+      updateReplay();
+    }, t + 250);
+  }
+
+  /* quiz state */
+  var lv = 0, answer = null, playsLeft = 0, streak = 0, answered = false;
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function updateReplay() {
+    replayBtn.textContent = 'もう一度聴く（残り' + playsLeft + '回）';
+    replayBtn.disabled = playing || answered || playsLeft <= 0 || !answer;
+  }
+  function updateStreak() { streakEl.textContent = '連続正解 ' + streak + ' / 3'; }
+  function newQuestion() {
+    clearTimers();
+    playing = false;
+    lampEl.classList.remove('on');
+    answered = false;
+    certEl.classList.add('bl-hidden');
+    fbEl.textContent = '';
+    var pool = LEVELS[lv].pool;
+    answer = pool[Math.floor(Math.random() * pool.length)];
+    var opts = [answer];
+    var others = shuffle(pool.slice());
+    for (var i = 0; i < others.length && opts.length < 4; i++) if (opts.indexOf(others[i]) < 0) opts.push(others[i]);
+    shuffle(opts);
+    choicesEl.innerHTML = '';
+    opts.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'st-choice';
+      b.textContent = o;
+      b.addEventListener('click', function () { judge(o, b); });
+      choicesEl.appendChild(b);
+    });
+    playsLeft = 3;
+    updateReplay();
+    statusEl.textContent = '● STANDBY — ' + LEVELS[lv].name;
+    liveEl.textContent = '信号を送る。集中せよ。';
+    playsLeft--;
+    playMorse(answer, LEVELS[lv].unit);
+    updateReplay();
+  }
+  function judge(picked, btn) {
+    if (answered || playing) return;
+    answered = true;
+    var btns = choicesEl.querySelectorAll('.st-choice');
+    btns.forEach(function (b) {
+      b.disabled = true;
+      if (b.textContent === answer) b.classList.add('st-ok');
+    });
+    if (picked === answer) {
+      streak++;
+      fbEl.textContent = '正解 — 「' + answer + '」。その調子だ。';
+      statusEl.textContent = '● CORRECT';
+      if (streak >= 3) certify();
+    } else {
+      streak = 0;
+      btn.classList.add('st-ng');
+      fbEl.textContent = '不正解 — 正解は「' + answer + '」。連続正解はリセットされた。';
+      statusEl.textContent = '● MISSED';
+    }
+    updateStreak();
+    startBtn.textContent = '次の問題へ';
+    updateReplay();
+  }
+  function certify() {
+    var name = LEVELS[lv].name;
+    certLvEl.textContent = name;
+    certEl.classList.remove('bl-hidden');
+    statusEl.textContent = '● CERTIFIED — ' + name;
+    var L = loadLog();
+    if (!L.training || (RANK[name] || 0) >= (RANK[L.training.level] || 0)) {
+      L.training = { level: name, date: jstKey(new Date()) };
+      saveLog(L);
+    }
+    renderRecord();
+    var text = '【MOSHIMATION ORDER｜SIGNAL TRAINING】受信訓練 ' + name + ' に認定された。耳で受信する側になった。\n#もしもし受信中';
+    shareEl.href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
+  }
+  lvBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (playing) return;
+      lv = parseInt(b.getAttribute('data-lv'), 10) || 0;
+      lvBtns.forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+      streak = 0;
+      updateStreak();
+      answer = null;
+      choicesEl.innerHTML = '';
+      fbEl.textContent = '';
+      certEl.classList.add('bl-hidden');
+      startBtn.textContent = '受信開始';
+      statusEl.textContent = '● STANDBY — ' + LEVELS[lv].name;
+      liveEl.textContent = '級を選んだ。「受信開始」で訓練を始める。';
+      updateReplay();
+    });
+  });
+  startBtn.addEventListener('click', function () { newQuestion(); });
+  replayBtn.addEventListener('click', function () {
+    if (!answer || playsLeft <= 0 || playing || answered) return;
+    playsLeft--;
+    playMorse(answer, LEVELS[lv].unit);
+    updateReplay();
+  });
+  updateStreak();
+  updateReplay();
+  renderRecord();
+})();
+/* === /MO-ADD31 === */
 </script>
 
 </body></html>
