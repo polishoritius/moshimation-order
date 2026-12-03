@@ -424,6 +424,24 @@
 @media (prefers-reduced-motion: reduce){.rv-init{opacity:1;transform:none;transition:none}}
 /* === /MO-ADD23 CSS === */
 </style>
+
+<style>
+/* === MO-ADD32 2026-12-03 : CHRONICLE / FIRST CONTACT / MONTHLY / RECEIVERS / BL5 / CARD === */
+.mo32-tl{list-style:none;margin:18px 0 0;padding:0}
+.mo32-tl li{display:flex;gap:14px;padding:10px 4px;border-bottom:1px solid rgba(197,164,94,.25)}
+.mo32-tl .d{flex:0 0 118px;color:#c5a45e;font-weight:700;letter-spacing:.04em}
+.mo32-tl .e{flex:1}
+.mo32-tl li.locked{opacity:.55}
+.mo32-tl .lk{color:#c5a45e;font-size:.85em;letter-spacing:.08em}
+.mo32-mt{border:1px solid rgba(197,164,94,.4);padding:16px 18px;margin:14px 0;background:rgba(197,164,94,.05)}
+.mo32-mt h3{margin:0 0 8px;font-size:1.05rem}
+.mo32-mt .meta{color:#c5a45e;font-size:.85rem;letter-spacing:.06em;margin-bottom:8px}
+.mo32-lock{color:#c5a45e;letter-spacing:.05em}
+.oc-docs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.oc-docs button{flex:1 1 150px}
+#cardCanvas{max-width:100%;height:auto;margin-top:14px;border:1px solid rgba(197,164,94,.5)}
+.ra-empty{border:1px dashed rgba(197,164,94,.5);padding:18px;text-align:center;color:#c5a45e;letter-spacing:.05em}
+</style>
 </head>
 <body><div class="mo-scan" aria-hidden="true"></div>
 <div class="ob-gate" id="obGate" role="dialog" aria-modal="true" aria-label="MOSHIMATION OS — 起動シーケンス">
@@ -558,6 +576,48 @@
 <div class="bl-ribbon">[ SIGNAL TRAINING NOTICE ] この訓練はブラウザー内で完結します。認定記録はこのブラウザー内にのみ保存され、外部へ送信・投稿されることはありません。</div>
 </div></section>
 
+
+<section class="section" id="first-contact">
+<div class="sectionhead"><span class="num">FC-0 /</span><h2>FIRST CONTACT<small>入門通信｜最初の三手順</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">初めて回線に触れる者のための、最初の三手順。認証語を送り、周波数を合わせ、教義を一つ選ぶ。完了すれば、あなたの最初の受信が MY SIGNAL LOG に記録される。</p>
+<div class="bl-shell" id="ocApp">
+<div class="bl-top"><strong>◈ FIRST CONTACT / MO-FC0</strong><span class="bl-status" id="ocStatus">● STEP 1 / 3</span></div>
+<div class="bl-body">
+<div id="ocStep1">
+<h3 class="bl-heading">STEP 1 — AUTHENTICATION</h3>
+<p class="bl-copy">本結社の認証語を入力せよ。通信は、いつも同じ言葉から始まる。</p>
+<form class="bl-inputrow" id="ocForm1"><input id="ocAuth" maxlength="32" placeholder="認証語を入力" aria-label="入門通信 認証語" autocomplete="off" required><button type="submit">TRANSMIT</button></form>
+<p class="bl-feedback" id="ocFb1" role="status" aria-live="polite"></p>
+</div>
+<div id="ocStep2" class="bl-hidden">
+<h3 class="bl-heading">STEP 2 — FREQUENCY</h3>
+<p class="bl-copy">創立の周波数に合わせよ。第一声が送られた周波数は、結社の紋章にも刻まれている。</p>
+<div class="bl-freqrow"><span>FREQUENCY — <span id="ocFreqLabel">10.00</span> MHz</span></div>
+<input type="range" class="bl-range" id="ocFreq" min="10" max="13" step="0.01" value="10" aria-label="入門通信 周波数">
+<div class="bl-controls"><button type="button" id="ocLock">この周波数で固定する</button></div>
+<p class="bl-feedback" id="ocFb2" role="status" aria-live="polite"></p>
+</div>
+<div id="ocStep3" class="bl-hidden">
+<h3 class="bl-heading">STEP 3 — DOCTRINE</h3>
+<p class="bl-copy">五大教義から、心に残る一つを選べ。選択は記録されるが、正解はない。</p>
+<div class="oc-docs">
+<button type="button" class="secondary oc-doc" data-d="I">I — 呼びかけよ</button>
+<button type="button" class="secondary oc-doc" data-d="II">II — 沈黙を裁くな</button>
+<button type="button" class="secondary oc-doc" data-d="III">III — 声を奪うな</button>
+<button type="button" class="secondary oc-doc" data-d="IV">IV — 疑うことを恐れるな</button>
+<button type="button" class="secondary oc-doc" data-d="V">V — 最後は笑え</button>
+</div>
+<p class="bl-feedback" id="ocFb3" role="status" aria-live="polite"></p>
+</div>
+<div id="ocDone" class="bl-hidden">
+<p class="bl-complete">◈ FIRST CONTACT COMPLETE — 入門通信 完了</p>
+<div class="bl-data">最初の受信を確認した。認証語、周波数、教義——三手順の記録は MY SIGNAL LOG に残された。<br>ようこそ、受信者。通信は、ここから始まる。</div>
+<div class="bl-controls"><a class="btn" id="ocShare" href="#" target="_blank" rel="noopener">Xで共有する</a></div>
+</div>
+</div>
+<div class="bl-ribbon">[ FIRST CONTACT NOTICE ] この演出はブラウザー内で完結します。入力内容のサーバー送信・保存は行いません。</div>
+</div>
+</section>
 <section class="section" id="black-line">
 <div class="sectionhead"><span class="num">BL /</span><h2>BLACK LINE<small>機密通信局｜公開体験版</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">公式サイトの隠された回線に接続し、認証語を送信して、機密記録を解読する。これは誰でも遊べる公開体験版。Xサブスクリプションの加入確認や課金機能ではありません。</p>
@@ -637,6 +697,26 @@
 </div>
 </div>
 <div class="bl-ribbon">[ STAGE 04 NOTICE ] この演出はブラウザー内で完結します。入力内容のサーバー送信・保存は行いません。Xシェアは外部サイト（X）を開きます。</div>
+</div>
+
+<div class="bl-shell" id="bl5App" style="margin-top:22px">
+<div class="bl-top"><strong>◈ BLACK LINE — STAGE 05 / MO-BL-005</strong><span class="bl-status" id="bl5Status">● CHRONICLE LINE LOCKED</span></div>
+<div class="bl-stage">STAGE 05 — CHRONICLE KEY / 年代記の鍵</div>
+<div class="bl-body">
+<p class="bl-copy">年代記に刻まれた創立日が、次の回線の鍵になる。封緘された未来からの通信文を復号せよ。</p>
+<p class="bl-copy">―― 未来通信文（カタカナ暗号／鍵は創立の日）――</p>
+<p class="dc-cipher">タヌミヤヌユリメノ</p>
+<form class="bl-inputrow" id="bl5Form"><input id="bl5Answer" maxlength="40" placeholder="復号した文をカタカナで入力" aria-label="STAGE 05 復号文" autocomplete="off" required><button type="submit">DECODE</button></form>
+<p class="bl-feedback" id="bl5Fb" role="status" aria-live="polite"></p>
+<div class="bl-controls"><button type="button" id="bl5HintBtn" class="secondary">ヒントを見る（1/3）</button></div>
+<p class="bl-feedback" id="bl5Hint"></p>
+<div id="bl5Result" class="bl-hidden">
+<p class="bl-complete">◈ CHRONICLE LINE CLEARED</p>
+<div class="bl-data">RECEPTION RECORD — MO-BL-005<br><br><strong>ミライカラキコエル</strong><br><br>未来からの通信の復号を確認した。年代記は、まだ綴られている途中だ。</div>
+<div class="bl-controls"><a href="#" id="bl5Share" class="bl-share" target="_blank" rel="noopener">Xでシェア</a></div>
+</div>
+</div>
+<div class="bl-ribbon">[ STAGE 05 NOTICE ] この演出はブラウザー内で完結します。入力内容のサーバー送信・保存は行いません。Xシェアは外部サイト（X）を開きます。</div>
 </div>
 </section>
 <section class="section" id="member-registry">
@@ -994,6 +1074,31 @@
 .fc-denied{display:none;color:#e08a7a;font-size:14px;margin:4px 0 10px;letter-spacing:.06em}
 .fc-denied.show{display:block}
 </style>
+
+<section class="section" id="monthly-transmission">
+<div class="sectionhead"><span class="num">MT /</span><h2>MONTHLY TRANSMISSION<small>月例通信｜毎月30日の回線</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">創立の日が30日であることにちなみ、毎月30日に始声者から一通の通信を公開する。届くまでは封緘され、内容は読めない。</p>
+<article class="mo32-mt" data-open="2026-11-30">
+<h3>月例通信 第1号 — 創立通信</h3>
+<p class="meta">2026年11月30日 ／ Police Horitius</p>
+<div class="mo32-mt-body">
+<p>もしもし、聞こえていますか。本日、MOSHIMATION ORDERは創立された。応答はまだ少ない。だが、回線は開いている。</p>
+<p>この通信は毎月30日に届く。声がある限り、呼びかけは続く。次号は年末の回線で。</p>
+<p>— Police Horitius、始声者</p>
+</div>
+<p class="mo32-lock bl-hidden"></p>
+</article>
+<article class="mo32-mt" data-open="2026-12-30">
+<h3>月例通信 第2号 — 年末通信</h3>
+<p class="meta">2026年12月30日 ／ Police Horitius</p>
+<div class="mo32-mt-body">
+<p>もしもし、聞こえていますか。2026年最後の月例通信である。この一年、応答のない回線に何度も呼びかけた。それでも声は、少しずつ返ってきている。</p>
+<p>来年も毎月30日に、この回線で会おう。良い年末を。通信は、終わらない。</p>
+<p>— Police Horitius、始声者</p>
+</div>
+<p class="mo32-lock bl-hidden"></p>
+</article>
+</section>
 <section class="section" id="founding-cert"><div class="sectionhead"><span class="num">FC /</span><h2>FOUNDING CERTIFICATE<small>創立記念受信証｜第一声受信証明</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">2026年11月30日。MOSHIMATION ORDERの第一声は、確かに発せられた。だが通信は、受ける者がいて初めて成立する。名を記せ。創立の第一声を受信した証として、世界に一つだけの受信証（シリアル番号付き）を発行する。</p>
 <div class="fc-shell">
@@ -1002,6 +1107,14 @@
 <p class="fc-denied" id="fcDenied" aria-live="polite"></p>
 <canvas id="fcCanvas" width="1200" height="850"></canvas>
 <div class="fc-actions" id="fcActions"><button type="button" id="fcDownload">画像を保存する</button><button type="button" class="fc-share" id="fcShare">Xで知らせる</button></div>
+
+<div class="fc-cardbox">
+<p class="bl-copy" style="margin-top:18px">受信証を、IDカード型でも発行できる。Xへの投稿や保存に使いやすい横長のカード版だ。先に上の受信証を発行すると、同じシリアル番号でカードが作られる。</p>
+<div class="bl-controls"><button type="button" id="cardMake">IDカード版を発行する</button></div>
+<canvas id="cardCanvas" width="1000" height="630" class="bl-hidden"></canvas>
+<div class="fc-actions bl-hidden" id="cardActions"><button type="button" id="cardDownload">カード画像を保存する</button></div>
+<p class="bl-feedback" id="cardFb" role="status" aria-live="polite"></p>
+</div>
 <p class="fc-note">[ NOTICE ] この演出はブラウザー内で完結します。入力した名はサーバーへ送信・保存されません。受信証はこの創作コミュニティの創立記念演出です。</p>
 </div>
 </section>
@@ -1059,6 +1172,13 @@
 </div>
 </section>
 
+
+<section class="section" id="receivers-archive">
+<div class="sectionhead"><span class="num">RA /</span><h2>RECEIVERS ARCHIVE<small>受信者記録｜解読の足跡</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">暗号を解き、ミッションに応えた受信者たちの公開記録。Xの「今週の受信者紹介」と連動し、本人の許可が取れた記録だけが、ここに刻まれる。</p>
+<div id="raList"></div>
+<p class="bl-copy">記録の追加は始声者の承認制です。掲載は本人の許可がある場合に限ります。</p>
+</section>
 <section class="section" id="freq-explorer">
 <div class="sectionhead"><span class="num">FE /</span><h2>FREQ EXPLORER<small>周波数探索</small></h2><div class="goldline"></div></div>
 <p>10.00〜13.00 MHzのどこかに、12の回線が眠っている。ダイヤルをゆっくり合わせ、ノイズの中の断片を受信せよ。受信した断片は、この端末に記録される。</p>
@@ -1086,6 +1206,24 @@
 <article class="story-card"><span class="eyebrow">THE FIRST CALL</span><h3>なぜ「もしもし」なのか。</h3><p>それは相手を説得する言葉ではない。まず声が届くかを確かめる、最も小さな問いかけ。呼びかける者も、返事をする者も、同じ認証語を使う。</p><small>CALL SIGN — MOSHI MOSHI</small></article>
 <article class="story-card"><span class="eyebrow">THE INSIGNIA</span><h3>三つの象徴。</h3><p>手回し式アンティーク電話は「最初の一声」、三重電波は「広がる呼びかけ」、長い月桂樹は「対話を守る意思」を表す。黒と金は本結社の意匠である。</p><small>TELEPHONE / SIGNAL / LAUREL</small></article>
 </div></section>
+
+<section class="section" id="chronicle">
+<div class="sectionhead"><span class="num">CH /</span><h2>CHRONICLE<small>通信年代記｜結社の歴史</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">呼びかけの記録は、年代記に刻まれる。過去の通信と、まだ届いていない未来の節目を、ここに保管する。</p>
+<ul class="mo32-tl">
+<li><span class="d">1984-11-30</span><span class="e">キャプテンシステム始動。通信の原型が動いた日として、年代記の起点に置く。</span></li>
+<li><span class="d">2026-11-24</span><span class="e">公式サイト開設。回線の最初の窓が開いた。</span></li>
+<li><span class="d">2026-11-26</span><span class="e">DAILY CIPHER 開始。日替わり暗号の配信が始まる。</span></li>
+<li><span class="d">2026-11-27</span><span class="e">モールス発信機と OS 起動演出を公開。</span></li>
+<li><span class="d">2026-11-28</span><span class="e">WORLD TRANSMISSION 公開。世界の街への送信が始まる。</span></li>
+<li><span class="d">2026-11-29</span><span class="e">CIPHER ENCODER 公開。「第一声」の文面が確定。</span></li>
+<li><span class="d">2026-11-30</span><span class="e"><strong>創立。</strong>第一声の送信、幹部認定、CODEX公開、創立記念受信証と TIME CAPSULE の開始。</span></li>
+<li><span class="d">2026-12-01</span><span class="e">SIGNAL FORTUNE、EXECUTIVE CHAMBER、BLACK LINE STAGE 04 を公開。</span></li>
+<li><span class="d">2026-12-02</span><span class="e">FREQ EXPLORER と SIGNAL TRAINING を公開。</span></li>
+<li><span class="d">2026-12-03</span><span class="e">通信年代記、入門通信、月例通信、受信者記録、BLACK LINE STAGE 05 を開設。</span></li>
+<li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
+</ul>
+</section>
 <section class="section" id="missions">
 <div class="sectionhead"><span class="num">08 /</span><h2>COMMUNICATION MISSIONS<small>通信活動の構想</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">参加者が受け身にならず、自分の声で世界観を育てられるように。以下は今後の実施候補であり、実施済みの企画や活動成果ではない。</p>
@@ -4100,6 +4238,160 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
   renderRecord();
 })();
 /* === /MO-ADD31 === */
+</script>
+
+
+<script>
+/* === MO-ADD32 2026-12-03 : CHRONICLE / FIRST CONTACT / MONTHLY / RECEIVERS / BL STAGE 05 / RECEIVER CARD (additions only) === */
+(function () {
+  'use strict';
+  function jstKey(d) { var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000); function q(n) { return (n < 10 ? '0' : '') + n; } return j.getFullYear() + '-' + q(j.getMonth() + 1) + '-' + q(j.getDate()); }
+  function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+  function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+  function norm(t) { t = (t || '').normalize('NFKC'); t = t.replace(/[\s・、,。.!！?？「」『』（）()\-\u30fc]/g, ''); t = t.replace(/[\u3041-\u3093]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); }); return t; }
+  var SITE = 'https://polishoritius.github.io/moshimation-order/';
+  function share(el, text) { if (el) el.href = 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(SITE); }
+
+  /* --- CHRONICLE future lock --- */
+  var chr = document.getElementById('chrFuture');
+  if (chr && jstKey(new Date()) >= '2027-11-30') {
+    chr.classList.remove('locked');
+    chr.querySelector('.e').innerHTML = '<strong>創立1周年。</strong>TIME CAPSULE の開封日が到来した。年代記は、次の章へ進む。';
+  }
+
+  /* --- FIRST CONTACT / onboarding --- */
+  var ocForm1 = document.getElementById('ocForm1');
+  if (ocForm1) {
+    var step = 1;
+    var ocStatus = document.getElementById('ocStatus');
+    function show(id) { ['ocStep1', 'ocStep2', 'ocStep3', 'ocDone'].forEach(function (x) { document.getElementById(x).classList.toggle('bl-hidden', x !== id); }); }
+    var L0 = loadLog();
+    if (L0.onboarding) { show('ocDone'); ocStatus.textContent = '● COMPLETED'; }
+    ocForm1.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (norm(document.getElementById('ocAuth').value) === 'モシモシ') {
+        document.getElementById('ocFb1').textContent = 'AUTHENTICATED — 認証語を受信。次の手順へ。';
+        step = 2; ocStatus.textContent = '● STEP 2 / 3'; show('ocStep2');
+      } else { document.getElementById('ocFb1').textContent = 'DENIED — 認証語が違う。'; }
+    });
+    var ocFreq = document.getElementById('ocFreq'), ocFreqLabel = document.getElementById('ocFreqLabel');
+    ocFreq.addEventListener('input', function () { ocFreqLabel.textContent = (+ocFreq.value).toFixed(2); });
+    document.getElementById('ocLock').addEventListener('click', function () {
+      if (Math.abs(+ocFreq.value - 11.30) <= 0.02) {
+        document.getElementById('ocFb2').textContent = 'LOCKED ON 11.30 MHz — 第一声の周波数に合った。';
+        step = 3; ocStatus.textContent = '● STEP 3 / 3'; show('ocStep3');
+      } else { document.getElementById('ocFb2').textContent = 'NO LOCK — 周波数が合っていない。創立の周波数を思い出せ。'; }
+    });
+    share(document.getElementById('ocShare'), '【MOSHIMATION ORDER｜FIRST CONTACT】入門通信の三手順を完了した。通信は、ここから始まる。\n#もしもし受信中');
+    document.querySelectorAll('.oc-doc').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var L = loadLog(); L.onboarding = jstKey(new Date()); L.doctrine = b.getAttribute('data-d'); saveLog(L);
+        ocStatus.textContent = '● COMPLETED'; show('ocDone');
+      });
+    });
+  }
+
+  /* --- MONTHLY TRANSMISSION date gate --- */
+  var today = jstKey(new Date());
+  document.querySelectorAll('.mo32-mt').forEach(function (el) {
+    var open = el.getAttribute('data-open');
+    if (today < open) {
+      var body = el.querySelector('.mo32-mt-body'); if (body) body.classList.add('bl-hidden');
+      var lk = el.querySelector('.mo32-lock'); if (lk) { lk.classList.remove('bl-hidden'); var d = Math.round((new Date(open) - new Date(today)) / 86400000); lk.textContent = 'SEALED — この通信は ' + open + ' に開封される（あと ' + d + ' 日）。'; }
+    }
+  });
+
+  /* --- RECEIVERS ARCHIVE --- */
+  var raList = document.getElementById('raList');
+  if (raList) {
+    var RECORDS = [];
+    if (!RECORDS.length) {
+      var d = document.createElement('div'); d.className = 'ra-empty';
+      d.textContent = 'NO RECORDS YET — 受信記録はまだない。最初の受信者は、あなたかもしれない。';
+      raList.appendChild(d);
+    }
+  }
+
+  /* --- BLACK LINE STAGE 05 --- */
+  var bl5Form = document.getElementById('bl5Form');
+  if (bl5Form) {
+    var hints5 = [
+      'ヒント1：鍵は「創立の日」。年代記（CHRONICLE）に刻まれた、創立日の数字だ。',
+      'ヒント2：暗号は各文字を五十音でずらしてある。サイトの CIPHER ENCODER で、鍵の分だけ戻せば読める。',
+      'ヒント3：鍵は「30」。各文字を30戻せ。'
+    ];
+    var hc5 = 0, hb5 = document.getElementById('bl5HintBtn'), he5 = document.getElementById('bl5Hint');
+    hb5.addEventListener('click', function () {
+      if (hc5 >= hints5.length) return;
+      he5.textContent = hints5[hc5]; hc5++;
+      hb5.textContent = hc5 >= hints5.length ? 'ヒントは以上' : 'ヒントを見る（' + (hc5 + 1) + '/3）';
+      if (hc5 >= hints5.length) hb5.disabled = true;
+    });
+    share(document.getElementById('bl5Share'), '【MOSHIMATION ORDER｜BLACK LINE STAGE 05】年代記の鍵で、未来通信を復号した。\n#もしもし受信中');
+    bl5Form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (norm(document.getElementById('bl5Answer').value) === norm('ミライカラキコエル')) {
+        document.getElementById('bl5Result').classList.remove('bl-hidden');
+        document.getElementById('bl5Status').textContent = '● CHRONICLE LINE CLEARED';
+        document.getElementById('bl5Fb').textContent = 'SIGNAL DECODED — 未来通信の復号を確認した。';
+        var L = loadLog(); L.bl5 = jstKey(new Date()); saveLog(L);
+      } else { document.getElementById('bl5Fb').textContent = 'DECODE FAILED — 鍵は創立の日。各文字を戻せ。'; }
+    });
+  }
+
+  /* --- RECEIVER CARD (ID card edition) --- */
+  var cardMake = document.getElementById('cardMake');
+  if (cardMake) {
+    cardMake.addEventListener('click', function () {
+      var L = loadLog(), fb = document.getElementById('cardFb');
+      if (!L.cert || !L.cert.serial) { fb.textContent = '先に上の「受信証を発行する」で受信証を発行してください。同じシリアルでカードを作ります。'; return; }
+      var nameEl = document.getElementById('fcName');
+      var name = (nameEl && nameEl.value.trim()) || 'RECEIVER';
+      var cv = document.getElementById('cardCanvas'), cx = cv.getContext('2d');
+      var W = 1000, H = 630;
+      var g = cx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0d1730'); g.addColorStop(1, '#131f3d');
+      cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+      cx.strokeStyle = '#c5a45e'; cx.lineWidth = 6; cx.strokeRect(18, 18, W - 36, H - 36);
+      cx.lineWidth = 2; cx.strokeRect(34, 34, W - 68, H - 68);
+      cx.fillStyle = '#c5a45e'; cx.font = '700 34px Georgia, serif'; cx.fillText('MOSHIMATION ORDER', 70, 108);
+      cx.font = '20px sans-serif'; cx.fillStyle = '#e8dfc8'; cx.fillText('RECEIVER CARD — 受信者証 / PUBLIC EDITION', 70, 146);
+      cx.beginPath(); cx.arc(180, 330, 105, 0, Math.PI * 2); cx.strokeStyle = '#c5a45e'; cx.lineWidth = 3; cx.stroke();
+      cx.beginPath(); cx.arc(180, 330, 78, 0, Math.PI * 2); cx.lineWidth = 1.5; cx.stroke();
+      cx.fillStyle = '#c5a45e'; cx.font = '64px serif'; cx.textAlign = 'center'; cx.fillText('✦', 180, 356); cx.textAlign = 'left';
+      for (var i = 0; i < 3; i++) { cx.beginPath(); cx.arc(180, 330, 30 + i * 18, Math.PI * 1.15, Math.PI * 1.85); cx.stroke(); }
+      cx.fillStyle = '#f2ead2'; cx.font = '700 54px sans-serif'; cx.fillText(name, 350, 300);
+      cx.font = '22px sans-serif'; cx.fillStyle = '#c5a45e'; cx.fillText('受信者 / RECEIVER', 350, 344);
+      cx.font = '26px monospace'; cx.fillStyle = '#e8dfc8'; cx.fillText('No. ' + L.cert.serial, 350, 420);
+      cx.font = '20px sans-serif'; cx.fillText('FIRST VOICE RECEIVED — 2026.11.30', 350, 462);
+      cx.font = '18px sans-serif'; cx.fillStyle = '#9aa5bd'; cx.fillText('このカードは創作コミュニティの演出です / A fictional transmission society.', 70, 566);
+      cv.classList.remove('bl-hidden');
+      document.getElementById('cardActions').classList.remove('bl-hidden');
+      fb.textContent = 'カードを発行した。No. ' + L.cert.serial;
+    });
+    document.getElementById('cardDownload').addEventListener('click', function () {
+      var a = document.createElement('a');
+      a.download = 'moshimation-receiver-card.png';
+      a.href = document.getElementById('cardCanvas').toDataURL('image/png');
+      a.click();
+    });
+  }
+
+  /* --- MY SIGNAL LOG extra rows (append after the ADD20 builder) --- */
+  var slList = document.getElementById('slList');
+  if (slList) {
+    var L2 = loadLog();
+    function jp2(key) { if (!key) return ''; var t = key.split('-'); return (+t[0]) + '年' + (+t[1]) + '月' + (+t[2]) + '日'; }
+    function row2(k, v) {
+      var r = document.createElement('div'); r.className = 'sl-row';
+      var a = document.createElement('span'); a.className = 'sl-k'; a.textContent = k;
+      var b = document.createElement('span'); b.className = 'sl-v'; b.textContent = v;
+      r.appendChild(a); r.appendChild(b); slList.appendChild(r);
+    }
+    row2('入門通信 FIRST CONTACT', L2.onboarding ? '完了（' + jp2(L2.onboarding) + '／選択した教義 ' + (L2.doctrine || '—') + '）' : '未完了');
+    row2('BLACK LINE STAGE 05', L2.bl5 ? 'CLEARED（' + jp2(L2.bl5) + '）' : '未制覇');
+  }
+})();
+/* === /MO-ADD32 === */
 </script>
 
 </body></html>
