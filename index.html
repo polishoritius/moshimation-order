@@ -442,6 +442,19 @@
 #cardCanvas{max-width:100%;height:auto;margin-top:14px;border:1px solid rgba(197,164,94,.5)}
 .ra-empty{border:1px dashed rgba(197,164,94,.5);padding:18px;text-align:center;color:#c5a45e;letter-spacing:.05em}
 </style>
+
+<style>
+/* === MO-ADD33 2026-12-04 : GRAND TOUR cross-site mission === */
+.mo33-markwrap{text-align:right;padding:6px 4px 2px}
+.mo33-mark{background:none;border:1px solid rgba(197,164,94,.35);color:rgba(197,164,94,.45);border-radius:50%;width:34px;height:34px;font-size:15px;cursor:pointer;line-height:1}
+.mo33-mark:hover{color:#c5a45e;border-color:#c5a45e}
+.mo33-mark.got{color:#0d1730;background:#c5a45e;border-color:#c5a45e;font-weight:700}
+.mo33-slots{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.mo33-slot{flex:1 1 120px;border:1px solid rgba(197,164,94,.4);padding:10px 12px;background:rgba(197,164,94,.05)}
+.mo33-slot .k{font-size:1.3rem;color:#c5a45e;font-weight:700}
+.mo33-slot .h{font-size:.82rem;opacity:.85}
+.mo33-slot.got{border-color:#c5a45e;background:rgba(197,164,94,.13)}
+</style>
 </head>
 <body><div class="mo-scan" aria-hidden="true"></div>
 <div class="ob-gate" id="obGate" role="dialog" aria-modal="true" aria-label="MOSHIMATION OS — 起動シーケンス">
@@ -540,7 +553,8 @@
 <div class="mt-record" id="mtRecord">送信記録 — 読み込み中</div>
 </div>
 <div class="bl-ribbon">[ MORSE TRANSMITTER NOTICE ] この演出はブラウザー内で完結します。送信記録はこのブラウザー内にのみ保存され、外部へ送信・投稿されることはありません。</div>
-</div></section>
+</div><div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="2" data-k="シ" aria-label="横断指令の印：発信機の印">✦</button></div>
+</section>
 
 
 
@@ -1157,6 +1171,7 @@
 </div>
 <p class="tc-note">[ NOTICE ] この演出はブラウザー内で完結します。言葉はサーバーへ送信されません。封書の保存はこの端末のブラウザー内のみで、データ消去や端末変更で失われます。「封緘文」をコピーして持ち出せば、別の端末でも開封できます（封緘文ではカタカナ部分が暗号化されます）。</p>
 </div>
+<div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="4" data-k="シ" aria-label="横断指令の印：封緘の印">✦</button></div>
 </section>
 
 <section class="section" id="signal-log">
@@ -1192,6 +1207,7 @@
 <div class="fx-log" id="fxLog"></div>
 <a class="btn fx-share bl-hidden" id="fxShare" href="#" target="_blank" rel="noopener">Xで共有する</a>
 </div>
+<div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="3" data-k="モ" aria-label="横断指令の印：周波数探索の印">✦</button></div>
 </section>
 <section class="section" id="directives"><div class="sectionhead"><span class="num">06 /</span><h2>CENTRAL DIRECTIVES<small>中央通信局・公開規程</small></h2><div class="goldline"></div></div>
 <div class="directive-head"><span class="eyebrow">[ PUBLIC RECORD / MO-PROTOCOL-001 ]</span><p>本部通信の要旨は公開する。参加者に命令・服従を求めない。秘密結社の様式は創作上の演出であり、活動は自由意志に基づく。</p></div>
@@ -1223,6 +1239,25 @@
 <li><span class="d">2026-12-03</span><span class="e">通信年代記、入門通信、月例通信、受信者記録、BLACK LINE STAGE 05 を開設。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
+<div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
+</section>
+
+<section class="section" id="grand-tour">
+<div class="sectionhead"><span class="num">GT /</span><h2>GRAND TOUR<small>横断指令｜五つの印</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">本サイトの五つの場所に、小さな印が隠されている。すべて見つけて集めよ。集まった断片は、結社の認証語を形作る。制覇は MY SIGNAL LOG に記録される。</p>
+<div class="bl-shell" id="gtApp">
+<div class="bl-top"><strong>◈ GRAND TOUR / MO-GT</strong><span class="bl-status" id="gtStatus">● MARKS 0 / 5</span></div>
+<div class="bl-body">
+<div class="mo33-slots" id="gtSlots"></div>
+<p class="bl-copy">印は各セクションの片隅にある。見つけたら押して回収せよ。ヒントは各スロットに記した。</p>
+<div id="gtDone" class="bl-hidden">
+<p class="bl-complete">◈ GRAND TOUR COMPLETE — 横断指令 制覇</p>
+<div class="bl-data">五つの印が集まり、断片は認証語「モシモシ✦」を形作った。サイトの全域を巡った受信者に、この記録を贈る。</div>
+<div class="bl-controls"><a class="btn" id="gtShare" href="#" target="_blank" rel="noopener">Xで共有する</a></div>
+</div>
+</div>
+<div class="bl-ribbon">[ GRAND TOUR NOTICE ] この演出はブラウザー内で完結します。回収記録はこのブラウザー内にのみ保存されます。</div>
+</div>
 </section>
 <section class="section" id="missions">
 <div class="sectionhead"><span class="num">08 /</span><h2>COMMUNICATION MISSIONS<small>通信活動の構想</small></h2><div class="goldline"></div></div>
@@ -1246,7 +1281,8 @@
 <div class="wt-founding" id="wtFounding">本日、2026年11月30日。MOSHIMATION ORDER 創立の日。世界のすべての回線へ告げる。呼びかけは、今日も届いている。回線は開かれた。――中央通信局</div>
 </div>
 <div class="bl-ribbon">[ WORLD TRANSMISSION NOTICE ] この回線帳はブラウザー内で完結します。選択内容の送信・保存は行いません。掲載の呼びかけは、各国で一般的に使われている電話の挨拶です。</div>
-</div></section>
+</div><div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="5" data-k="✦" aria-label="横断指令の印：世界送信の印">✦</button></div>
+</section>
 <section class="section" id="faq">
 <div class="sectionhead"><span class="num">09 /</span><h2>FREQUENTLY ASKED<small>入団・通信に関するFAQ</small></h2><div class="goldline"></div></div>
 <div class="faq">
@@ -4392,6 +4428,71 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
   }
 })();
 /* === /MO-ADD32 === */
+</script>
+
+
+<script>
+/* === MO-ADD33 2026-12-04 : GRAND TOUR — five hidden marks across the site (additions only) === */
+(function () {
+  'use strict';
+  function jstKey(d) { var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000); function q(n) { return (n < 10 ? '0' : '') + n; } return j.getFullYear() + '-' + q(j.getMonth() + 1) + '-' + q(j.getDate()); }
+  function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+  function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+  var HINTS = { 1: '年代記（CHRONICLE）の片隅', 2: 'モールス発信機のそば', 3: '周波数探索（FREQ EXPLORER）の域内', 4: '封緘された時間（TIME CAPSULE）の近く', 5: '世界への送信（WORLD TRANSMISSION）の記録' };
+  var slotsEl = document.getElementById('gtSlots');
+  var statusEl = document.getElementById('gtStatus');
+  function paint() {
+    var L = loadLog(); var got = L.tour || [];
+    document.querySelectorAll('.mo33-mark').forEach(function (b) {
+      var t = +b.getAttribute('data-t');
+      if (got.indexOf(t) >= 0) { b.classList.add('got'); b.textContent = b.getAttribute('data-k'); }
+    });
+    if (slotsEl) {
+      slotsEl.innerHTML = '';
+      [1, 2, 3, 4, 5].forEach(function (t) {
+        var has = got.indexOf(t) >= 0;
+        var d = document.createElement('div'); d.className = 'mo33-slot' + (has ? ' got' : '');
+        var k = document.createElement('div'); k.className = 'k';
+        var mark = document.querySelector('.mo33-mark[data-t="' + t + '"]');
+        k.textContent = has ? (mark ? mark.getAttribute('data-k') : '？') : '？';
+        var h = document.createElement('div'); h.className = 'h'; h.textContent = '印 ' + t + ' — ' + HINTS[t] + (has ? '（回収済み）' : '');
+        d.appendChild(k); d.appendChild(h); slotsEl.appendChild(d);
+      });
+    }
+    if (statusEl) statusEl.textContent = '● MARKS ' + got.length + ' / 5';
+    if (got.length >= 5) {
+      var done = document.getElementById('gtDone'); if (done) done.classList.remove('bl-hidden');
+      var L2 = loadLog();
+      if (!L2.tourDone) { L2.tourDone = jstKey(new Date()); saveLog(L2); }
+    }
+  }
+  document.querySelectorAll('.mo33-mark').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var L = loadLog(); L.tour = L.tour || [];
+      var t = +b.getAttribute('data-t');
+      if (L.tour.indexOf(t) < 0) { L.tour.push(t); saveLog(L); }
+      paint();
+      var gt = document.getElementById('grand-tour');
+      if (gt) gt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+  var sh = document.getElementById('gtShare');
+  if (sh) sh.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜GRAND TOUR】サイト横断指令の印を5つ集め、「モシモシ✦」を完成させた。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
+  paint();
+
+  /* MY SIGNAL LOG row */
+  var slList = document.getElementById('slList');
+  if (slList) {
+    var L3 = loadLog();
+    function jp3(key) { if (!key) return ''; var t = key.split('-'); return (+t[0]) + '年' + (+t[1]) + '月' + (+t[2]) + '日'; }
+    var r = document.createElement('div'); r.className = 'sl-row';
+    var a = document.createElement('span'); a.className = 'sl-k'; a.textContent = '横断指令 GRAND TOUR';
+    var b = document.createElement('span'); b.className = 'sl-v';
+    b.textContent = L3.tourDone ? '制覇（' + jp3(L3.tourDone) + '）' : ('印 ' + ((L3.tour || []).length) + ' / 5 回収');
+    r.appendChild(a); r.appendChild(b); slList.appendChild(r);
+  }
+})();
+/* === /MO-ADD33 === */
 </script>
 
 </body></html>
