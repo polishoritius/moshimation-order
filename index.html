@@ -255,6 +255,7 @@
 .dca-arrow{color:#c5a267;margin:0 8px}
 .dca-plain{color:#eddbba;font-weight:700;word-break:break-all}
 .sl-row{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #463a24;padding:10px 2px;font-size:13px}
+.yer-rank{text-align:center;padding:18px 10px 6px}.yer-rank .rk{font:500 clamp(30px,4.5vw,44px) 'Cormorant Garamond',serif;color:#eacb8b;letter-spacing:.06em}.yer-rank .sc{font:12px 'Space Mono',monospace;color:var(--gold);letter-spacing:.2em;margin-top:6px}.yer-sealed{text-align:center;padding:26px 10px;color:#c5bba7;font-size:14px;letter-spacing:.08em}
 .sl-k{color:#a79a7d;letter-spacing:.08em;white-space:nowrap}
 .sl-v{color:#eddbba;text-align:right}
 .se-game{margin-top:26px;border-top:1px solid #55462e;padding-top:20px}
@@ -1184,6 +1185,24 @@
 <p class="bl-copy">記録はこのブラウザー内にのみ保存されます。端末やブラウザーを変えると引き継がれません。</p>
 </div>
 <div class="bl-ribbon">[ SIGNAL LOG NOTICE ] この記録はブラウザー内で完結します。サーバー送信は行いません。</div>
+</div>
+</section>
+
+<section class="section" id="year-end-report">
+<div class="sectionhead"><span class="num">YR /</span><h2>YEAR-END SIGNAL REPORT<small>年末通信総括｜2026年の受信成績</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">2026年の受信活動を、この端末の記録から集計する。期間限定の通信成績表。開示は2026年12月20日から。</p>
+<div class="bl-shell" id="yerApp">
+<div class="bl-top"><strong>◈ YEAR-END REPORT / MO-YR2026</strong><span class="bl-status" id="yerStatus">● SEALED</span></div>
+<div class="bl-body">
+<div id="yerSealed" class="yer-sealed">―― 開示は2026年12月20日。年末の回線が開くまで、受信を続けよ。 ――</div>
+<div id="yerMain" class="bl-hidden">
+<div class="yer-rank"><div class="rk" id="yerRank">―</div><div class="sc" id="yerScore">SCORE 0</div></div>
+<div id="yerRows"></div>
+<a class="btn" id="yerShare" href="#" target="_blank" rel="noopener" style="margin-top:14px">Xで共有する</a>
+</div>
+<p class="bl-copy">集計はこのブラウザー内の記録のみで行われます。サーバーには送信されません。</p>
+</div>
+<div class="bl-ribbon">[ YEAR-END NOTICE ] 本総括は2026年の記録に基づく期間限定の開示です。</div>
 </div>
 </section>
 
@@ -4604,6 +4623,68 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
   }
 })();
 /* === /MO-ADD34 === */
+</script>
+
+
+<script>
+/* === MO-ADD35 2026-12-05 : YEAR-END SIGNAL REPORT — 2026 reception totals from local records (additions only) === */
+(function () {
+  'use strict';
+  var status = document.getElementById('yerStatus');
+  if (!status) return;
+  function jstKey(d) {
+    var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return j.getFullYear() + '-' + p(j.getMonth() + 1) + '-' + p(j.getDate());
+  }
+  var today = jstKey(new Date());
+  if (today < '2026-12-20') return; /* sealed until Dec 20 */
+  function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+  var L = loadLog();
+  var rows = [];
+  var score = 0;
+  function add(label, detail, pts, max) {
+    var got = Math.min(pts, max);
+    score += got;
+    rows.push({ label: label, detail: detail, pts: got, max: max });
+  }
+  add('入門通信 FIRST CONTACT', L.onboarding ? '完了' : '未完了', L.onboarding ? 10 : 0, 10);
+  add('創立記念受信証', L.cert ? ('発行済み No. ' + L.cert.serial) : '未発行', L.cert ? 10 : 0, 10);
+  var cd = (L.cipher || []).length;
+  add('DAILY CIPHER', '復号 ' + cd + ' 日分', cd * 2, 20);
+  add('BLACK LINE STAGE 04', L.bl4 ? 'CLEARED' : '未制覇', L.bl4 ? 15 : 0, 15);
+  add('BLACK LINE STAGE 05', L.bl5 ? 'CLEARED' : '未制覇', L.bl5 ? 15 : 0, 15);
+  add('受信訓練 SIGNAL TRAINING', L.training ? (L.training.level + ' 認定') : '未認定', L.training ? 10 : 0, 10);
+  var tm = (L.tour || []).length;
+  add('GRAND TOUR 横断指令', L.tourDone ? '制覇' : ('印 ' + tm + ' / 5'), tm * 4, 20);
+  var wk = (L.weekly || []).length;
+  add('WEEKLY CALL 通信指令', '完了 ' + wk + ' 件', wk * 5, 20);
+  var fq = [];
+  try { fq = JSON.parse(localStorage.getItem('mo-freq-v1') || '[]') || []; } catch (e) {}
+  add('FREQ EXPLORER', '受信 ' + fq.length + ' / 12 回線', fq.length * 2, 24);
+  var rank = '未接続';
+  if (score >= 120) rank = '始声者に最も近い受信者';
+  else if (score >= 90) rank = '通信士';
+  else if (score >= 60) rank = '上級受信者';
+  else if (score >= 30) rank = '受信者';
+  else if (score >= 1) rank = '受信見習い';
+  document.getElementById('yerSealed').classList.add('bl-hidden');
+  var main = document.getElementById('yerMain');
+  main.classList.remove('bl-hidden');
+  status.textContent = '● REPORT OPEN';
+  document.getElementById('yerRank').textContent = rank;
+  document.getElementById('yerScore').textContent = 'SCORE ' + score + ' / 144';
+  var box = document.getElementById('yerRows');
+  rows.forEach(function (r) {
+    var row = document.createElement('div'); row.className = 'sl-row';
+    var a = document.createElement('span'); a.className = 'sl-k'; a.textContent = r.label;
+    var b = document.createElement('span'); b.className = 'sl-v'; b.textContent = r.detail + '　' + r.pts + ' / ' + r.max;
+    row.appendChild(a); row.appendChild(b); box.appendChild(row);
+  });
+  var share = document.getElementById('yerShare');
+  share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜年末通信総括】2026年の受信成績 ―― 階級「' + rank + '」、スコア ' + score + ' / 144。通信は、終わらない。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
+})();
+/* === /MO-ADD35 === */
 </script>
 
 </body></html>
