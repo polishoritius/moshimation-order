@@ -256,6 +256,15 @@
 .dca-plain{color:#eddbba;font-weight:700;word-break:break-all}
 .sl-row{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #463a24;padding:10px 2px;font-size:13px}
 .yer-rank{text-align:center;padding:18px 10px 6px}.yer-rank .rk{font:500 clamp(30px,4.5vw,44px) 'Cormorant Garamond',serif;color:#eacb8b;letter-spacing:.06em}.yer-rank .sc{font:12px 'Space Mono',monospace;color:var(--gold);letter-spacing:.2em;margin-top:6px}.yer-sealed{text-align:center;padding:26px 10px;color:#c5bba7;font-size:14px;letter-spacing:.08em}
+.lamp-panel{position:relative;height:440px;border:1px solid #6e5634;background:#030304;overflow:hidden;touch-action:none}
+.lamp-msg{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:1;color:#e8dfc8;font-size:clamp(15px,2.4vw,20px);letter-spacing:.14em;white-space:nowrap}
+.lamp-frag{position:absolute;z-index:1;font-size:36px;color:#eacb8b;font-family:'Cormorant Garamond',serif}
+.lamp-frag.found{z-index:3;color:#ffe9a8;text-shadow:0 0 18px #e7c784,0 0 42px #b98c3e}
+.lamp-dark{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle 130px at var(--lx,-300px) var(--ly,-300px),transparent 0,rgba(4,4,4,.5) 62px,rgba(2,2,2,.985) 132px)}
+.lamp-dark.off{opacity:0;transition:opacity .4s}
+.lamp-glow{position:absolute;z-index:3;width:190px;height:190px;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,214,130,.14),transparent 65%);left:var(--lx,-300px);top:var(--ly,-300px)}
+.lamp-hud{position:absolute;z-index:4;left:14px;top:12px;font:11px 'Space Mono',monospace;letter-spacing:.18em;color:#d7b771}
+.lamp-controls{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .sl-k{color:#a79a7d;letter-spacing:.08em;white-space:nowrap}
 .sl-v{color:#eddbba;text-align:right}
 .se-game{margin-top:26px;border-top:1px solid #55462e;padding-top:20px}
@@ -1203,6 +1212,28 @@
 <p class="bl-copy">集計はこのブラウザー内の記録のみで行われます。サーバーには送信されません。</p>
 </div>
 <div class="bl-ribbon">[ YEAR-END NOTICE ] 本総括は2026年の記録に基づく期間限定の開示です。</div>
+</div>
+</section>
+
+<section class="section" id="signal-lamp">
+<div class="sectionhead"><span class="num">LP /</span><h2>SIGNAL LAMP<small>信号灯｜暗闇を照らせ</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">暗闇の中に、五つの信号が隠れている。ランプを動かして照らし、すべて見つけよ。認証語は、光の中で完成する。</p>
+<div class="lamp-panel" id="lampPanel">
+<div class="lamp-msg">暗闇でも、呼びかけは届く。</div>
+<span class="lamp-frag" data-f="1" style="left:10%;top:14%">モ</span>
+<span class="lamp-frag" data-f="2" style="left:82%;top:20%">シ</span>
+<span class="lamp-frag" data-f="3" style="left:16%;top:76%">モ</span>
+<span class="lamp-frag" data-f="4" style="left:70%;top:64%">シ</span>
+<span class="lamp-frag" data-f="5" style="left:44%;top:82%">✦</span>
+<div class="lamp-dark" id="lampDark"></div>
+<div class="lamp-glow" aria-hidden="true"></div>
+<div class="lamp-hud" id="lampHud">SIGNAL 0 / 5</div>
+</div>
+<div class="lamp-controls">
+<button class="btn" type="button" id="lampToggle">ランプを灯す（全体を表示）</button>
+</div>
+<div id="lampDone" class="bl-hidden" style="margin-top:16px">
+<div class="bl-data">五つの信号をすべて受信した。認証語「モシモシ✦」は、暗闇の中でも完成する。この受信は MY SIGNAL LOG に記録された。<br><a class="btn" id="lampShare" href="#" target="_blank" rel="noopener" style="margin-top:14px">Xで共有する</a></div>
 </div>
 </section>
 
@@ -4659,6 +4690,7 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
   add('GRAND TOUR 横断指令', L.tourDone ? '制覇' : ('印 ' + tm + ' / 5'), tm * 4, 20);
   var wk = (L.weekly || []).length;
   add('WEEKLY CALL 通信指令', '完了 ' + wk + ' 件', wk * 5, 20);
+  add('SIGNAL LAMP 信号灯', L.lamp ? '全信号受信' : '未完了', L.lamp ? 10 : 0, 10);
   var fq = [];
   try { fq = JSON.parse(localStorage.getItem('mo-freq-v1') || '[]') || []; } catch (e) {}
   add('FREQ EXPLORER', '受信 ' + fq.length + ' / 12 回線', fq.length * 2, 24);
@@ -4673,7 +4705,7 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
   main.classList.remove('bl-hidden');
   status.textContent = '● REPORT OPEN';
   document.getElementById('yerRank').textContent = rank;
-  document.getElementById('yerScore').textContent = 'SCORE ' + score + ' / 144';
+  document.getElementById('yerScore').textContent = 'SCORE ' + score + ' / 154';
   var box = document.getElementById('yerRows');
   rows.forEach(function (r) {
     var row = document.createElement('div'); row.className = 'sl-row';
@@ -4682,9 +4714,85 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
     row.appendChild(a); row.appendChild(b); box.appendChild(row);
   });
   var share = document.getElementById('yerShare');
-  share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜年末通信総括】2026年の受信成績 ―― 階級「' + rank + '」、スコア ' + score + ' / 144。通信は、終わらない。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
+  share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜年末通信総括】2026年の受信成績 ―― 階級「' + rank + '」、スコア ' + score + ' / 154。通信は、終わらない。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
 })();
 /* === /MO-ADD35 === */
+</script>
+
+
+<script>
+/* === MO-ADD36 2026-12-05 : SIGNAL LAMP — lamp reveal over darkness, five hidden signals (additions only) === */
+(function () {
+  'use strict';
+  var panel = document.getElementById('lampPanel');
+  if (!panel) return;
+  var dark = document.getElementById('lampDark');
+  var hud = document.getElementById('lampHud');
+  var frags = Array.prototype.slice.call(panel.querySelectorAll('.lamp-frag'));
+  function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+  function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+  function jstKey(d) {
+    var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return j.getFullYear() + '-' + p(j.getMonth() + 1) + '-' + p(j.getDate());
+  }
+  var found = 0;
+  var done = false;
+  function complete() {
+    if (done) return;
+    done = true;
+    document.getElementById('lampDone').classList.remove('bl-hidden');
+    var L = loadLog();
+    if (!L.lamp) { L.lamp = jstKey(new Date()); saveLog(L); }
+    var share = document.getElementById('lampShare');
+    share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜SIGNAL LAMP】暗闇を照らし、五つの信号をすべて受信した。認証語は、光の中で完成する。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
+    var slList = document.getElementById('slList');
+    if (slList) {
+      var r = document.createElement('div'); r.className = 'sl-row';
+      var a = document.createElement('span'); a.className = 'sl-k'; a.textContent = 'SIGNAL LAMP 信号灯';
+      var b = document.createElement('span'); b.className = 'sl-v'; b.textContent = '全信号受信';
+      r.appendChild(a); r.appendChild(b); slList.appendChild(r);
+    }
+  }
+  function check(x, y) {
+    frags.forEach(function (f) {
+      if (f.classList.contains('found')) return;
+      var cx = f.offsetLeft + f.offsetWidth / 2;
+      var cy = f.offsetTop + f.offsetHeight / 2;
+      var dx = x - cx, dy = y - cy;
+      if (dx * dx + dy * dy < 110 * 110) {
+        f.classList.add('found');
+        found++;
+        hud.textContent = 'SIGNAL ' + found + ' / 5';
+        if (found >= 5) complete();
+      }
+    });
+  }
+  function move(e) {
+    var r = panel.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    panel.style.setProperty('--lx', x + 'px');
+    panel.style.setProperty('--ly', y + 'px');
+    check(x, y);
+  }
+  panel.addEventListener('pointermove', move);
+  panel.addEventListener('pointerdown', move);
+  var lit = false;
+  document.getElementById('lampToggle').addEventListener('click', function () {
+    lit = !lit;
+    dark.classList.toggle('off', lit);
+    this.textContent = lit ? 'ランプを消す（暗闇に戻す）' : 'ランプを灯す（全体を表示）';
+  });
+  /* restore state */
+  var L0 = loadLog();
+  if (L0.lamp) {
+    frags.forEach(function (f) { f.classList.add('found'); });
+    found = 5;
+    hud.textContent = 'SIGNAL 5 / 5';
+    complete();
+  }
+})();
+/* === /MO-ADD36 === */
 </script>
 
 </body></html>
