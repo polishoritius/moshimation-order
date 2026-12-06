@@ -1206,33 +1206,8 @@
 
 <section class="section" id="signal-log">
 <div class="sectionhead"><span class="num">SL /</span><h2>MY SIGNAL LOG<small>受信記録｜あなたの通信の足跡</small></h2><div class="goldline"></div></div>
-<p class="chapter-intro">この端末のブラウザーに残る、あなたの受信記録。サーバーには送信されない。</p>
-<div class="bl-shell" id="slApp">
-<div class="bl-top"><strong>◈ MY SIGNAL LOG / MO-SL</strong><span class="bl-status">● LOCAL RECORD</span></div>
-<div class="bl-body">
-<div id="slList"></div>
-<p class="bl-copy">記録はこのブラウザー内にのみ保存されます。端末やブラウザーを変えると引き継がれません。</p>
-</div>
-<div class="bl-ribbon">[ SIGNAL LOG NOTICE ] この記録はブラウザー内で完結します。サーバー送信は行いません。</div>
-</div>
-</section>
-
-<section class="section" id="year-end-report">
-<div class="sectionhead"><span class="num">YR /</span><h2>YEAR-END SIGNAL REPORT<small>年末通信総括｜2026年の受信成績</small></h2><div class="goldline"></div></div>
-<p class="chapter-intro">2026年の受信活動を、この端末の記録から集計する。期間限定の通信成績表。開示は2026年12月20日から。</p>
-<div class="bl-shell" id="yerApp">
-<div class="bl-top"><strong>◈ YEAR-END REPORT / MO-YR2026</strong><span class="bl-status" id="yerStatus">● SEALED</span></div>
-<div class="bl-body">
-<div id="yerSealed" class="yer-sealed">―― 開示は2026年12月20日。年末の回線が開くまで、受信を続けよ。 ――</div>
-<div id="yerMain" class="bl-hidden">
-<div class="yer-rank"><div class="rk" id="yerRank">―</div><div class="sc" id="yerScore">SCORE 0</div></div>
-<div id="yerRows"></div>
-<a class="btn" id="yerShare" href="#" target="_blank" rel="noopener" style="margin-top:14px">Xで共有する</a>
-</div>
-<p class="bl-copy">集計はこのブラウザー内の記録のみで行われます。サーバーには送信されません。</p>
-</div>
-<div class="bl-ribbon">[ YEAR-END NOTICE ] 本総括は2026年の記録に基づく期間限定の開示です。</div>
-</div>
+<p class="chapter-intro">受信記録と年末通信総括は、記録専用ページへ移設された。記録はこれまで通り、このブラウザーの中にのみ残る。</p>
+<p><a class="btn" href="log.html">記録ページへ ― MY SIGNAL LOG / 年末通信総括</a></p>
 </section>
 
 <section class="section" id="signal-lamp">
@@ -1307,39 +1282,16 @@
 <li><span class="d">2026-12-01</span><span class="e">SIGNAL FORTUNE、EXECUTIVE CHAMBER、BLACK LINE STAGE 04 を公開。</span></li>
 <li><span class="d">2026-12-02</span><span class="e">FREQ EXPLORER と SIGNAL TRAINING を公開。</span></li>
 <li><span class="d">2026-12-03</span><span class="e">通信年代記、入門通信、月例通信、受信者記録、BLACK LINE STAGE 05 を開設。</span></li>
+<li><span class="d">2026-12-06</span><span class="e">構成員が10名に到達。サイト分割を開始し、検定（ORDER EXAMINATION）と記録（MY SIGNAL LOG／年末通信総括）を専用ページへ移設。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
 </section>
 
-<style>
-/* === MO-ADD39 2026-12-06 : ORDER EXAMINATION === */
-.exam-q{border:1px solid #4a3a1c;padding:16px 18px;margin:0 0 14px;background:rgba(255,255,255,.02)}
-.exam-q h4{margin:0 0 10px;font-size:15px}
-.exam-q h4 .exam-qno{color:#c9a227;margin-right:8px}
-.exam-choices{display:grid;gap:8px}
-.exam-choice{display:block;width:100%;text-align:left;padding:10px 14px;background:#10131c;color:#e8e2d0;border:1px solid #3a3f52;cursor:pointer;font-size:14px}
-.exam-choice:hover{border-color:#c9a227}
-.exam-choice.sel{border-color:#c9a227;background:#1d2130;color:#fff}
-.exam-choice.right{border-color:#7fb069;background:rgba(127,176,105,.12)}
-.exam-choice.wrong{border-color:#b0413e;background:rgba(176,65,62,.12)}
-.exam-title{font-size:22px;color:#e7c65a;letter-spacing:.06em;margin:6px 0}
-</style>
 <section class="section" id="order-exam">
 <div class="sectionhead"><span class="num">EX /</span><h2>ORDER EXAMINATION<small>MOSHIMATION 検定｜受信者の試問</small></h2><div class="goldline"></div></div>
-<p class="chapter-intro">結社を知る者は、結社の声に応えられる。五大教義、創立の日、第一声、周波数、そして構成員——五つの問いに答えよ。全問に答えて採点すれば、正解数に応じた称号が授与され、結果は MY SIGNAL LOG に記録される。</p>
-<div class="bl-shell" id="examApp">
-<div class="bl-top"><strong>◈ ORDER EXAMINATION / MO-EX</strong><span class="bl-status" id="examStatus">● EXAMINATION READY</span></div>
-<div class="bl-body">
-<div id="examBody"></div>
-<button type="button" class="btn" id="examGrade">採点する</button>
-<p class="bl-feedback" id="examMsg" role="status" aria-live="polite"></p>
-<div id="examResult" hidden>
-<p class="bl-complete">◈ EXAMINATION RESULT / 検定結果</p>
-<div class="bl-data"><span id="examScoreLine"></span><div class="exam-title" id="examTitle"></div><span id="examNote"></span><br><a class="btn" id="examShare" href="#" target="_blank" rel="noopener" style="margin-top:14px">Xで共有する</a> <button type="button" class="secondary" id="examRetry" style="margin-top:14px">もう一度受ける</button></div>
-</div>
-</div>
-</div>
+<p class="chapter-intro">検定は専用ページへ移設された。五大教義、創立の日、第一声、周波数、そして構成員——五つの問いに答え、称号を授与されよ。記録は、これまで通りこのブラウザーに残る。</p>
+<p><a class="btn" href="exam.html">検定ページへ ― ORDER EXAMINATION</a></p>
 </section>
 
 <section class="section" id="grand-tour">
@@ -4719,67 +4671,6 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
 </script>
 
 
-<script>
-/* === MO-ADD35 2026-12-05 : YEAR-END SIGNAL REPORT — 2026 reception totals from local records (additions only) === */
-(function () {
-  'use strict';
-  var status = document.getElementById('yerStatus');
-  if (!status) return;
-  function jstKey(d) {
-    var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000);
-    function p(n) { return (n < 10 ? '0' : '') + n; }
-    return j.getFullYear() + '-' + p(j.getMonth() + 1) + '-' + p(j.getDate());
-  }
-  var today = jstKey(new Date());
-  if (today < '2026-12-20') return; /* sealed until Dec 20 */
-  function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
-  var L = loadLog();
-  var rows = [];
-  var score = 0;
-  function add(label, detail, pts, max) {
-    var got = Math.min(pts, max);
-    score += got;
-    rows.push({ label: label, detail: detail, pts: got, max: max });
-  }
-  add('入門通信 FIRST CONTACT', L.onboarding ? '完了' : '未完了', L.onboarding ? 10 : 0, 10);
-  add('創立記念受信証', L.cert ? ('発行済み No. ' + L.cert.serial) : '未発行', L.cert ? 10 : 0, 10);
-  var cd = (L.cipher || []).length;
-  add('DAILY CIPHER', '復号 ' + cd + ' 日分', cd * 2, 20);
-  add('BLACK LINE STAGE 04', L.bl4 ? 'CLEARED' : '未制覇', L.bl4 ? 15 : 0, 15);
-  add('BLACK LINE STAGE 05', L.bl5 ? 'CLEARED' : '未制覇', L.bl5 ? 15 : 0, 15);
-  add('受信訓練 SIGNAL TRAINING', L.training ? (L.training.level + ' 認定') : '未認定', L.training ? 10 : 0, 10);
-  var tm = (L.tour || []).length;
-  add('GRAND TOUR 横断指令', L.tourDone ? '制覇' : ('印 ' + tm + ' / 5'), tm * 4, 20);
-  var wk = (L.weekly || []).length;
-  add('WEEKLY CALL 通信指令', '完了 ' + wk + ' 件', wk * 5, 20);
-  add('SIGNAL LAMP 信号灯', L.lamp ? '全信号受信' : '未完了', L.lamp ? 10 : 0, 10);
-  var fq = [];
-  try { fq = JSON.parse(localStorage.getItem('mo-freq-v1') || '[]') || []; } catch (e) {}
-  add('FREQ EXPLORER', '受信 ' + fq.length + ' / 12 回線', fq.length * 2, 24);
-  var rank = '未接続';
-  if (score >= 120) rank = '始声者に最も近い受信者';
-  else if (score >= 90) rank = '通信士';
-  else if (score >= 60) rank = '上級受信者';
-  else if (score >= 30) rank = '受信者';
-  else if (score >= 1) rank = '受信見習い';
-  document.getElementById('yerSealed').classList.add('bl-hidden');
-  var main = document.getElementById('yerMain');
-  main.classList.remove('bl-hidden');
-  status.textContent = '● REPORT OPEN';
-  document.getElementById('yerRank').textContent = rank;
-  document.getElementById('yerScore').textContent = 'SCORE ' + score + ' / 154';
-  var box = document.getElementById('yerRows');
-  rows.forEach(function (r) {
-    var row = document.createElement('div'); row.className = 'sl-row';
-    var a = document.createElement('span'); a.className = 'sl-k'; a.textContent = r.label;
-    var b = document.createElement('span'); b.className = 'sl-v'; b.textContent = r.detail + '　' + r.pts + ' / ' + r.max;
-    row.appendChild(a); row.appendChild(b); box.appendChild(row);
-  });
-  var share = document.getElementById('yerShare');
-  share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜年末通信総括】2026年の受信成績 ―― 階級「' + rank + '」、スコア ' + score + ' / 154。通信は、終わらない。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
-})();
-/* === /MO-ADD35 === */
-</script>
 
 
 <script>
@@ -4857,103 +4748,5 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
 /* === /MO-ADD36 === */
 </script>
 
-<script>
-/* === MO-ADD39 2026-12-06 : ORDER EXAMINATION — five-question exam, titles, log record (additions only) === */
-(function () {
-  'use strict';
-  var app = document.getElementById('examApp');
-  if (!app) return;
-  function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
-  function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
-  function jstKey(d) { var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000); function q(n) { return (n < 10 ? '0' : '') + n; } return j.getFullYear() + '-' + q(j.getMonth() + 1) + '-' + q(j.getDate()); }
-  var QS = [
-    { q: '五大教義の第一の教義はどれか。', c: ['沈黙を裁くな', '呼びかけよ', '声を奪うな', '最後は笑え'], a: 1 },
-    { q: 'MOSHIMATION ORDER の創立日はどれか。', c: ['2026年11月11日', '2026年12月1日', '1984年11月30日', '2026年11月30日'], a: 3 },
-    { q: '始声者 Police Horitius の「第一声」、冒頭の一節はどれか。', c: ['我々は、応答のない世界にも呼びかける', '応答は義務ではない', 'もしもし、聞こえていますか', '今日、MOSHIMATION ORDERは始まる'], a: 2 },
-    { q: 'BLACK LINE STAGE 02 で示された、結社を象徴する周波数はどれか。', c: ['11.11 MHz', '30.11 MHz', '113.0 MHz', '11.30 MHz'], a: 3 },
-    { q: '構成員 No.006 Mia の役職はどれか。', c: ['東北支局長', '生命研究所長', '米国局長', '夜勤伝声官'], a: 2 }
-  ];
-  function titleFor(s) {
-    if (s >= 5) return '特級受信者 ― 始声者に最も近い者';
-    if (s === 4) return '一級受信者';
-    if (s === 3) return '二級受信者';
-    if (s === 2) return '三級受信者';
-    return '受信見習い';
-  }
-  var body = document.getElementById('examBody');
-  var msg = document.getElementById('examMsg');
-  var status = document.getElementById('examStatus');
-  var picked = [-1, -1, -1, -1, -1];
-  var graded = false;
-  QS.forEach(function (item, qi) {
-    var box = document.createElement('div'); box.className = 'exam-q';
-    var h = document.createElement('h4');
-    var no = document.createElement('span'); no.className = 'exam-qno'; no.textContent = 'Q' + (qi + 1);
-    h.appendChild(no); h.appendChild(document.createTextNode(item.q));
-    box.appendChild(h);
-    var wrap = document.createElement('div'); wrap.className = 'exam-choices';
-    item.c.forEach(function (choice, ci) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'exam-choice'; b.textContent = choice;
-      b.addEventListener('click', function () {
-        if (graded) return;
-        picked[qi] = ci;
-        wrap.querySelectorAll('.exam-choice').forEach(function (x) { x.classList.remove('sel'); });
-        b.classList.add('sel');
-      });
-      wrap.appendChild(b);
-    });
-    box.appendChild(wrap);
-    body.appendChild(box);
-  });
-  function paintStatus() {
-    var L = loadLog();
-    if (L.exam) status.textContent = '● BEST ' + L.exam.score + ' / 5 ― ' + L.exam.title;
-  }
-  paintStatus();
-  document.getElementById('examGrade').addEventListener('click', function () {
-    if (graded) return;
-    if (picked.indexOf(-1) >= 0) { msg.textContent = '未回答の問いがある。全ての問いに答えてから採点すること。'; return; }
-    graded = true;
-    var score = 0;
-    body.querySelectorAll('.exam-q').forEach(function (box, qi) {
-      var btns = box.querySelectorAll('.exam-choice');
-      btns.forEach(function (b, ci) {
-        if (ci === QS[qi].a) b.classList.add('right');
-        else if (ci === picked[qi]) b.classList.add('wrong');
-      });
-      if (picked[qi] === QS[qi].a) score++;
-    });
-    var title = titleFor(score);
-    msg.textContent = '採点完了 ― ' + score + ' / 5 正解。';
-    document.getElementById('examScoreLine').textContent = '正解数 ' + score + ' / 5 ― 授与称号';
-    document.getElementById('examTitle').textContent = '「' + title + '」';
-    document.getElementById('examNote').textContent = score >= 5 ? '全問正解。結社の声は、貴殿に届いている。' : '記録は MY SIGNAL LOG に残された。再試問は、いつでも受け付ける。';
-    document.getElementById('examResult').hidden = false;
-    var L = loadLog();
-    if (!L.exam || score > L.exam.score) { L.exam = { score: score, title: title, date: jstKey(new Date()) }; saveLog(L); }
-    paintStatus();
-    var share = document.getElementById('examShare');
-    share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜検定】MOSHIMATION 検定で 5問中 ' + score + ' 問正解、称号「' + title + '」を授与された。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
-  });
-  document.getElementById('examRetry').addEventListener('click', function () {
-    graded = false; picked = [-1, -1, -1, -1, -1];
-    body.querySelectorAll('.exam-choice').forEach(function (b) { b.classList.remove('sel'); b.classList.remove('right'); b.classList.remove('wrong'); });
-    document.getElementById('examResult').hidden = true;
-    msg.textContent = '';
-  });
-  /* MY SIGNAL LOG row */
-  var slList = document.getElementById('slList');
-  if (slList) {
-    var L2 = loadLog();
-    var r = document.createElement('div'); r.className = 'sl-row';
-    var a = document.createElement('span'); a.className = 'sl-k'; a.textContent = '検定 ORDER EXAMINATION';
-    var b = document.createElement('span'); b.className = 'sl-v';
-    b.textContent = L2.exam ? (L2.exam.score + ' / 5 ― 称号「' + L2.exam.title + '」') : '未受験';
-    r.appendChild(a); r.appendChild(b); slList.appendChild(r);
-  }
-})();
-/* === /MO-ADD39 === */
-</script>
 
 </body></html>
