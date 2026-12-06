@@ -1312,6 +1312,36 @@
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
 </section>
 
+<style>
+/* === MO-ADD39 2026-12-06 : ORDER EXAMINATION === */
+.exam-q{border:1px solid #4a3a1c;padding:16px 18px;margin:0 0 14px;background:rgba(255,255,255,.02)}
+.exam-q h4{margin:0 0 10px;font-size:15px}
+.exam-q h4 .exam-qno{color:#c9a227;margin-right:8px}
+.exam-choices{display:grid;gap:8px}
+.exam-choice{display:block;width:100%;text-align:left;padding:10px 14px;background:#10131c;color:#e8e2d0;border:1px solid #3a3f52;cursor:pointer;font-size:14px}
+.exam-choice:hover{border-color:#c9a227}
+.exam-choice.sel{border-color:#c9a227;background:#1d2130;color:#fff}
+.exam-choice.right{border-color:#7fb069;background:rgba(127,176,105,.12)}
+.exam-choice.wrong{border-color:#b0413e;background:rgba(176,65,62,.12)}
+.exam-title{font-size:22px;color:#e7c65a;letter-spacing:.06em;margin:6px 0}
+</style>
+<section class="section" id="order-exam">
+<div class="sectionhead"><span class="num">EX /</span><h2>ORDER EXAMINATION<small>MOSHIMATION 検定｜受信者の試問</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">結社を知る者は、結社の声に応えられる。五大教義、創立の日、第一声、周波数、そして構成員——五つの問いに答えよ。全問に答えて採点すれば、正解数に応じた称号が授与され、結果は MY SIGNAL LOG に記録される。</p>
+<div class="bl-shell" id="examApp">
+<div class="bl-top"><strong>◈ ORDER EXAMINATION / MO-EX</strong><span class="bl-status" id="examStatus">● EXAMINATION READY</span></div>
+<div class="bl-body">
+<div id="examBody"></div>
+<button type="button" class="btn" id="examGrade">採点する</button>
+<p class="bl-feedback" id="examMsg" role="status" aria-live="polite"></p>
+<div id="examResult" hidden>
+<p class="bl-complete">◈ EXAMINATION RESULT / 検定結果</p>
+<div class="bl-data"><span id="examScoreLine"></span><div class="exam-title" id="examTitle"></div><span id="examNote"></span><br><a class="btn" id="examShare" href="#" target="_blank" rel="noopener" style="margin-top:14px">Xで共有する</a> <button type="button" class="secondary" id="examRetry" style="margin-top:14px">もう一度受ける</button></div>
+</div>
+</div>
+</div>
+</section>
+
 <section class="section" id="grand-tour">
 <div class="sectionhead"><span class="num">GT /</span><h2>GRAND TOUR<small>横断指令｜五つの印</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">本サイトの五つの場所に、小さな印が隠されている。すべて見つけて集めよ。集まった断片は、結社の認証語を形作る。制覇は MY SIGNAL LOG に記録される。</p>
@@ -4825,6 +4855,105 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
   }
 })();
 /* === /MO-ADD36 === */
+</script>
+
+<script>
+/* === MO-ADD39 2026-12-06 : ORDER EXAMINATION — five-question exam, titles, log record (additions only) === */
+(function () {
+  'use strict';
+  var app = document.getElementById('examApp');
+  if (!app) return;
+  function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+  function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+  function jstKey(d) { var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000); function q(n) { return (n < 10 ? '0' : '') + n; } return j.getFullYear() + '-' + q(j.getMonth() + 1) + '-' + q(j.getDate()); }
+  var QS = [
+    { q: '五大教義の第一の教義はどれか。', c: ['沈黙を裁くな', '呼びかけよ', '声を奪うな', '最後は笑え'], a: 1 },
+    { q: 'MOSHIMATION ORDER の創立日はどれか。', c: ['2026年11月11日', '2026年12月1日', '1984年11月30日', '2026年11月30日'], a: 3 },
+    { q: '始声者 Police Horitius の「第一声」、冒頭の一節はどれか。', c: ['我々は、応答のない世界にも呼びかける', '応答は義務ではない', 'もしもし、聞こえていますか', '今日、MOSHIMATION ORDERは始まる'], a: 2 },
+    { q: 'BLACK LINE STAGE 02 で示された、結社を象徴する周波数はどれか。', c: ['11.11 MHz', '30.11 MHz', '113.0 MHz', '11.30 MHz'], a: 3 },
+    { q: '構成員 No.006 Mia の役職はどれか。', c: ['東北支局長', '生命研究所長', '米国局長', '夜勤伝声官'], a: 2 }
+  ];
+  function titleFor(s) {
+    if (s >= 5) return '特級受信者 ― 始声者に最も近い者';
+    if (s === 4) return '一級受信者';
+    if (s === 3) return '二級受信者';
+    if (s === 2) return '三級受信者';
+    return '受信見習い';
+  }
+  var body = document.getElementById('examBody');
+  var msg = document.getElementById('examMsg');
+  var status = document.getElementById('examStatus');
+  var picked = [-1, -1, -1, -1, -1];
+  var graded = false;
+  QS.forEach(function (item, qi) {
+    var box = document.createElement('div'); box.className = 'exam-q';
+    var h = document.createElement('h4');
+    var no = document.createElement('span'); no.className = 'exam-qno'; no.textContent = 'Q' + (qi + 1);
+    h.appendChild(no); h.appendChild(document.createTextNode(item.q));
+    box.appendChild(h);
+    var wrap = document.createElement('div'); wrap.className = 'exam-choices';
+    item.c.forEach(function (choice, ci) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'exam-choice'; b.textContent = choice;
+      b.addEventListener('click', function () {
+        if (graded) return;
+        picked[qi] = ci;
+        wrap.querySelectorAll('.exam-choice').forEach(function (x) { x.classList.remove('sel'); });
+        b.classList.add('sel');
+      });
+      wrap.appendChild(b);
+    });
+    box.appendChild(wrap);
+    body.appendChild(box);
+  });
+  function paintStatus() {
+    var L = loadLog();
+    if (L.exam) status.textContent = '● BEST ' + L.exam.score + ' / 5 ― ' + L.exam.title;
+  }
+  paintStatus();
+  document.getElementById('examGrade').addEventListener('click', function () {
+    if (graded) return;
+    if (picked.indexOf(-1) >= 0) { msg.textContent = '未回答の問いがある。全ての問いに答えてから採点すること。'; return; }
+    graded = true;
+    var score = 0;
+    body.querySelectorAll('.exam-q').forEach(function (box, qi) {
+      var btns = box.querySelectorAll('.exam-choice');
+      btns.forEach(function (b, ci) {
+        if (ci === QS[qi].a) b.classList.add('right');
+        else if (ci === picked[qi]) b.classList.add('wrong');
+      });
+      if (picked[qi] === QS[qi].a) score++;
+    });
+    var title = titleFor(score);
+    msg.textContent = '採点完了 ― ' + score + ' / 5 正解。';
+    document.getElementById('examScoreLine').textContent = '正解数 ' + score + ' / 5 ― 授与称号';
+    document.getElementById('examTitle').textContent = '「' + title + '」';
+    document.getElementById('examNote').textContent = score >= 5 ? '全問正解。結社の声は、貴殿に届いている。' : '記録は MY SIGNAL LOG に残された。再試問は、いつでも受け付ける。';
+    document.getElementById('examResult').hidden = false;
+    var L = loadLog();
+    if (!L.exam || score > L.exam.score) { L.exam = { score: score, title: title, date: jstKey(new Date()) }; saveLog(L); }
+    paintStatus();
+    var share = document.getElementById('examShare');
+    share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜検定】MOSHIMATION 検定で 5問中 ' + score + ' 問正解、称号「' + title + '」を授与された。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
+  });
+  document.getElementById('examRetry').addEventListener('click', function () {
+    graded = false; picked = [-1, -1, -1, -1, -1];
+    body.querySelectorAll('.exam-choice').forEach(function (b) { b.classList.remove('sel'); b.classList.remove('right'); b.classList.remove('wrong'); });
+    document.getElementById('examResult').hidden = true;
+    msg.textContent = '';
+  });
+  /* MY SIGNAL LOG row */
+  var slList = document.getElementById('slList');
+  if (slList) {
+    var L2 = loadLog();
+    var r = document.createElement('div'); r.className = 'sl-row';
+    var a = document.createElement('span'); a.className = 'sl-k'; a.textContent = '検定 ORDER EXAMINATION';
+    var b = document.createElement('span'); b.className = 'sl-v';
+    b.textContent = L2.exam ? (L2.exam.score + ' / 5 ― 称号「' + L2.exam.title + '」') : '未受験';
+    r.appendChild(a); r.appendChild(b); slList.appendChild(r);
+  }
+})();
+/* === /MO-ADD39 === */
 </script>
 
 </body></html>
