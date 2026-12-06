@@ -643,106 +643,11 @@
 </div>
 </section>
 <section class="section" id="black-line">
-<div class="sectionhead"><span class="num">BL /</span><h2>BLACK LINE<small>機密通信局｜公開体験版</small></h2><div class="goldline"></div></div>
-<p class="chapter-intro">公式サイトの隠された回線に接続し、認証語を送信して、機密記録を解読する。これは誰でも遊べる公開体験版。Xサブスクリプションの加入確認や課金機能ではありません。</p>
-<div class="bl-shell" id="blApp">
-<div class="bl-top"><strong>◈ BLACK LINE / PILOT 001</strong><span class="bl-status" id="blStatus">● CHANNEL LOCKED</span></div>
-<div class="bl-stage" id="blStage">STAGE 01 / 03 — AUTHENTICATION</div>
-<div class="bl-body">
-<div id="blStep1">
-<h3 class="bl-heading">INTERCEPTED SIGNAL</h3>
-<p class="bl-copy">中央通信局から暗号回線を検出した。<br>最初の通信は、いつも同じ言葉から始まる。<br>本結社の認証語を入力せよ。</p>
-<form class="bl-inputrow" id="blAuthForm"><input id="blAuth" maxlength="32" placeholder="認証語を入力" aria-label="BLACK LINE 認証語" autocomplete="off" required><button type="submit">TRANSMIT</button></form>
-</div>
-<div id="blStep2" class="bl-hidden">
-<h3 class="bl-heading">CLASSIFIED / MO-BL-001</h3>
-<div class="bl-data">【傍受記録】<br>発令者は最初の呼びかけを行う者。<br>教義は絶対ではなく、始めた者も疑われてよい。<br>問：その発令者の日本語の役職名を答えよ。</div>
-<p class="bl-copy">ヒント：公式サイトの「THE ORDER」に記された役職。</p>
-<form class="bl-inputrow" id="blPuzzleForm"><input id="blAnswer" maxlength="32" placeholder="役職名を入力" aria-label="BLACK LINE 解読回答" autocomplete="off" required><button type="submit">DECODE</button></form>
-</div>
-<div id="blStep3" class="bl-hidden">
-<p class="bl-complete">◈ SIGNAL AUTHENTICATED / DOCUMENT DECLASSIFIED</p>
-<h3 class="bl-heading">FIRST CONTACT COMPLETE</h3>
-<div class="bl-data">【解読された中央通達】<br>最初の呼びかけは、世界を支配するためではない。<br>誰かの存在を確かめるためだ。<br><br>諸君、次の通信を待て。<br><strong>もしもし。</strong><br><small>— Police Horitius / First Caller</small></div>
-<div class="bl-controls"><button type="button" id="blCopy">機密文をコピー</button><button type="button" id="blToStage2">次の回線を開く — STAGE 02</button><button type="button" id="blReset" class="secondary">RESTART</button></div>
-</div>
-<div id="blStep4" class="bl-hidden">
-<h3 class="bl-heading">FREQUENCY TUNE</h3>
-<p class="bl-copy">傍受回線には、まだ暗号化された通信文が残っている。<br>周波数を合わせて、信号を復号せよ。正しい周波数に近づくほど、文字が復元される。</p>
-<div class="bl-freqrow"><span>FREQUENCY — <span id="blFreqLabel">10.00</span> MHz</span><span class="bl-dec">復号率 <span id="blPct">0</span>%</span></div>
-<input type="range" class="bl-range" id="blFreq" min="10" max="12" step="0.01" value="10" aria-label="周波数スライダー">
-<div class="bl-bar"><div id="blBar"></div></div>
-<p class="bl-signal" id="blSignal"></p>
-<p class="bl-feedback" id="blLockMsg" role="status" aria-live="polite"></p>
-<div class="bl-controls"><button type="button" id="blHintBtn" class="secondary">ヒントを見る（1/3）</button><button type="button" id="blToStage3" class="bl-hidden">次の通信へ進む — STAGE 03</button></div>
-<p class="bl-feedback" id="blHint"></p>
-</div>
-<div id="blStep5" class="bl-hidden">
-<h3 class="bl-heading">THE LAST MESSAGE</h3>
-<p class="bl-copy">STAGE 02で復号した断片を、正しい順番に並べて最終メッセージを完成させよ。</p>
-<p class="bl-stage">残りピース: <span id="blRemain">5</span> / 5</p>
-<div class="bl-pieces" id="blPieces"></div>
-<p class="bl-copy">いまの並び:</p>
-<p class="bl-signal" id="blAnswerSeq"></p>
-<div class="bl-controls"><button type="button" id="blFragReset" class="secondary">並び直す</button></div>
-<p class="bl-feedback" id="blStage3Msg" role="status" aria-live="polite"></p>
-</div>
-<div id="blStep6" class="bl-hidden">
-<p class="bl-complete">◈ RECEPTION COMPLETE / ALL STAGES CLEAR</p>
-<h3 class="bl-heading">受信完了</h3>
-<div class="bl-data"><br>もしもし、聞こえていますか。声は届かなくても、呼びかける自由は誰にも奪えない。</div>
-<div class="bl-controls"><a class="bl-share" id="blShare" href="https://x.com/intent/post?text=%E3%82%82%E3%81%97%E3%82%82%E3%81%97%E3%80%81%E5%8F%97%E4%BF%A1%E5%AE%8C%E4%BA%86%E3%80%82BLACK%20LINE%E3%82%92%E3%82%AF%E3%83%AA%E3%82%A2%E3%81%97%E3%81%9F%E3%80%82%23%E3%82%82%E3%81%97%E3%82%82%E3%81%97%E5%8F%97%E4%BF%A1%E4%B8%AD" target="_blank" rel="noopener noreferrer">Xでシェアする</a><button type="button" id="blResetAll" class="secondary">RESTART</button></div>
-<p class="bl-copy">シェアは、自分の意思で投稿するものです。外部への投稿は自動で行われません。</p>
-</div>
-<p class="bl-feedback" id="blFeedback" role="status" aria-live="polite"></p>
-</div>
-<div class="bl-ribbon">[ PUBLIC PILOT NOTICE ] この演出はブラウザー内で完結します。入力内容のサーバー送信・保存は行いません。合言葉は秘密の会員認証ではなく、謎解きの入口です。Xサブスクは申請中のため、有料限定回線は未提供です。</div>
-</div><div class="bl-shell" id="bl4App">
-<div class="bl-top"><strong>◈ BLACK LINE — STAGE 04 / MO-BL-004</strong><span class="bl-status" id="bl4Status">● DOUBLE LINE LOCKED</span></div>
-<div class="bl-stage">STAGE 04 — DOUBLE LINE / 二重回線</div>
-<div class="bl-body">
-<p class="bl-copy">二つの回線が重なっている。第一回線はモールス符号、第二回線はカタカナ暗号。第一回線を解読すれば、第二回線の鍵（オフセット）が手に入る。</p>
-<p class="bl-copy">―― 第一回線（モールス符号）――</p>
-<p class="dc-cipher" id="bl4Morse">・---- ・----</p>
-<form class="bl-inputrow" id="bl4Form1"><input id="bl4Key" inputmode="numeric" maxlength="4" placeholder="第一回線の数字を入力" aria-label="第一回線の数字" autocomplete="off" required><button type="submit">DECODE</button></form>
-<p class="bl-feedback" id="bl4Fb1" role="status" aria-live="polite"></p>
-<div class="bl-controls"><button type="button" id="bl4HintBtn" class="secondary">ヒントを見る（1/3）</button></div>
-<p class="bl-feedback" id="bl4Hint"></p>
-<div id="bl4Part2" class="bl-hidden">
-<p class="bl-copy">―― 第二回線（カタカナ暗号／鍵は第一回線の数字）――</p>
-<p class="dc-cipher">ヘセヌサユタケエミス</p>
-<form class="bl-inputrow" id="bl4Form2"><input id="bl4Answer" maxlength="40" placeholder="復号した文をカタカナで入力" aria-label="第二回線の復号文" autocomplete="off" required><button type="submit">DECODE</button></form>
-<p class="bl-feedback" id="bl4Fb2" role="status" aria-live="polite"></p>
-</div>
-<div id="bl4Result" class="bl-hidden">
-<p class="bl-complete">◈ DOUBLE LINE CLEARED</p>
-<div class="bl-data">RECEPTION RECORD — MO-BL-004<br><br><strong>ツウシンハオワラナイ</strong><br><br>二重回線の復号を確認した。第一声から始まった通信は、まだ終わらない。</div>
-<div class="bl-controls"><a href="#" id="bl4Share" class="bl-share" target="_blank" rel="noopener">Xでシェア</a></div>
-</div>
-</div>
-<div class="bl-ribbon">[ STAGE 04 NOTICE ] この演出はブラウザー内で完結します。入力内容のサーバー送信・保存は行いません。Xシェアは外部サイト（X）を開きます。</div>
-</div>
-
-<div class="bl-shell" id="bl5App" style="margin-top:22px">
-<div class="bl-top"><strong>◈ BLACK LINE — STAGE 05 / MO-BL-005</strong><span class="bl-status" id="bl5Status">● CHRONICLE LINE LOCKED</span></div>
-<div class="bl-stage">STAGE 05 — CHRONICLE KEY / 年代記の鍵</div>
-<div class="bl-body">
-<p class="bl-copy">年代記に刻まれた創立日が、次の回線の鍵になる。封緘された未来からの通信文を復号せよ。</p>
-<p class="bl-copy">―― 未来通信文（カタカナ暗号／鍵は創立の日）――</p>
-<p class="dc-cipher">タヌミヤヌユリメノ</p>
-<form class="bl-inputrow" id="bl5Form"><input id="bl5Answer" maxlength="40" placeholder="復号した文をカタカナで入力" aria-label="STAGE 05 復号文" autocomplete="off" required><button type="submit">DECODE</button></form>
-<p class="bl-feedback" id="bl5Fb" role="status" aria-live="polite"></p>
-<div class="bl-controls"><button type="button" id="bl5HintBtn" class="secondary">ヒントを見る（1/3）</button></div>
-<p class="bl-feedback" id="bl5Hint"></p>
-<div id="bl5Result" class="bl-hidden">
-<p class="bl-complete">◈ CHRONICLE LINE CLEARED</p>
-<div class="bl-data">RECEPTION RECORD — MO-BL-005<br><br><strong>ミライカラキコエル</strong><br><br>未来からの通信の復号を確認した。年代記は、まだ綴られている途中だ。</div>
-<div class="bl-controls"><a href="#" id="bl5Share" class="bl-share" target="_blank" rel="noopener">Xでシェア</a></div>
-</div>
-</div>
-<div class="bl-ribbon">[ STAGE 05 NOTICE ] この演出はブラウザー内で完結します。入力内容のサーバー送信・保存は行いません。Xシェアは外部サイト（X）を開きます。</div>
-</div>
+<div class="sectionhead"><span class="num">BL /</span><h2>BLACK LINE<small>黒回線｜五つのステージ</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">BLACK LINEは専用回線（専用ページ）へ移設された。周波数を合わせ、断片を集め、モールスを解読し、暗号を破る——五つのステージは、向こう側で待っている。制覇の記録は、これまで通りこのブラウザーに残る。</p>
+<p><a class="btn" href="blackline.html">黒回線へ ― BLACK LINE</a></p>
 </section>
+
 <section class="section" id="member-registry">
 <div class="sectionhead"><h2>MEMBER REGISTRY<small>構成員名簿</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">始声者による任命をもって、本結社に名を連ねる構成員の公開記録。</p>
@@ -1283,6 +1188,7 @@
 <li><span class="d">2026-12-02</span><span class="e">FREQ EXPLORER と SIGNAL TRAINING を公開。</span></li>
 <li><span class="d">2026-12-03</span><span class="e">通信年代記、入門通信、月例通信、受信者記録、BLACK LINE STAGE 05 を開設。</span></li>
 <li><span class="d">2026-12-06</span><span class="e">構成員が10名に到達。サイト分割を開始し、検定（ORDER EXAMINATION）と記録（MY SIGNAL LOG／年末通信総括）を専用ページへ移設。</span></li>
+<li><span class="d">2026-12-06</span><span class="e">BLACK LINEを専用回線（専用ページ）へ移設。埋め込み画像を外部ファイル化し、司令室を軽量化。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -1441,80 +1347,6 @@
     try {await navigator.clipboard.writeText(signal);result.textContent='通信文をコピーしました。投稿は行っていません。';}
     catch(e){result.textContent='自動コピーできませんでした。ブラウザーの権限をご確認ください。';}
   });
-})();
-
-(function(){
- const root=document.getElementById('blApp'); if(!root)return;
- const steps=[document.getElementById('blStep1'),document.getElementById('blStep2'),document.getElementById('blStep3'),document.getElementById('blStep4'),document.getElementById('blStep5'),document.getElementById('blStep6')];
- const status=document.getElementById('blStatus'),stage=document.getElementById('blStage'),feedback=document.getElementById('blFeedback');
- const normalize=(s)=>String(s||'').replace(/[\\s　]/g,'').normalize('NFKC');
- function show(i){steps.forEach((el,n)=>el.classList.toggle('bl-hidden',n!==i));stage.textContent=['STAGE 01 / 03 — AUTHENTICATION','STAGE 01 / 03 — DECRYPTION','STAGE 01 / 03 — FIRST CONTACT COMPLETE','STAGE 02 / 03 — FREQUENCY TUNE','STAGE 03 / 03 — THE LAST MESSAGE','STAGE 03 / 03 — TRANSMISSION COMPLETE'][i];status.textContent=['● CHANNEL LOCKED','● CHANNEL DECRYPTING','● SIGNAL ACCEPTED','● TUNING','● DECODING','● SIGNAL ACCEPTED'][i];feedback.textContent='';}
- document.getElementById('blAuthForm').addEventListener('submit',e=>{e.preventDefault();if(normalize(document.getElementById('blAuth').value)==='もしもし'){show(1);document.getElementById('blAnswer').focus();}else feedback.textContent='SIGNAL REJECTED — 認証語が一致しません。';});
- document.getElementById('blPuzzleForm').addEventListener('submit',e=>{e.preventDefault();const v=normalize(document.getElementById('blAnswer').value);if(v==='始声者'||v.toLowerCase()==='firstcaller'){show(2);}else feedback.textContent='DECODE FAILED — 「THE ORDER」の役職を確認せよ。';});
- document.getElementById('blReset').addEventListener('click',()=>{document.getElementById('blAuth').value='';document.getElementById('blAnswer').value='';show(0);});
- document.getElementById('blCopy').addEventListener('click',async()=>{const msg='【MOSHIMATION ORDER｜BLACK LINE / MO-BL-001】\\n最初の呼びかけは、世界を支配するためではない。\\n誰かの存在を確かめるためだ。\\nもしもし。\\n— Police Horitius / First Caller';try{await navigator.clipboard.writeText(msg);feedback.textContent='COPIED — 投稿や送信は行われていません。';}catch(e){feedback.textContent='コピーできませんでした。ブラウザーの権限をご確認ください。';}});
- document.getElementById('blToStage2').addEventListener('click',()=>{show(3);renderFreq();});
- const TARGET=11.30;
- const PLAIN='もしもし、聞こえていますか。こちらはMOSHIMATION ORDER。声は届かなくても、呼びかける自由は誰にも奪えない。';
- const NOISE='アイウエオカキクケコサシスセソタチツテト0123456789#%&@';
- const freqEl=document.getElementById('blFreq'),freqLabel=document.getElementById('blFreqLabel'),pctEl=document.getElementById('blPct'),barEl=document.getElementById('blBar'),signalEl=document.getElementById('blSignal'),lockMsg=document.getElementById('blLockMsg'),toStage3=document.getElementById('blToStage3');
- const hintBtn=document.getElementById('blHintBtn'),hintEl=document.getElementById('blHint');
- const hints=['ヒント1: 正しい周波数は、サイトのどこかにある日付に隠されている。','ヒント2: 創立日は 2026年11月30日。その月日が周波数だ。','ヒント3: 答えは 11.30 MHz。±0.05 MHz の範囲で SIGNAL LOCKED になる。'];
- let hintCount=0,locked=false;
- function hash(i){const x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x);}
- function renderFreq(){
-  const f=parseFloat(freqEl.value);
-  freqLabel.textContent=f.toFixed(2);
-  const closeness=Math.max(0,1-Math.abs(f-TARGET)/1.0);
-  const pct=Math.round(Math.pow(closeness,1.5)*100);
-  pctEl.textContent=pct;
-  barEl.style.width=pct+'%';
-  let out='';
-  for(let i=0;i<PLAIN.length;i++){out+=(hash(i)<pct/100)?PLAIN[i]:NOISE[Math.floor(hash(i+1000)*NOISE.length)];}
-  signalEl.textContent=out;
-  if(Math.abs(f-TARGET)<=0.05){
-   lockMsg.innerHTML='<span class="bl-locked">SIGNAL LOCKED / STAGE CLEAR</span>';
-   locked=true;
-   toStage3.classList.remove('bl-hidden');
-  }else{
-   lockMsg.textContent=(pct>=70)?'近い。もう少し。':(pct>=40)?'信号が見え始めた。':'';
-   if(!locked)toStage3.classList.add('bl-hidden');
-  }
- }
- freqEl.addEventListener('input',renderFreq);
- hintBtn.addEventListener('click',()=>{if(hintCount<hints.length){hintEl.textContent=hints[hintCount];hintCount++;hintBtn.textContent=hintCount>=hints.length?'ヒントは以上':'ヒントを見る（'+(hintCount+1)+'/3）';if(hintCount>=hints.length)hintBtn.disabled=true;}});
- toStage3.addEventListener('click',()=>{show(4);});
- const FRAGS=['もしもし、','聞こえていますか。','声は届かなくても、','呼びかける自由は','誰にも奪えない。'];
- const ORDER=[2,0,4,1,3];
- const piecesEl=document.getElementById('blPieces'),answerSeqEl=document.getElementById('blAnswerSeq'),remainEl=document.getElementById('blRemain'),stage3Msg=document.getElementById('blStage3Msg');
- let picked=[];
- ORDER.forEach(function(idx){
-  const s=document.createElement('span');
-  s.className='bl-frag';
-  s.textContent=FRAGS[idx];
-  s.addEventListener('click',function(){
-   if(s.classList.contains('used')||picked.length>=5)return;
-   s.classList.add('used');
-   picked.push(idx);
-   answerSeqEl.textContent=picked.map(function(i){return FRAGS[i];}).join('');
-   remainEl.textContent=5-picked.length;
-   if(picked.length===5){
-    const ok=picked.every(function(v,i){return v===i;});
-    if(ok){show(5);}
-    else{stage3Msg.textContent='信号が乱れている。順番が違うようだ。「並び直す」で最初から。';}
-   }
-  });
-  piecesEl.appendChild(s);
- });
- function resetFrags(){picked=[];answerSeqEl.textContent='';remainEl.textContent='5';stage3Msg.textContent='';piecesEl.querySelectorAll('.bl-frag').forEach(n=>n.classList.remove('used'));}
- document.getElementById('blFragReset').addEventListener('click',resetFrags);
- function resetExtra(){
-  freqEl.value='10';locked=false;hintCount=0;hintEl.textContent='';hintBtn.disabled=false;hintBtn.textContent='ヒントを見る（1/3）';lockMsg.textContent='';toStage3.classList.add('bl-hidden');renderFreq();
-  resetFrags();
- }
- document.getElementById('blReset').addEventListener('click',resetExtra);
- document.getElementById('blResetAll').addEventListener('click',()=>{document.getElementById('blAuth').value='';document.getElementById('blAnswer').value='';resetExtra();show(0);});
- renderFreq();
 })();
 
 
@@ -3390,60 +3222,7 @@ if(status)status.textContent='● LINE SEALED';
     });
   }
 
-  /* --- BLACK LINE STAGE 04 / DOUBLE LINE --- */
-  var bl4Form1 = document.getElementById('bl4Form1');
-  if (bl4Form1) {
-    function norm(s) {
-      s = (s || '').normalize('NFKC');
-      s = s.replace(/[\s・、,。.!！?？「」『』（）()\-ー]/g, '');
-      s = s.replace(/[ぁ-ん]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0x60); });
-      return s;
-    }
-    var fb1 = document.getElementById('bl4Fb1');
-    var part2 = document.getElementById('bl4Part2');
-    var hintBtn = document.getElementById('bl4HintBtn');
-    var hintEl = document.getElementById('bl4Hint');
-    var hints = [
-      'ヒント1：モールス符号の数字は、5つの符号で表される。「・----」は数字の「1」。',
-      'ヒント2：第一回線は、同じ数字が2つ並んでいる。その数字は、結社の暗号の標準オフセットでもある。',
-      'ヒント3：鍵は「11」。第二回線は、各文字を五十音で11戻せば読める。'
-    ];
-    var hc = 0;
-    hintBtn.addEventListener('click', function () {
-      if (hc >= hints.length) return;
-      hintEl.textContent = hints[hc]; hc++;
-      hintBtn.textContent = hc >= hints.length ? 'ヒントは以上' : 'ヒントを見る（' + (hc + 1) + '/3）';
-      if (hc >= hints.length) hintBtn.disabled = true;
-    });
-    var unlocked = false;
-    bl4Form1.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var v = (document.getElementById('bl4Key').value || '').normalize('NFKC').replace(/\s/g, '');
-      if (v === '11') {
-        unlocked = true;
-        fb1.textContent = 'FIRST LINE DECODED — 鍵「11」を受信。第二回線を開いた。';
-        part2.classList.remove('bl-hidden');
-        document.getElementById('bl4Status').textContent = '● SECOND LINE OPEN';
-      } else {
-        fb1.textContent = 'DECODE FAILED — 第一回線の数字が違う。';
-      }
-    });
-    var share = document.getElementById('bl4Share');
-    share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜BLACK LINE STAGE 04】二重回線を復号した。通信は、終わらない。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
-    document.getElementById('bl4Form2').addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!unlocked) return;
-      var v = norm(document.getElementById('bl4Answer').value);
-      if (v === norm('ツウシンハオワラナイ')) {
-        document.getElementById('bl4Result').classList.remove('bl-hidden');
-        document.getElementById('bl4Status').textContent = '● DOUBLE LINE CLEARED';
-        document.getElementById('bl4Fb2').textContent = 'SIGNAL DECODED — 二重回線の復号を確認した。';
-        var L = loadLog(); L.bl4 = jstKey(new Date()); saveLog(L);
-      } else {
-        document.getElementById('bl4Fb2').textContent = 'DECODE FAILED — 鍵は11。各文字を11戻せ。';
-      }
-    });
-  }
+  
 
   /* --- CIPHER ARCHIVE (past 7 days, answers included) --- */
   var archList = document.getElementById('dcArchiveList');
@@ -4465,32 +4244,7 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
     }
   }
 
-  /* --- BLACK LINE STAGE 05 --- */
-  var bl5Form = document.getElementById('bl5Form');
-  if (bl5Form) {
-    var hints5 = [
-      'ヒント1：鍵は「創立の日」。年代記（CHRONICLE）に刻まれた、創立日の数字だ。',
-      'ヒント2：暗号は各文字を五十音でずらしてある。サイトの CIPHER ENCODER で、鍵の分だけ戻せば読める。',
-      'ヒント3：鍵は「30」。各文字を30戻せ。'
-    ];
-    var hc5 = 0, hb5 = document.getElementById('bl5HintBtn'), he5 = document.getElementById('bl5Hint');
-    hb5.addEventListener('click', function () {
-      if (hc5 >= hints5.length) return;
-      he5.textContent = hints5[hc5]; hc5++;
-      hb5.textContent = hc5 >= hints5.length ? 'ヒントは以上' : 'ヒントを見る（' + (hc5 + 1) + '/3）';
-      if (hc5 >= hints5.length) hb5.disabled = true;
-    });
-    share(document.getElementById('bl5Share'), '【MOSHIMATION ORDER｜BLACK LINE STAGE 05】年代記の鍵で、未来通信を復号した。\n#もしもし受信中');
-    bl5Form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (norm(document.getElementById('bl5Answer').value) === norm('ミライカラキコエル')) {
-        document.getElementById('bl5Result').classList.remove('bl-hidden');
-        document.getElementById('bl5Status').textContent = '● CHRONICLE LINE CLEARED';
-        document.getElementById('bl5Fb').textContent = 'SIGNAL DECODED — 未来通信の復号を確認した。';
-        var L = loadLog(); L.bl5 = jstKey(new Date()); saveLog(L);
-      } else { document.getElementById('bl5Fb').textContent = 'DECODE FAILED — 鍵は創立の日。各文字を戻せ。'; }
-    });
-  }
+  
 
   /* --- RECEIVER CARD (ID card edition) --- */
   var cardMake = document.getElementById('cardMake');
