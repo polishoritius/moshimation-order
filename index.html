@@ -568,6 +568,53 @@
 
 
 
+<section class="section" id="rotary-dial">
+<div class="sectionhead"><span class="num">RD /</span><h2>ROTARY DIAL<small>創立回線｜ダイヤルを回して、かける</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">かつての電話は、ダイヤルを回してつながった。この回線の番号は、結社が生まれた日――「11-30」。数字の穴に指を入れ、金のストッパーまで回して、離す。四つの数字を正しく回せば、回線はつながる。</p>
+<style>
+#rdRotor{transform-box:view-box;transform-origin:center}
+.rd-read{font-family:Georgia,serif;letter-spacing:.5em;font-size:22px;color:#e8d9a0;text-align:center;margin:10px 0 2px}
+.rd-secret{border:1px solid #c9a227;padding:14px 16px;margin-top:12px;color:#e8d9a0}
+</style>
+<div class="bl-shell" id="rdApp">
+<div class="bl-top"><strong>◈ ROTARY LINE / MO-RD</strong><span class="bl-status" id="rdLineStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div style="text-align:center">
+<svg id="rdSvg" viewBox="0 0 220 220" style="width:min(320px,82vw);height:auto;touch-action:none" role="img" aria-label="ダイヤル式電話">
+<circle cx="110" cy="110" r="105" fill="#141210" stroke="#c9a227" stroke-width="2"/>
+<circle cx="110" cy="110" r="96" fill="none" stroke="#463a24" stroke-width="1"/>
+<g id="rdRotor">
+<g class="rd-hole" data-digit="1" data-need="0.42" style="cursor:pointer"><circle cx="175.2" cy="149.1" r="15.5" fill="#0d0b09" stroke="#c9a227" stroke-width="1.6"/><text x="175.2" y="154.6" text-anchor="middle" font-size="16" fill="#e8d9a0" font-family="Georgia,serif">1</text></g>
+<g class="rd-hole" data-digit="2" data-need="0.84" style="cursor:pointer"><circle cx="185.5" cy="119.1" r="15.5" fill="#0d0b09" stroke="#c9a227" stroke-width="1.6"/><text x="185.5" y="124.6" text-anchor="middle" font-size="16" fill="#e8d9a0" font-family="Georgia,serif">2</text></g>
+<g class="rd-hole" data-digit="3" data-need="1.26" style="cursor:pointer"><circle cx="182.6" cy="87.5" r="15.5" fill="#0d0b09" stroke="#c9a227" stroke-width="1.6"/><text x="182.6" y="93.0" text-anchor="middle" font-size="16" fill="#e8d9a0" font-family="Georgia,serif">3</text></g>
+<g class="rd-hole" data-digit="4" data-need="1.68" style="cursor:pointer"><circle cx="167.1" cy="59.9" r="15.5" fill="#0d0b09" stroke="#c9a227" stroke-width="1.6"/><text x="167.1" y="65.4" text-anchor="middle" font-size="16" fill="#e8d9a0" font-family="Georgia,serif">4</text></g>
+<g class="rd-hole" data-digit="5" data-need="2.10" style="cursor:pointer"><circle cx="141.7" cy="40.9" r="15.5" fill="#0d0b09" stroke="#c9a227" stroke-width="1.6"/><text x="141.7" y="46.4" text-anchor="middle" font-size="16" fill="#e8d9a0" font-family="Georgia,serif">5</text></g>
+<g class="rd-hole" data-digit="6" data-need="2.52" style="cursor:pointer"><circle cx="110.8" cy="34.0" r="15.5" fill="#0d0b09" stroke="#c9a227" stroke-width="1.6"/><text x="110.8" y="39.5" text-anchor="middle" font-size="16" fill="#e8d9a0" font-family="Georgia,serif">6</text></g>
+<g class="rd-hole" data-digit="7" data-need="2.94" style="cursor:pointer"><circle cx="79.8" cy="40.3" r="15.5" fill="#0d0b09" stroke="#c9a227" stroke-width="1.6"/><text x="79.8" y="45.8" text-anchor="middle" font-size="16" fill="#e8d9a0" font-family="Georgia,serif">7</text></g>
+<g class="rd-hole" data-digit="8" data-need="3.36" style="cursor:pointer"><circle cx="54.0" cy="58.7" r="15.5" fill="#0d0b09" stroke="#c9a227" stroke-width="1.6"/><text x="54.0" y="64.2" text-anchor="middle" font-size="16" fill="#e8d9a0" font-family="Georgia,serif">8</text></g>
+<g class="rd-hole" data-digit="9" data-need="3.78" style="cursor:pointer"><circle cx="37.9" cy="86.0" r="15.5" fill="#0d0b09" stroke="#c9a227" stroke-width="1.6"/><text x="37.9" y="91.5" text-anchor="middle" font-size="16" fill="#e8d9a0" font-family="Georgia,serif">9</text></g>
+<g class="rd-hole" data-digit="0" data-need="4.20" style="cursor:pointer"><circle cx="34.4" cy="117.5" r="15.5" fill="#0d0b09" stroke="#c9a227" stroke-width="1.6"/><text x="34.4" y="123.0" text-anchor="middle" font-size="16" fill="#e8d9a0" font-family="Georgia,serif">0</text></g>
+</g>
+<circle cx="153.6" cy="172.3" r="6" fill="#c9a227"/>
+<circle cx="110" cy="110" r="33" fill="#0d0b09" stroke="#c9a227" stroke-width="1.6"/>
+<text x="110" y="106" text-anchor="middle" font-size="15" fill="#c9a227">◈</text>
+<text x="110" y="124" text-anchor="middle" font-size="8.5" fill="#9a8a68" letter-spacing="2">ROTARY LINE</text>
+</svg>
+</div>
+<p class="rd-read" id="rdRead">_ _ _ _</p>
+<p class="bl-feedback" id="rdStatus" role="status" aria-live="polite">番号をダイヤルしてください。</p>
+<div class="rd-secret bl-hidden" id="rdSecret">
+<p>「もしもし、聞こえていますか。」</p>
+<p>その番号は、結社が生まれた日の番号。回す手間を惜しまず、よくぞかけてくれた。応答のない世界にも呼びかける――今度は、そちらからの呼びかけが届いた。</p>
+<p>― Police Horitius、始声者</p>
+<p class="meta" id="rdDate"></p>
+</div>
+<div class="bl-controls"><button type="button" class="secondary" id="rdReset">かけ直す</button><a class="btn bl-hidden" id="rdShare" href="#" target="_blank" rel="noopener">接続をXで知らせる</a></div>
+</div>
+<div class="bl-ribbon">[ ROTARY DIAL NOTICE ] この演出はブラウザー内で完結します。接続記録はこのブラウザー内にのみ保存されます。</div>
+</div>
+</section>
+
 <section class="section" id="signal-training">
 <div class="sectionhead"><span class="num">ST /</span><h2>SIGNAL TRAINING<small>受信訓練所｜聴く訓練</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">発信機が「打つ」訓練なら、訓練所は「聴く」訓練。流れるモールス符号音を、耳で解読せよ。級を選んで受信開始。3問連続正解で、その級の受信技能認定が MY SIGNAL LOG に記録される。音が出せない環境では、受信ランプの点滅でも読み取れる。</p>
@@ -4407,5 +4454,137 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
 /* === /MO-ADD36 === */
 </script>
 
+
+
+<script>
+/* === MO-ADD45 2026-12-07 : ROTARY DIAL — dial the founding number 1130 to connect (additions only) === */
+(function () {
+  'use strict';
+  var svg = document.getElementById('rdSvg');
+  if (!svg) return;
+  var rotor = document.getElementById('rdRotor');
+  var readEl = document.getElementById('rdRead');
+  var statusEl = document.getElementById('rdStatus');
+  var lineEl = document.getElementById('rdLineStatus');
+  var secret = document.getElementById('rdSecret');
+  var dateEl = document.getElementById('rdDate');
+  var share = document.getElementById('rdShare');
+  function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+  function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+  function jstKey(d) { var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000); function q(n) { return (n < 10 ? '0' : '') + n; } return j.getFullYear() + '-' + q(j.getMonth() + 1) + '-' + q(j.getDate()); }
+  function jp(key) { if (!key) return ''; var s = key.split('-'); return (+s[0]) + '年' + (+s[1]) + '月' + (+s[2]) + '日'; }
+  var TARGET = '1130';
+  var buf = '';
+  var AC = null;
+  function beep(f, t, type, g) {
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+      var o = AC.createOscillator(), gn = AC.createGain();
+      o.type = type || 'sine'; o.frequency.value = f;
+      gn.gain.setValueAtTime(g || 0.08, AC.currentTime);
+      gn.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + t);
+      o.connect(gn); gn.connect(AC.destination); o.start(); o.stop(AC.currentTime + t);
+    } catch (e) {}
+  }
+  function paint() {
+    var s = '';
+    for (var i = 0; i < 4; i++) s += (buf[i] || '_') + ' ';
+    readEl.textContent = s.trim();
+  }
+  function setRotor(rad, animate) {
+    rotor.style.transition = animate ? 'transform .45s cubic-bezier(.2,.7,.3,1)' : 'none';
+    rotor.style.transform = 'rotate(' + rad + 'rad)';
+  }
+  function connect() {
+    var L = loadLog();
+    if (!L.dial) { L.dial = jstKey(new Date()); saveLog(L); }
+    lineEl.textContent = '● LINE CONNECTED';
+    statusEl.textContent = '回線がつながりました。';
+    secret.classList.remove('bl-hidden');
+    dateEl.textContent = '接続記録：' + jp(L.dial);
+    share.classList.remove('bl-hidden');
+    share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜ROTARY DIAL】創立の番号「11-30」をダイヤルし、回線がつながった。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#rotary-dial');
+    beep(660, 0.18, 'sine', 0.07);
+    setTimeout(function () { beep(880, 0.3, 'sine', 0.07); }, 160);
+  }
+  function evaluate() {
+    if (buf === TARGET) { connect(); return; }
+    statusEl.textContent = 'その番号は、まだ存在しない。';
+    beep(180, 0.2, 'square', 0.04);
+    buf = ''; paint();
+  }
+  function register(d) {
+    if (buf.length >= 4) buf = '';
+    buf += d; paint();
+    beep(1200, 0.05, 'square', 0.03);
+    if (buf.length === 4) setTimeout(evaluate, 350);
+    else statusEl.textContent = 'ダイヤル中…… ' + buf.length + ' / 4';
+  }
+  /* pointer dialing */
+  var drag = null;
+  function ptAngle(e) {
+    var r = svg.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width * 220 - 110;
+    var y = (e.clientY - r.top) / r.height * 220 - 110;
+    return { a: Math.atan2(y, x), rad: Math.sqrt(x * x + y * y) };
+  }
+  function norm(d) { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; }
+  svg.addEventListener('pointerdown', function (e) {
+    var p = ptAngle(e);
+    if (p.rad < 40 || p.rad > 108) return;
+    var best = null, bestD = 1e9;
+    svg.querySelectorAll('.rd-hole').forEach(function (h) {
+      var need = parseFloat(h.getAttribute('data-need'));
+      var base = 0.96 - need;
+      var dd = Math.abs(norm(p.a - base));
+      if (dd < bestD) { bestD = dd; best = { d: h.getAttribute('data-digit'), need: need }; }
+    });
+    if (!best || bestD > 0.45) return;
+    drag = { d: best.d, need: best.need, start: p.a, last: p.a, rot: 0, moved: false };
+    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+    e.preventDefault();
+  });
+  svg.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var p = ptAngle(e);
+    drag.rot += norm(p.a - drag.last);
+    drag.last = p.a;
+    if (drag.rot < 0) drag.rot = 0;
+    if (drag.rot > drag.need + 0.15) drag.rot = drag.need + 0.15;
+    var rot = drag.rot;
+    if (rot > 0.06) drag.moved = true;
+    setRotor(rot, false);
+  });
+  function endDrag() {
+    if (!drag) return;
+    var dg = drag; drag = null;
+    if (!dg.moved) {
+      /* tap: auto-dial */
+      setRotor(dg.need, true);
+      setTimeout(function () { setRotor(0, true); register(dg.d); }, 480);
+      return;
+    }
+    setRotor(0, true);
+    if (dg.rot >= dg.need * 0.7) register(dg.d);
+  }
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointercancel', function () { drag = null; setRotor(0, true); });
+  document.getElementById('rdReset').addEventListener('click', function () {
+    buf = ''; paint();
+    statusEl.textContent = '番号をダイヤルしてください。';
+  });
+  var L0 = loadLog();
+  if (L0.dial) {
+    lineEl.textContent = '● LINE CONNECTED';
+    secret.classList.remove('bl-hidden');
+    dateEl.textContent = '接続記録：' + jp(L0.dial);
+    share.classList.remove('bl-hidden');
+    share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜ROTARY DIAL】創立の番号「11-30」をダイヤルし、回線がつながった。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#rotary-dial');
+    statusEl.textContent = 'この回線は接続済みです。もう一度ダイヤルしてもよい。';
+  }
+  paint();
+})();
+/* === /MO-ADD45 === */
+</script>
 
 </body></html>

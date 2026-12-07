@@ -534,6 +534,7 @@
   row('週次指令 WEEKLY CALL', w.length ? '完了 ' + w.length + ' 件（最新 ' + jp(w[w.length - 1]) + 'の指令）' : '未完了');
   row('SIGNAL LAMP 信号灯', L.lamp ? '全信号受信' : '未完了');
   row('検定 ORDER EXAMINATION', L.exam ? (L.exam.score + ' / 5 ― 称号「' + L.exam.title + '」') : '未受験');
+  row('創立回線 ROTARY DIAL', L.dial ? '接続済み（' + jp(L.dial) + '）' : '未接続');
 })();
 /* === /MO-ADD40 === */
 </script>
