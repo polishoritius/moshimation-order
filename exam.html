@@ -497,6 +497,31 @@
 </div>
 </div>
 </section>
+<style>
+/* === MO-ADD48 2026-12-08 : SIGNAL KARUTA === */
+.sk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.sk-card{position:relative;aspect-ratio:3/4;padding:6px;background:#10131c;color:#e8e2d0;border:1px solid #3a3f52;cursor:pointer;font-size:13px;line-height:1.45;display:flex;align-items:center;justify-content:center;text-align:center;word-break:break-all}
+.sk-card .sk-back{color:#c9a227;font-size:22px}
+.sk-card .sk-face{display:none;font-weight:700}
+.sk-card.open .sk-back{display:none}
+.sk-card.open .sk-face{display:block}
+.sk-card.open{border-color:#c9a227;background:#1d2130}
+.sk-card.hit{border-color:#c9a227;background:rgba(197,164,94,.18);color:#e7c65a;cursor:default}
+.sk-stats{display:flex;gap:18px;flex-wrap:wrap;color:#c9a227;font-size:13px;letter-spacing:.05em;margin:10px 0 0}
+</style>
+<section class="section" id="signal-karuta">
+<div class="sectionhead"><span class="num">SK /</span><h2>SIGNAL KARUTA<small>通信かるた｜言葉の対を揃える</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">結社の言葉には、対になる声がある。「もしもし」には「聞こえていますか」、「11.30」には「創立の日」。十六枚の札から八つの対を揃えよ。手数と時間は MY SIGNAL LOG に記録される。</p>
+<div class="bl-shell" id="skApp">
+<div class="bl-top"><strong>◈ SIGNAL KARUTA / SK</strong><span class="bl-status" id="skStatus">● KARUTA READY</span></div>
+<div class="bl-body">
+<div class="sk-stats"><span>手数 <strong id="skMoves">0</strong></span><span>時間 <strong id="skTime">0:00</strong></span><span>揃った対 <strong id="skPairs">0 / 8</strong></span><span id="skBest"></span></div>
+<div class="sk-grid" id="skGrid"></div>
+<button type="button" class="btn" id="skStart">シャッフルして始める</button>
+<p class="bl-feedback" id="skMsg" role="status" aria-live="polite"></p>
+</div>
+</div>
+</section>
 
 <script>
 /* === MO-ADD39 2026-12-06 : ORDER EXAMINATION — five-question exam, titles, log record (additions only) === */
@@ -595,6 +620,65 @@
   }
 })();
 /* === /MO-ADD39 === */
+</script>
+<script>
+/* === MO-ADD48 2026-12-08 : SIGNAL KARUTA — memory matching of society word pairs, log record (additions only) === */
+(function(){
+"use strict";
+var PAIRS=[["もしもし","聞こえていますか"],["11.30","創立の日"],["呼びかけよ","第一教義"],["沈黙を裁くな","第二教義"],["Police Horitius","始声者"],["MOSHIMATION ORDER","秘密通信結社"],["1130","ダイヤルの番号"],["WEEKLY CALL","週次指令"]];
+var KEY="mo-log-v1";
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return{}}}
+function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+function fmt(sec){var m=Math.floor(sec/60),s=sec%60;return m+":"+(s<10?"0":"")+s}
+var grid=document.getElementById("skGrid"),movesEl=document.getElementById("skMoves"),timeEl=document.getElementById("skTime"),pairsEl=document.getElementById("skPairs"),bestEl=document.getElementById("skBest"),msg=document.getElementById("skMsg"),status=document.getElementById("skStatus"),startBtn=document.getElementById("skStart");
+var deck=[],open=[],moves=0,matched=0,lock=false,timer=null,startedAt=0,elapsed=0,playing=false;
+function showBest(){var r=load().karuta;if(r&&r.bestMoves){bestEl.textContent="最速記録 "+r.bestMoves+"手 / "+fmt(r.bestSec||0)}else{bestEl.textContent=""}}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function build(){
+  deck=[];PAIRS.forEach(function(p,i){deck.push({pair:i,text:p[0]});deck.push({pair:i,text:p[1]})});
+  shuffle(deck);grid.innerHTML="";open=[];moves=0;matched=0;lock=false;elapsed=0;playing=true;startedAt=0;
+  if(timer){clearInterval(timer);timer=null}
+  movesEl.textContent="0";timeEl.textContent="0:00";pairsEl.textContent="0 / 8";
+  status.textContent="● RECEIVING…";
+  deck.forEach(function(c,idx){
+    var b=document.createElement("button");b.type="button";b.className="sk-card";b.dataset.idx=idx;
+    b.setAttribute("aria-label","裏向きの札");
+    b.innerHTML='<span class="sk-back">☎</span><span class="sk-face"></span>';
+    b.querySelector(".sk-face").textContent=c.text;
+    b.addEventListener("click",function(){flip(b,c)});
+    grid.appendChild(b);
+  });
+  msg.textContent="札を二枚めくり、言葉の対を揃えよ。";
+}
+function flip(b,c){
+  if(!playing||lock||b.classList.contains("open")||b.classList.contains("hit"))return;
+  if(!startedAt){startedAt=Date.now();timer=setInterval(function(){elapsed=Math.floor((Date.now()-startedAt)/1000);timeEl.textContent=fmt(elapsed)},500)}
+  b.classList.add("open");open.push({b:b,c:c});
+  if(open.length<2)return;
+  moves++;movesEl.textContent=String(moves);
+  if(open[0].c.pair===open[1].c.pair){
+    open[0].b.classList.add("hit");open[1].b.classList.add("hit");
+    open=[];matched++;pairsEl.textContent=matched+" / 8";
+    if(matched===8)finish();
+  }else{
+    lock=true;var a=open[0].b,d=open[1].b;open=[];
+    setTimeout(function(){a.classList.remove("open");d.classList.remove("open");lock=false},800);
+  }
+}
+function finish(){
+  playing=false;if(timer){clearInterval(timer);timer=null}
+  elapsed=startedAt?Math.floor((Date.now()-startedAt)/1000):0;startedAt=0;
+  timeEl.textContent=fmt(elapsed);
+  status.textContent="● LINE COMPLETE";
+  var log=load();var r=log.karuta||{plays:0};
+  r.plays=(r.plays||0)+1;r.done=true;r.last=new Date().toISOString().slice(0,10);
+  if(!r.bestMoves||moves<r.bestMoves||(moves===r.bestMoves&&elapsed<(r.bestSec||1e9))){r.bestMoves=moves;r.bestSec=elapsed}
+  log.karuta=r;save(log);showBest();
+  msg.textContent="全ての対が揃った。"+moves+"手 / "+fmt(elapsed)+"。通信かるた、制覇。記録は MY SIGNAL LOG に残された。";
+}
+startBtn.addEventListener("click",function(){build()});
+showBest();
+})();
 </script>
 <footer style="text-align:center;padding:26px 16px 40px;font-size:12px;color:#9a8a68"><a href="index.html">公式サイト</a>　｜　<a href="exam.html">検定 ORDER EXAMINATION</a>　｜　<a href="log.html">記録 MY SIGNAL LOG</a><br><br>※本サイトは創作コミュニティの世界観設定です。実際の会員制度・認証・秘匿通信を示すものではありません。</footer>
 </body></html>
