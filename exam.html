@@ -480,6 +480,19 @@
 .exam-choice.right{border-color:#7fb069;background:rgba(127,176,105,.12)}
 .exam-choice.wrong{border-color:#b0413e;background:rgba(176,65,62,.12)}
 .exam-title{font-size:22px;color:#e7c65a;letter-spacing:.06em;margin:6px 0}
+.exam-choice{position:relative}
+.exam-choice.right{border:2px solid #7fb069;background:rgba(127,176,105,.22);color:#eaf5e2;font-weight:700}
+.exam-choice.wrong{border:2px solid #b0413e;background:rgba(176,65,62,.22);color:#fbe9e7;font-weight:700}
+.exam-tag{display:inline-block;margin-left:10px;padding:1px 9px;font-size:11px;letter-spacing:.12em;border:1px solid currentColor;vertical-align:middle;font-weight:700}
+.exam-tag.ok{color:#a5d68f}
+.exam-tag.you{color:#f0928c}
+.exam-verdict{margin:12px 0 0;padding:9px 14px;font-size:19px;font-weight:700;letter-spacing:.1em}
+.exam-verdict.ok{color:#a5d68f;border:1px solid #7fb069;background:rgba(127,176,105,.13)}
+.exam-verdict.ng{color:#f0928c;border:1px solid #b0413e;background:rgba(176,65,62,.13)}
+.exam-explain{margin:8px 0 0;font-size:13.5px;color:#d8cfae}
+.exam-explain strong{color:#e7c65a}
+#examScoreLine{font-size:27px;font-weight:700;color:#e7c65a;letter-spacing:.07em}
+.exam-title{font-size:29px}
 </style>
 <section class="section" id="order-exam">
 <div class="sectionhead"><span class="num">EX /</span><h2>ORDER EXAMINATION<small>MOSHIMATION 検定｜受信者の試問</small></h2><div class="goldline"></div></div>
@@ -584,11 +597,32 @@
     var score = 0;
     body.querySelectorAll('.exam-q').forEach(function (box, qi) {
       var btns = box.querySelectorAll('.exam-choice');
+      var ok = picked[qi] === QS[qi].a;
       btns.forEach(function (b, ci) {
-        if (ci === QS[qi].a) b.classList.add('right');
-        else if (ci === picked[qi]) b.classList.add('wrong');
+        if (ci === QS[qi].a) {
+          b.classList.add('right');
+          var t = document.createElement('span'); t.className = 'exam-tag ok'; t.textContent = '正解';
+          b.appendChild(t);
+        } else if (ci === picked[qi]) {
+          b.classList.add('wrong');
+          var t2 = document.createElement('span'); t2.className = 'exam-tag you'; t2.textContent = 'あなたの回答';
+          b.appendChild(t2);
+        }
       });
-      if (picked[qi] === QS[qi].a) score++;
+      var v = document.createElement('p');
+      v.className = 'exam-verdict ' + (ok ? 'ok' : 'ng');
+      v.textContent = ok ? '○ 正解！' : '× 不正解';
+      box.appendChild(v);
+      if (!ok) {
+        var ex = document.createElement('p');
+        ex.className = 'exam-explain';
+        ex.appendChild(document.createTextNode('正解は '));
+        var st = document.createElement('strong'); st.textContent = '「' + QS[qi].c[QS[qi].a] + '」';
+        ex.appendChild(st);
+        ex.appendChild(document.createTextNode(' です。'));
+        box.appendChild(ex);
+      }
+      if (ok) score++;
     });
     var title = titleFor(score);
     msg.textContent = '採点完了 ― ' + score + ' / 5 正解。';
@@ -605,6 +639,8 @@
   document.getElementById('examRetry').addEventListener('click', function () {
     graded = false; picked = [-1, -1, -1, -1, -1];
     body.querySelectorAll('.exam-choice').forEach(function (b) { b.classList.remove('sel'); b.classList.remove('right'); b.classList.remove('wrong'); });
+    body.querySelectorAll('.exam-verdict,.exam-explain').forEach(function (el) { el.remove(); });
+    body.querySelectorAll('.exam-tag').forEach(function (el) { el.remove(); });
     document.getElementById('examResult').hidden = true;
     msg.textContent = '';
   });

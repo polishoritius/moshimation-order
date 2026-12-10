@@ -574,13 +574,34 @@
 #rdRotor{transform-box:view-box;transform-origin:center}
 .rd-read{font-family:Georgia,serif;letter-spacing:.5em;font-size:22px;color:#e8d9a0;text-align:center;margin:10px 0 2px}
 .rd-secret{border:1px solid #c9a227;padding:14px 16px;margin-top:12px;color:#e8d9a0}
+.rd-phone{position:relative;max-width:392px;margin:6px auto 0;padding:24px 16px 22px;border-radius:28px;background:radial-gradient(130% 95% at 50% 0%,#2c261b 0%,#171410 48%,#0a0908 100%);border:1px solid #57471f;box-shadow:0 26px 55px rgba(0,0,0,.68),inset 0 1px 0 rgba(232,217,160,.28),inset 0 -16px 32px rgba(0,0,0,.65)}
+.rd-phone:before{content:'';position:absolute;inset:0;border-radius:28px;background:linear-gradient(115deg,rgba(255,240,200,.10),transparent 34%);pointer-events:none}
+.rd-handset{display:block;width:min(300px,78vw);height:auto;margin:0 auto 4px;transition:transform .5s cubic-bezier(.2,.7,.3,1);transform-origin:50% 90%;filter:drop-shadow(0 7px 9px rgba(0,0,0,.65))}
+.rd-phone.offhook .rd-handset{transform:translateY(-11px) rotate(-2.6deg)}
+.rd-state{text-align:center;font-size:19px;letter-spacing:.14em;margin:10px 0 0;color:#9a8a68;min-height:1.6em}
+.rd-state.busy{color:#e8d9a0}
+.rd-state.ok{color:#8fd07a;font-weight:700}
+.rd-state.err{color:#e0685c;font-weight:700}
+#rdApp .bl-status.st-busy{color:#e8d9a0;animation:rdBlink 1s ease-in-out infinite}
+#rdApp .bl-status.st-ok{color:#8fd07a}
+#rdApp .bl-status.st-err{color:#e0685c}
+@keyframes rdBlink{50%{opacity:.3}}
 </style>
 <div class="bl-shell" id="rdApp">
 <div class="bl-top"><strong>◈ ROTARY LINE / MO-RD</strong><span class="bl-status" id="rdLineStatus">● STANDBY</span></div>
 <div class="bl-body">
+<div class="rd-phone" id="rdPhone">
+<svg class="rd-handset" viewBox="0 0 320 72" aria-hidden="true">
+<ellipse cx="160" cy="63" rx="128" ry="6" fill="#000" opacity=".45"/>
+<path d="M44 46 Q160 0 276 46" fill="none" stroke="#c9a227" stroke-width="16" stroke-linecap="round"/>
+<path d="M44 46 Q160 0 276 46" fill="none" stroke="#171410" stroke-width="11" stroke-linecap="round"/>
+<g><rect x="18" y="36" width="52" height="27" rx="10" fill="#171410" stroke="#c9a227" stroke-width="1.6"/><circle cx="44" cy="49.5" r="7.5" fill="#0d0b09" stroke="#57471f" stroke-width="1.2"/><circle cx="44" cy="49.5" r="2" fill="#57471f"/></g>
+<g><rect x="250" y="36" width="52" height="27" rx="10" fill="#171410" stroke="#c9a227" stroke-width="1.6"/><circle cx="276" cy="49.5" r="7.5" fill="#0d0b09" stroke="#57471f" stroke-width="1.2"/><circle cx="276" cy="49.5" r="2" fill="#57471f"/></g>
+</svg>
 <div style="text-align:center">
 <svg id="rdSvg" viewBox="0 0 220 220" style="width:min(320px,82vw);height:auto;touch-action:none" role="img" aria-label="ダイヤル式電話">
-<circle cx="110" cy="110" r="105" fill="#141210" stroke="#c9a227" stroke-width="2"/>
+<defs><radialGradient id="rdFace" cx="42%" cy="36%" r="82%"><stop offset="0%" stop-color="#282219"/><stop offset="55%" stop-color="#171410"/><stop offset="100%" stop-color="#0a0908"/></radialGradient><radialGradient id="rdCap" cx="42%" cy="36%" r="82%"><stop offset="0%" stop-color="#1e1a13"/><stop offset="100%" stop-color="#0a0908"/></radialGradient></defs>
+<circle cx="110" cy="110" r="105" fill="url(#rdFace)" stroke="#c9a227" stroke-width="2"/>
 <circle cx="110" cy="110" r="96" fill="none" stroke="#463a24" stroke-width="1"/>
 <g id="rdRotor">
 <g class="rd-hole" data-digit="1" data-need="0.42" style="cursor:pointer"><circle cx="175.2" cy="149.1" r="15.5" fill="#0d0b09" stroke="#c9a227" stroke-width="1.6"/><text x="175.2" y="154.6" text-anchor="middle" font-size="16" fill="#e8d9a0" font-family="Georgia,serif">1</text></g>
@@ -595,12 +616,14 @@
 <g class="rd-hole" data-digit="0" data-need="4.20" style="cursor:pointer"><circle cx="34.4" cy="117.5" r="15.5" fill="#0d0b09" stroke="#c9a227" stroke-width="1.6"/><text x="34.4" y="123.0" text-anchor="middle" font-size="16" fill="#e8d9a0" font-family="Georgia,serif">0</text></g>
 </g>
 <circle cx="153.6" cy="172.3" r="6" fill="#c9a227"/>
-<circle cx="110" cy="110" r="33" fill="#0d0b09" stroke="#c9a227" stroke-width="1.6"/>
+<circle cx="110" cy="110" r="33" fill="url(#rdCap)" stroke="#c9a227" stroke-width="1.6"/>
 <text x="110" y="106" text-anchor="middle" font-size="15" fill="#c9a227">◈</text>
 <text x="110" y="124" text-anchor="middle" font-size="8.5" fill="#9a8a68" letter-spacing="2">ROTARY LINE</text>
 </svg>
 </div>
+</div>
 <p class="rd-read" id="rdRead">_ _ _ _</p>
+<div class="rd-state" id="rdStateBig">待機中 ― STANDBY</div>
 <p class="bl-feedback" id="rdStatus" role="status" aria-live="polite">番号をダイヤルしてください。</p>
 <div class="rd-secret bl-hidden" id="rdSecret">
 <p>「もしもし、聞こえていますか。」</p>
@@ -4497,132 +4520,235 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
 
 
 <script>
-/* === MO-ADD45 2026-12-07 : ROTARY DIAL — dial the founding number 1130 to connect (additions only) === */
+/* === MO-ADD45 2026-12-07: ROTARY DIAL — dial the founding number 1130 to connect (additions only) === */
+/* === MO-ADD51 2026-12-10: black-phone improvement — handset body, dial return clicks, ring bell, clear state display === */
 (function () {
-  'use strict';
-  var svg = document.getElementById('rdSvg');
-  if (!svg) return;
-  var rotor = document.getElementById('rdRotor');
-  var readEl = document.getElementById('rdRead');
-  var statusEl = document.getElementById('rdStatus');
-  var lineEl = document.getElementById('rdLineStatus');
-  var secret = document.getElementById('rdSecret');
-  var dateEl = document.getElementById('rdDate');
-  var share = document.getElementById('rdShare');
-  function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
-  function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
-  function jstKey(d) { var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000); function q(n) { return (n < 10 ? '0' : '') + n; } return j.getFullYear() + '-' + q(j.getMonth() + 1) + '-' + q(j.getDate()); }
-  function jp(key) { if (!key) return ''; var s = key.split('-'); return (+s[0]) + '年' + (+s[1]) + '月' + (+s[2]) + '日'; }
-  var TARGET = '1130';
-  var buf = '';
-  var AC = null;
-  function beep(f, t, type, g) {
-    try {
-      AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-      var o = AC.createOscillator(), gn = AC.createGain();
-      o.type = type || 'sine'; o.frequency.value = f;
-      gn.gain.setValueAtTime(g || 0.08, AC.currentTime);
-      gn.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + t);
-      o.connect(gn); gn.connect(AC.destination); o.start(); o.stop(AC.currentTime + t);
-    } catch (e) {}
-  }
-  function paint() {
-    var s = '';
-    for (var i = 0; i < 4; i++) s += (buf[i] || '_') + ' ';
-    readEl.textContent = s.trim();
-  }
-  function setRotor(rad, animate) {
-    rotor.style.transition = animate ? 'transform .45s cubic-bezier(.2,.7,.3,1)' : 'none';
-    rotor.style.transform = 'rotate(' + rad + 'rad)';
-  }
-  function connect() {
-    var L = loadLog();
-    if (!L.dial) { L.dial = jstKey(new Date()); saveLog(L); }
-    lineEl.textContent = '● LINE CONNECTED';
-    statusEl.textContent = '回線がつながりました。';
-    secret.classList.remove('bl-hidden');
-    dateEl.textContent = '接続記録：' + jp(L.dial);
-    share.classList.remove('bl-hidden');
-    share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜ROTARY DIAL】創立の番号「11-30」をダイヤルし、回線がつながった。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#rotary-dial');
-    beep(660, 0.18, 'sine', 0.07);
-    setTimeout(function () { beep(880, 0.3, 'sine', 0.07); }, 160);
-  }
-  function evaluate() {
-    if (buf === TARGET) { connect(); return; }
-    statusEl.textContent = 'その番号は、まだ存在しない。';
-    beep(180, 0.2, 'square', 0.04);
-    buf = ''; paint();
-  }
-  function register(d) {
-    if (buf.length >= 4) buf = '';
-    buf += d; paint();
-    beep(1200, 0.05, 'square', 0.03);
-    if (buf.length === 4) setTimeout(evaluate, 350);
-    else statusEl.textContent = 'ダイヤル中…… ' + buf.length + ' / 4';
-  }
-  /* pointer dialing */
-  var drag = null;
-  function ptAngle(e) {
-    var r = svg.getBoundingClientRect();
-    var x = (e.clientX - r.left) / r.width * 220 - 110;
-    var y = (e.clientY - r.top) / r.height * 220 - 110;
-    return { a: Math.atan2(y, x), rad: Math.sqrt(x * x + y * y) };
-  }
-  function norm(d) { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d; }
-  svg.addEventListener('pointerdown', function (e) {
-    var p = ptAngle(e);
-    if (p.rad < 40 || p.rad > 108) return;
-    var best = null, bestD = 1e9;
-    svg.querySelectorAll('.rd-hole').forEach(function (h) {
-      var need = parseFloat(h.getAttribute('data-need'));
-      var base = 0.96 - need;
-      var dd = Math.abs(norm(p.a - base));
-      if (dd < bestD) { bestD = dd; best = { d: h.getAttribute('data-digit'), need: need }; }
-    });
-    if (!best || bestD > 0.45) return;
-    drag = { d: best.d, need: best.need, start: p.a, last: p.a, rot: 0, moved: false };
-    try { svg.setPointerCapture(e.pointerId); } catch (err) {}
-    e.preventDefault();
-  });
-  svg.addEventListener('pointermove', function (e) {
-    if (!drag) return;
-    var p = ptAngle(e);
-    drag.rot += norm(p.a - drag.last);
-    drag.last = p.a;
-    if (drag.rot < 0) drag.rot = 0;
-    if (drag.rot > drag.need + 0.15) drag.rot = drag.need + 0.15;
-    var rot = drag.rot;
-    if (rot > 0.06) drag.moved = true;
-    setRotor(rot, false);
-  });
-  function endDrag() {
-    if (!drag) return;
-    var dg = drag; drag = null;
-    if (!dg.moved) {
-      /* tap: auto-dial */
-      setRotor(dg.need, true);
-      setTimeout(function () { setRotor(0, true); register(dg.d); }, 480);
-      return;
-    }
-    setRotor(0, true);
-    if (dg.rot >= dg.need * 0.7) register(dg.d);
-  }
-  svg.addEventListener('pointerup', endDrag);
-  svg.addEventListener('pointercancel', function () { drag = null; setRotor(0, true); });
-  document.getElementById('rdReset').addEventListener('click', function () {
-    buf = ''; paint();
-    statusEl.textContent = '番号をダイヤルしてください。';
-  });
-  var L0 = loadLog();
-  if (L0.dial) {
-    lineEl.textContent = '● LINE CONNECTED';
-    secret.classList.remove('bl-hidden');
-    dateEl.textContent = '接続記録：' + jp(L0.dial);
-    share.classList.remove('bl-hidden');
-    share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜ROTARY DIAL】創立の番号「11-30」をダイヤルし、回線がつながった。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#rotary-dial');
-    statusEl.textContent = 'この回線は接続済みです。もう一度ダイヤルしてもよい。';
-  }
-  paint();
+'use strict';
+var svg = document.getElementById('rdSvg');
+if (!svg) return;
+var rotor = document.getElementById('rdRotor');
+var readEl = document.getElementById('rdRead');
+var statusEl = document.getElementById('rdStatus');
+var lineEl = document.getElementById('rdLineStatus');
+var secret = document.getElementById('rdSecret');
+var dateEl = document.getElementById('rdDate');
+var share = document.getElementById('rdShare');
+var phone = document.getElementById('rdPhone');
+var bigEl = document.getElementById('rdStateBig');
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {};} catch (e) { return {};}}
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L));} catch (e) {}}
+function jstKey(d) { var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000); function q(n) { return (n < 10? '0': '') + n;} return j.getFullYear() + '-' + q(j.getMonth() + 1) + '-' + q(j.getDate());}
+function jp(key) { if (!key) return ''; var s = key.split('-'); return (+s[0]) + '年' + (+s[1]) + '月' + (+s[2]) + '日';}
+var TARGET = '1130';
+var buf = '';
+var AC = null;
+var noiseBuf = null;
+var ringing = false;
+var ringTimer = null;
+var errTimer = null;
+function ac() {
+try {
+AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+if (AC.state === 'suspended' && AC.resume) AC.resume();
+return AC;
+} catch (e) { return null;}
+}
+function beep(f, t, type, g) {
+var ctx = ac(); if (!ctx) return;
+try {
+var o = ctx.createOscillator(), gn = ctx.createGain();
+o.type = type || 'sine'; o.frequency.value = f;
+gn.gain.setValueAtTime(g || 0.08, ctx.currentTime);
+gn.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + t);
+o.connect(gn); gn.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + t);
+} catch (e) {}
+}
+/* mechanical dial click — short filtered noise burst */
+function click() {
+var ctx = ac(); if (!ctx) return;
+try {
+if (!noiseBuf) {
+noiseBuf = ctx.createBuffer(1, Math.max(1, Math.floor(ctx.sampleRate * 0.03)), ctx.sampleRate);
+var d = noiseBuf.getChannelData(0);
+for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length);
+}
+var src = ctx.createBufferSource(); src.buffer = noiseBuf;
+var f = ctx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 2600; f.Q.value = 1.1;
+var g = ctx.createGain(); g.gain.value = 0.15;
+src.connect(f); f.connect(g); g.connect(ctx.destination);
+src.start();
+} catch (e) {}
+}
+/* pulse clicks on dial return — one pulse per unit of the digit (0 = 10) */
+function pulseClicks(n, durMs) {
+if (n <= 0) return;
+var step = Math.max(45, (durMs * 0.85) / n);
+for (var i = 0; i < n; i++) setTimeout(click, Math.round(i * step));
+}
+/* telephone bell — two detuned tones with a 24 Hz tremolo, like a ringing bell */
+function bellBurst(when, dur) {
+var ctx = ac(); if (!ctx) return;
+try {
+var t0 = ctx.currentTime + when;
+var t1 = t0 + dur;
+var g = ctx.createGain();
+var og = ctx.createGain(); og.gain.value = 0.05;
+var o1 = ctx.createOscillator(); o1.type = 'sine'; o1.frequency.value = 1180;
+var o2 = ctx.createOscillator(); o2.type = 'sine'; o2.frequency.value = 1560;
+var lfo = ctx.createOscillator(); lfo.type = 'sine'; lfo.frequency.value = 24;
+var lg = ctx.createGain(); lg.gain.value = 0.032;
+lfo.connect(lg); lg.connect(g.gain);
+g.gain.setValueAtTime(0.045, t0);
+g.gain.setValueAtTime(0.045, Math.max(t0, t1 - 0.08));
+g.gain.linearRampToValueAtTime(0.0001, t1);
+o1.connect(og); o2.connect(og); og.connect(g); g.connect(ctx.destination);
+o1.start(t0); o2.start(t0); lfo.start(t0);
+o1.stop(t1); o2.stop(t1); lfo.stop(t1);
+} catch (e) {}
+}
+function ringBell() { bellBurst(0, 0.72); bellBurst(1.05, 0.72);}
+function paint() {
+var s = '';
+for (var i = 0; i < 4; i++) s += (buf[i] || '_') + ' ';
+readEl.textContent = s.trim();
+}
+function setState(mode) {
+lineEl.classList.remove('st-busy'); lineEl.classList.remove('st-ok'); lineEl.classList.remove('st-err');
+if (bigEl) bigEl.className = 'rd-state';
+if (mode === 'dialing') {
+lineEl.textContent = '● DIALING'; lineEl.classList.add('st-busy');
+if (bigEl) { bigEl.textContent = 'ダイヤル中……'; bigEl.classList.add('busy');}
+} else if (mode === 'ringing') {
+lineEl.textContent = '● RINGING'; lineEl.classList.add('st-busy');
+if (bigEl) { bigEl.textContent = '呼び出し中……'; bigEl.classList.add('busy');}
+if (phone) phone.classList.add('offhook');
+} else if (mode === 'connected') {
+lineEl.textContent = '● LINE CONNECTED'; lineEl.classList.add('st-ok');
+if (bigEl) { bigEl.textContent = '回線がつながりました'; bigEl.classList.add('ok');}
+if (phone) phone.classList.add('offhook');
+} else if (mode === 'error') {
+lineEl.textContent = '● NO SUCH NUMBER'; lineEl.classList.add('st-err');
+if (bigEl) { bigEl.textContent = 'その番号は、まだ存在しない。'; bigEl.classList.add('err');}
+} else {
+lineEl.textContent = '● STANDBY';
+if (bigEl) bigEl.textContent = '待機中 ― STANDBY';
+if (phone) phone.classList.remove('offhook');
+}
+}
+function setRotor(rad, animate, durMs) {
+rotor.style.transition = animate? 'transform ' + (durMs || 450) + 'ms cubic-bezier(.2,.7,.3,1)': 'none';
+rotor.style.transform = 'rotate(' + rad + 'rad)';
+}
+function doConnect() {
+ringing = false; ringTimer = null;
+var L = loadLog();
+if (!L.dial) { L.dial = jstKey(new Date()); saveLog(L);}
+setState('connected');
+statusEl.textContent = '回線がつながりました。';
+secret.classList.remove('bl-hidden');
+dateEl.textContent = '接続記録：' + jp(L.dial);
+share.classList.remove('bl-hidden');
+share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('創立の番号「11-30」をダイヤルし、回線がつながった。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#rotary-dial');
+}
+function connect() {
+if (ringing) return;
+ringing = true;
+setState('ringing');
+statusEl.textContent = '呼び出し中……';
+ringBell();
+ringTimer = setTimeout(doConnect, 2000);
+}
+function evaluate() {
+if (buf === TARGET) { connect(); return;}
+statusEl.textContent = 'その番号は、まだ存在しない。';
+setState('error');
+beep(180, 0.2, 'square', 0.04);
+buf = ''; paint();
+if (errTimer) clearTimeout(errTimer);
+errTimer = setTimeout(function () { if (!ringing) setState(loadLog().dial? 'connected': 'standby');}, 2600);
+}
+function register(d) {
+if (ringing) return;
+if (errTimer) { clearTimeout(errTimer); errTimer = null;}
+if (buf.length >= 4) buf = '';
+buf += d; paint();
+beep(1200, 0.05, 'square', 0.03);
+if (buf.length === 4) setTimeout(evaluate, 350);
+else { statusEl.textContent = 'ダイヤル中…… ' + buf.length + ' / 4'; setState('dialing');}
+}
+/* pointer dialing */
+var drag = null;
+function ptAngle(e) {
+var r = svg.getBoundingClientRect();
+var x = (e.clientX - r.left) / r.width * 220 - 110;
+var y = (e.clientY - r.top) / r.height * 220 - 110;
+return { a: Math.atan2(y, x), rad: Math.sqrt(x * x + y * y)};
+}
+function norm(d) { while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; return d;}
+svg.addEventListener('pointerdown', function (e) {
+ac();
+var p = ptAngle(e);
+if (p.rad < 40 || p.rad > 108) return;
+var best = null, bestD = 1e9;
+svg.querySelectorAll('.rd-hole').forEach(function (h) {
+var need = parseFloat(h.getAttribute('data-need'));
+var base = 0.96 - need;
+var dd = Math.abs(norm(p.a - base));
+if (dd < bestD) { bestD = dd; best = { d: h.getAttribute('data-digit'), need: need};}
+});
+if (!best || bestD > 0.45) return;
+drag = { d: best.d, need: best.need, start: p.a, last: p.a, rot: 0, moved: false, lastClick: 0};
+try { svg.setPointerCapture(e.pointerId);} catch (err) {}
+e.preventDefault();
+});
+svg.addEventListener('pointermove', function (e) {
+if (!drag) return;
+var p = ptAngle(e);
+drag.rot += norm(p.a - drag.last);
+drag.last = p.a;
+if (drag.rot < 0) drag.rot = 0;
+if (drag.rot > drag.need + 0.15) drag.rot = drag.need + 0.15;
+var rot = drag.rot;
+if (rot > 0.06) drag.moved = true;
+if (rot - drag.lastClick >= 0.13) { drag.lastClick = rot; click();}
+setRotor(rot, false);
+});
+function endDrag() {
+if (!drag) return;
+var dg = drag; drag = null;
+var val = dg.d === '0'? 10: parseInt(dg.d, 10);
+if (!dg.moved) {
+/* tap: auto-dial */
+var durT = Math.round(300 + dg.need * 150);
+setRotor(dg.need, true, durT);
+setTimeout(function () { setRotor(0, true, durT); pulseClicks(val, durT); register(dg.d);}, durT + 40);
+return;
+}
+var dur = Math.round(280 + dg.rot * 170);
+setRotor(0, true, dur);
+if (dg.rot >= dg.need * 0.7) { pulseClicks(val, dur); register(dg.d);}
+}
+svg.addEventListener('pointerup', endDrag);
+svg.addEventListener('pointercancel', function () { drag = null; setRotor(0, true);});
+document.getElementById('rdReset').addEventListener('click', function () {
+if (ringTimer) { clearTimeout(ringTimer); ringTimer = null;}
+ringing = false;
+if (errTimer) { clearTimeout(errTimer); errTimer = null;}
+buf = ''; paint();
+statusEl.textContent = '番号をダイヤルしてください。';
+setState(loadLog().dial? 'connected': 'standby');
+});
+var L0 = loadLog();
+if (L0.dial) {
+lineEl.textContent = '● LINE CONNECTED';
+secret.classList.remove('bl-hidden');
+dateEl.textContent = '接続記録：' + jp(L0.dial);
+share.classList.remove('bl-hidden');
+share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('創立の番号「11-30」をダイヤルし、回線がつながった。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#rotary-dial');
+statusEl.textContent = 'この回線は接続済みです。もう一度ダイヤルしてもよい。';
+setState('connected');
+}
+paint();
 })();
 /* === /MO-ADD45 === */
 </script>
