@@ -636,7 +636,22 @@
 <div class="bl-ribbon">[ MORSE TRANSMITTER NOTICE ] この演出はブラウザー内で完結します。送信記録はこのブラウザー内にのみ保存され、外部へ送信・投稿されることはありません。</div>
 </div><div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="2" data-k="シ" aria-label="横断指令の印：発信機の印">✦</button></div>
 </section>
-
+<section class="section" id="signal-ringtone">
+<div class="sectionhead"><span class="num">SR /</span><h2>SIGNAL RINGTONE<small>回線の着信音｜言葉を持ち帰る</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">発信機は「打つ」装置、訓練所は「聴く」装置。着信音工房は「持ち帰る」装置だ。好きな言葉をカタカナで入れれば、和文モールス符号の着信音に変換される。試聴して、WAVファイルで持ち帰れ。音はこの端末の中で生まれ、どこへも送信されない。</p>
+<div class="bl-shell" id="srApp">
+<div class="bl-top"><strong>◈ SIGNAL RINGTONE / MO-SR</strong><span class="bl-status" id="srStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="bl-inputrow"><input id="srInput" type="text" maxlength="8" placeholder="カタカナで8文字まで（例：モシモシ）" autocomplete="off" aria-label="着信音にする言葉"><button type="button" id="srMake">符号に変換</button></div>
+<div class="sr-code" id="srCode" aria-live="polite">— — —</div>
+<p class="sr-meta" id="srMeta">言葉を入れると、ここに符号が現れる。</p>
+<div class="bl-controls sr-controls"><button type="button" id="srPlay" disabled>試聴する</button><button type="button" id="srDownload" disabled>WAVで持ち帰る</button></div>
+<p class="bl-feedback" id="srFeedback" role="status" aria-live="polite"></p>
+<div class="sr-record" id="srRecord">持ち帰り記録 — まだ着信音は作られていない。</div>
+</div>
+<div class="bl-ribbon">[ SIGNAL RINGTONE NOTICE ] この演出はブラウザー内で完結します。生成した音声が外部へ送信・投稿されることはありません。</div>
+</div>
+</section>
 
 
 <section class="section" id="black-line">
@@ -3937,6 +3952,17 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
 @media (max-width:640px){.st-choices{grid-template-columns:1fr}}
 /* === /MO-ADD31 CSS === */
 </style>
+<style>
+/* === MO-ADD50 2026-12-10 : SIGNAL RINGTONE (additions only) === */
+.sr-code{margin:18px 0 4px;border:1px dashed #846b3a;background:#060707;padding:14px 16px;font:15px 'Space Mono',monospace;letter-spacing:.14em;color:#f1d39c;min-height:24px;word-break:break-all}
+.sr-code .sr-char{color:#9e8b66;font-family:'Noto Serif JP',serif;margin-right:6px}
+.sr-meta{font:11px 'Space Mono',monospace;color:#9e8b66;letter-spacing:.12em;margin-top:8px}
+.sr-controls{margin-top:16px}
+.bl-controls button:disabled{opacity:.45;cursor:default}
+.sr-record{margin-top:16px;border:1px dashed #846b3a;color:#b6a788;font-size:12px;line-height:2;padding:12px 16px}
+/* === /MO-ADD50 CSS === */
+</style>
+
 
 
 <script>
@@ -4599,6 +4625,239 @@ body.mo-night .mo-lamp{box-shadow:0 0 16px 4px rgba(212,174,100,.9)}
   paint();
 })();
 /* === /MO-ADD45 === */
+</script>
+<script>
+/* === MO-ADD50 2026-12-10 : SIGNAL RINGTONE — turn a word into a wabun morse ringtone (WAV) (additions only) === */
+(function () {
+  'use strict';
+  var input = document.getElementById('srInput');
+  if (!input) return;
+  var makeBtn = document.getElementById('srMake');
+  var playBtn = document.getElementById('srPlay');
+  var dlBtn = document.getElementById('srDownload');
+  var codeEl = document.getElementById('srCode');
+  var metaEl = document.getElementById('srMeta');
+  var statusEl = document.getElementById('srStatus');
+  var fbEl = document.getElementById('srFeedback');
+  var recordEl = document.getElementById('srRecord');
+
+  /* Wabun morse — same table as MORSE TRANSMITTER / SIGNAL TRAINING, plus dakuten marks and the long-vowel sign */
+  var MORSE = {
+    'ア': '--.--', 'イ': '.-', 'ウ': '..-', 'エ': '-.---', 'オ': '.-...',
+    'カ': '.-..', 'キ': '-.-..', 'ク': '...-', 'ケ': '-.--', 'コ': '----',
+    'サ': '-.-.-', 'シ': '--.-.', 'ス': '---.-', 'セ': '.---.', 'ソ': '---.',
+    'タ': '-.', 'チ': '..-.', 'ツ': '.--.', 'テ': '.-.--', 'ト': '..-..',
+    'ナ': '.-.', 'ニ': '-.-.', 'ヌ': '....', 'ネ': '--.-', 'ノ': '..--',
+    'ハ': '-...', 'ヒ': '--..-', 'フ': '--..', 'ヘ': '.', 'ホ': '-..',
+    'マ': '-..-', 'ミ': '..-.-', 'ム': '-', 'メ': '-...-', 'モ': '-..-.',
+    'ヤ': '.--', 'ユ': '-..--', 'ヨ': '--', 'ラ': '...', 'リ': '--.',
+    'ル': '-.--.', 'レ': '---', 'ロ': '.-.-', 'ワ': '-.-', 'ヲ': '.---', 'ン': '.-.-.',
+    '゛': '..', '゜': '..--.', 'ー': '-.--'
+  };
+  var SMALL = { 'ァ': 'ア', 'ィ': 'イ', 'ゥ': 'ウ', 'ェ': 'エ', 'ォ': 'オ', 'ャ': 'ヤ', 'ュ': 'ユ', 'ョ': 'ヨ', 'ッ': 'ツ', 'ヮ': 'ワ' };
+  var VOICED = {
+    'ガ': 'カ゛', 'ギ': 'キ゛', 'グ': 'ク゛', 'ゲ': 'ケ゛', 'ゴ': 'コ゛',
+    'ザ': 'サ゛', 'ジ': 'シ゛', 'ズ': 'ス゛', 'ゼ': 'セ゛', 'ゾ': 'ソ゛',
+    'ダ': 'タ゛', 'ヂ': 'チ゛', 'ヅ': 'ツ゛', 'デ': 'テ゛', 'ド': 'ト゛',
+    'バ': 'ハ゛', 'ビ': 'ヒ゛', 'ブ': 'フ゛', 'ベ': 'ヘ゛', 'ボ': 'ホ゛',
+    'パ': 'ハ゜', 'ピ': 'ヒ゜', 'プ': 'フ゜', 'ペ': 'ヘ゜', 'ポ': 'ホ゜', 'ヴ': 'ウ゛'
+  };
+
+  function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+  function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+  function jstKey(d) {
+    var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000);
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    return j.getFullYear() + '-' + p(j.getMonth() + 1) + '-' + p(j.getDate());
+  }
+  function renderRecord() {
+    var L = loadLog();
+    recordEl.textContent = L.ringtone
+      ? '持ち帰り記録 — 「' + L.ringtone.word + '」の着信音（' + L.ringtone.date.replace(/-/g, '.') + '）'
+      : '持ち帰り記録 — まだ着信音は作られていない。';
+  }
+
+  /* normalize: hiragana -> katakana, small kana -> large, voiced kana -> base + dakuten mark */
+  function normalize(raw) {
+    var out = '', dropped = 0;
+    for (var i = 0; i < raw.length; i++) {
+      var c = raw.charAt(i);
+      if (c === ' ' || c === '　') { out += ' '; continue; }
+      var code = c.charCodeAt(0);
+      if (code >= 0x3041 && code <= 0x3093) c = String.fromCharCode(code + 0x60); /* hiragana -> katakana */
+      if (SMALL[c]) c = SMALL[c];
+      if (VOICED[c]) { out += VOICED[c]; continue; }
+      if (MORSE[c]) { out += c; continue; }
+      dropped++;
+    }
+    return { text: out.replace(/ +/g, ' ').replace(/^ +| +$/g, ''), dropped: dropped };
+  }
+
+  function codeDisplay(word) {
+    var parts = [];
+    var words = word.split(' ');
+    words.forEach(function (w, wi) {
+      for (var i = 0; i < w.length; i++) {
+        var ch = w.charAt(i);
+        var label = (ch === '゛') ? '゛（濁点）' : (ch === '゜') ? '゜（半濁点）' : ch;
+        parts.push('<span class="sr-char">' + label + '</span>' + MORSE[ch].replace(/-/g, '－').replace(/\./g, '・'));
+      }
+      if (wi < words.length - 1) parts.push('／');
+    });
+    return parts.join('　');
+  }
+
+  /* timing plan in ms — dot 1 unit, dash 3, element gap 1, char gap 3, word gap 7 */
+  var UNIT = 85;
+  function buildPlan(word) {
+    var t = 200; /* lead-in silence */
+    var events = [];
+    var words = word.split(' ');
+    words.forEach(function (w, wi) {
+      for (var i = 0; i < w.length; i++) {
+        var code = MORSE[w.charAt(i)];
+        if (!code) continue;
+        for (var j = 0; j < code.length; j++) {
+          var dur = (code.charAt(j) === '-' ? 3 : 1) * UNIT;
+          events.push({ start: t, dur: dur });
+          t += dur;
+          if (j < code.length - 1) t += UNIT;
+        }
+        if (i < w.length - 1) t += 3 * UNIT;
+      }
+      if (wi < words.length - 1) t += 7 * UNIT;
+    });
+    return { events: events, total: t + 450 }; /* tail silence */
+  }
+
+  var curWord = '', curBuf = null, rendering = false;
+  function renderBuffer(word) {
+    var plan = buildPlan(word);
+    var sr = 44100;
+    var len = Math.ceil(sr * plan.total / 1000);
+    var off = new OfflineAudioContext(1, len, sr);
+    var osc = off.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.value = 620;
+    var g = off.createGain();
+    g.gain.value = 0;
+    osc.connect(g); g.connect(off.destination);
+    plan.events.forEach(function (ev) {
+      var t0 = ev.start / 1000, t1 = (ev.start + ev.dur) / 1000;
+      g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(0.5, t0 + 0.006);
+      g.gain.setValueAtTime(0.5, Math.max(t0 + 0.006, t1 - 0.006));
+      g.gain.linearRampToValueAtTime(0, t1);
+    });
+    osc.start(0);
+    osc.stop(plan.total / 1000);
+    return off.startRendering();
+  }
+
+  function convert() {
+    var n = normalize(input.value || '');
+    curBuf = null;
+    playBtn.disabled = true;
+    dlBtn.disabled = true;
+    if (!n.text) {
+      curWord = '';
+      codeEl.textContent = '— — —';
+      metaEl.textContent = '言葉を入れると、ここに符号が現れる。';
+      statusEl.textContent = '● STANDBY';
+      fbEl.textContent = n.dropped ? 'その文字は符号にできない。カタカナで入れてほしい。' : '';
+      return;
+    }
+    curWord = n.text;
+    codeEl.innerHTML = codeDisplay(curWord);
+    var secs = (buildPlan(curWord).total / 1000).toFixed(1);
+    metaEl.textContent = '「' + curWord + '」 — 約 ' + secs + ' 秒の着信音' + (n.dropped ? '（符号にできない文字 ' + n.dropped + ' つを除いた）' : '');
+    statusEl.textContent = '● ENCODING';
+    fbEl.textContent = '';
+    rendering = true;
+    renderBuffer(curWord).then(function (buf) {
+      rendering = false;
+      if (curWord !== n.text) return;
+      curBuf = buf;
+      statusEl.textContent = '● RINGTONE READY';
+      playBtn.disabled = false;
+      dlBtn.disabled = false;
+    }).catch(function () {
+      rendering = false;
+      statusEl.textContent = '● STANDBY';
+      fbEl.textContent = '音の生成に失敗した。もう一度試してほしい。';
+    });
+  }
+  input.addEventListener('input', convert);
+  makeBtn.addEventListener('click', convert);
+
+  /* playback */
+  var actx = null, playing = false;
+  function ensureAudio() {
+    if (actx) { if (actx.state === 'suspended') actx.resume(); return actx; }
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      actx = new AC();
+      return actx;
+    } catch (e) { return null; }
+  }
+  playBtn.addEventListener('click', function () {
+    if (!curBuf || playing) return;
+    var ctx = ensureAudio();
+    if (!ctx) { fbEl.textContent = 'このブラウザーでは音を再生できない。'; return; }
+    var src = ctx.createBufferSource();
+    src.buffer = curBuf;
+    src.connect(ctx.destination);
+    playing = true;
+    playBtn.disabled = true;
+    statusEl.textContent = '● RINGING';
+    src.onended = function () {
+      playing = false;
+      playBtn.disabled = false;
+      statusEl.textContent = '● RINGTONE READY';
+    };
+    src.start();
+  });
+
+  /* WAV encoding */
+  function bufferToWav(buf) {
+    var ch = buf.getChannelData(0);
+    var sr = buf.sampleRate;
+    var bytes = 44 + ch.length * 2;
+    var ab = new ArrayBuffer(bytes);
+    var v = new DataView(ab);
+    function wstr(off, s) { for (var i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); }
+    wstr(0, 'RIFF'); v.setUint32(4, bytes - 8, true); wstr(8, 'WAVE');
+    wstr(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    wstr(36, 'data'); v.setUint32(40, ch.length * 2, true);
+    for (var i = 0; i < ch.length; i++) {
+      var s = Math.max(-1, Math.min(1, ch[i]));
+      v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+    }
+    return new Blob([ab], { type: 'audio/wav' });
+  }
+  dlBtn.addEventListener('click', function () {
+    if (!curBuf || !curWord) return;
+    var blob = bufferToWav(curBuf);
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'moshimation-ringtone-' + curWord.replace(/ /g, '') + '.wav';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    var L = loadLog();
+    L.ringtone = { word: curWord, date: jstKey(new Date()) };
+    saveLog(L);
+    renderRecord();
+    fbEl.textContent = '「' + curWord + '」の着信音を持ち帰った。端末の着信音に設定して使ってほしい。';
+  });
+
+  renderRecord();
+})();
+/* === /MO-ADD50 === */
 </script>
 
 </body></html>
