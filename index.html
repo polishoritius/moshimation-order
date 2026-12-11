@@ -954,6 +954,42 @@
 <p class="mo32-lock bl-hidden"></p>
 </article>
 </section>
+<section class="section" id="line-1130">
+<div class="sectionhead"><span class="num">11:30 /</span><h2>THE 11:30 LINE<small>11時30分の回線｜毎日11分だけ開く受信儀式</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">創立日11月30日、周波数11.30 MHz。その数字を、時刻にも刻む。この回線は毎日11:30から11分間だけ開く。その時刻に居合わせ、「受信する」を押した者だけが、その日の一行を受け取る。来られなかった日の一行は、翌日に「遅れて届く回線」として読める。</p>
+<style>
+.ln-sealed{text-align:center;padding:26px 10px;color:#c5bba7;font-size:14px;letter-spacing:.08em;line-height:2}
+.ln-state{text-align:center;color:#e8d9a0;font-size:14px;letter-spacing:.1em;line-height:2}
+.ln-count{text-align:center;font:20px 'Space Mono',monospace;color:#c9a227;letter-spacing:.25em;margin:6px 0 2px}
+.ln-line{white-space:pre-line;border:1px solid #c9a227;background:#100e0a;padding:18px 20px;margin-top:16px;color:#f1d39c;font-size:16px;line-height:2.1;text-align:center}
+.ln-line .ln-date{display:block;margin-top:10px;font:11px 'Space Mono',monospace;color:#9e8b66;letter-spacing:.12em}
+.ln-archive{margin-top:16px;border:1px dashed #846b3a;color:#b6a788;font-size:13px;line-height:2;padding:12px 16px}
+.ln-archive .ln-awhen{font:11px 'Space Mono',monospace;color:#9e8b66;letter-spacing:.1em}
+.ln-record{margin-top:16px;border:1px dashed #846b3a;color:#b6a788;font-size:12px;line-height:2;padding:12px 16px;text-align:center}
+.ln-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px}
+.ln-open{box-shadow:0 0 0 1px #c9a227,0 0 26px rgba(201,162,39,.45)}
+.ln-yearend{box-shadow:0 0 0 1px #e8d9a0,0 0 34px rgba(232,217,160,.5)}
+.ln-monthly{text-align:center;margin-top:14px;font-size:13px}
+</style>
+<div class="bl-shell" id="lnApp">
+<div class="bl-top"><strong>◈ THE 11:30 LINE / MO-1130</strong><span class="bl-status" id="lnStatus">● SEALED</span></div>
+<div class="bl-body">
+<div id="lnSealed" class="ln-sealed">―― 年末の11:30は、2026年12月20日11:30に開局する。<br>それまで、この回線は時刻の向こうで眠っている。 ――</div>
+<div id="lnMain" class="bl-hidden">
+<p class="ln-state" id="lnState">回線の状態を確認中</p>
+<p class="ln-count" id="lnCount"></p>
+<div class="bl-controls" style="text-align:center"><button type="button" id="lnReceive">受信する</button></div>
+<div class="ln-line bl-hidden" id="lnLine" role="status" aria-live="polite"><span id="lnLineText"></span><span class="ln-date" id="lnLineDate"></span></div>
+<div class="bl-controls"><a class="btn bl-share bl-hidden" id="lnShare" href="#" target="_blank" rel="noopener">受信した一行をXで知らせる</a></div>
+<p class="ln-monthly bl-hidden" id="lnMonthly">本日は月例通信 第2号「年末通信」の日でもある。<a href="#monthly-transmission">月例通信へ ― MONTHLY TRANSMISSION</a></p>
+<div class="ln-archive" id="lnArchive">前日の回線 — 読み込み中</div>
+<div class="ln-record" id="lnRecord">受信記録 — 読み込み中</div>
+<p class="ln-note">※開局の判定はこの端末の時計（日本時間）に基づく創作上の儀式であり、厳密な認証ではありません。受信記録はこのブラウザー内のみに保存され、通知の仕組みはありません。</p>
+</div>
+</div>
+<div class="bl-ribbon">[ THE 11:30 LINE NOTICE ] この演出はブラウザー内で完結します。受信記録はこのブラウザー内にのみ保存され、外部へ送信・投稿されることはありません。</div>
+</div>
+</section>
 <section class="section" id="grand-tour">
 <div class="sectionhead"><span class="num">GT /</span><h2>GRAND TOUR<small>横断指令｜五つの印</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">本サイトの五つの場所に、小さな印が隠されている。すべて見つけて集めよ。集まった断片は、結社の認証語を形作る。制覇は MY SIGNAL LOG に記録される。</p>
@@ -5147,6 +5183,220 @@ input.addEventListener('keydown', function (e) { if (e.key === 'Enter') send();}
 renderRecord();
 })();
 /* === /MO-ADD52 === */
+</script>
+
+<script>
+/* === MO-ADD53 2026-12-11: THE 11:30 LINE — a line that opens for 11 minutes at 11:30 JST (additions only) === */
+(function () {
+'use strict';
+var app = document.getElementById('lnApp');
+if (!app) return;
+var statusEl = document.getElementById('lnStatus');
+var sealedEl = document.getElementById('lnSealed');
+var mainEl = document.getElementById('lnMain');
+var stateEl = document.getElementById('lnState');
+var countEl = document.getElementById('lnCount');
+var receiveBtn = document.getElementById('lnReceive');
+var lineEl = document.getElementById('lnLine');
+var lineTextEl = document.getElementById('lnLineText');
+var lineDateEl = document.getElementById('lnLineDate');
+var shareEl = document.getElementById('lnShare');
+var monthlyEl = document.getElementById('lnMonthly');
+var archiveEl = document.getElementById('lnArchive');
+var recordEl = document.getElementById('lnRecord');
+
+var OPEN_DATE = '2026-12-20';
+var FIRST_VOICE = 'もしもし、聞こえていますか。\n我々は、応答のない世界にも呼びかける。\n声が届かなくても、呼びかける自由は誰にも奪えない。\n今日、MOSHIMATION ORDERは始まる。\n応答は義務ではない。だが、呼びかけは、ここから始まる。\n— Police Horitius、始声者';
+var NEW_YEAR_LINE = '新しい年の最初の11:30。回線は今年も開いている。もしもし、聞こえていますか。';
+/* daily lines — static rotation, chosen deterministically by date */
+var LINES = [
+'呼びかけよ。声を届けることから、世界は動き始める。',
+'沈黙を裁くな。応答する自由と、応答しない自由を尊重する。',
+'声を奪うな。異なる声にも、耳を傾ける。',
+'疑うことを恐れるな。教義も始声者も、絶対ではない。',
+'最後は笑え。深刻な世界だからこそ、ユーモアを忘れない。',
+'もしもし。その一言が、回線の始まりである。',
+'応答は義務ではない。だが、呼びかけは、ここから始まる。',
+'声が届かなくても、呼びかける自由は誰にも奪えない。',
+'今日の11:30に居合わせた者へ。その居合わせ自体が、受信である。',
+'回線は細い。だが、細いからこそ、声はまっすぐ届く。',
+'沈黙の向こうにも、誰かがいるかもしれない。その可能性に呼びかけよ。',
+'聞こえていますか、と問うことは、相手の存在を認めることである。',
+'返事のない日も、回線は開いていた。それで十分な日もある。',
+'声は小さい。だが、小さい声ほど、近くで聞く者がいる。',
+'認証語は一つ。「もしもし」。呼びかけも、応答も。',
+'今日も11分だけ、世界は少しだけ近くなる。',
+'受話器の向こうの沈黙を、急かすな。沈黙にも、言葉がある。',
+'呼びかける側と、応える側。今日はどちらでもいい。',
+'周波数11.30。合わせるのはダイヤルではなく、時刻である。',
+'声を出す勇気は、声の大きさではない。最初の一言である。',
+'届かなかった声は、消えたのではない。遅れて届く回線もある。',
+'今日の受信者に告げる。貴殿の居合わせを、回線は記録した。',
+'もしもし、と今日も言う。昨日と同じ言葉が、今日の意味を持つ。',
+'応答のない世界にも呼びかける。それがこの結社の、たった一つの仕事である。',
+'耳を澄ませ。ノイズの向こうに、誰かの「もしもし」がある。',
+'回線が閉じるまで、あと少し。その少しの間に、声は届く。',
+'言葉は短くていい。一行で、人はつながる。',
+'今日の11:30は、二度と来ない。だからこそ、居合わせる意味がある。',
+'声を届ける者は、届いたかどうかを知らなくてもいい。届け続けることが答えである。',
+'明日の11:30にも、回線は開く。約束は、それだけでいい。'
+];
+/* year-end special lines, Dec 20-31 2026 */
+var YEAREND = [
+'年末の11:30が開局した。今年の声を、ここから振り返る。',
+'一年の呼びかけを数える日。届いた声も、届かなかった声も、回線は覚えている。',
+'冬の昼、11:30。寒さの中でも、声の温度は下がらない。',
+'今年、誰かに「もしもし」と言えたか。その回数だけ、世界は近づいた。',
+'沈黙の多かった一年にも、回線は開いていた。それを忘れるな。',
+'年末の回線は、一年分のノイズを静かに流す。耳を澄ませ。',
+'応答のなかった日々も、呼びかけた事実は消えない。',
+'今年最後の週。声を届ける相手を、一人思い浮かべてほしい。',
+'回線越しに、一年の挨拶を。聞こえていますか。今年も、ありがとう。',
+'明日は月例通信「年末通信」の日。始声者の声が、一年を締める。',
+'本日は月例通信「年末通信」の日。始声者の声と、この一行が重なる。',
+'今年最後の11:30。応答は義務ではない。だが、来年も呼びかけは続く。'
+];
+
+function p2(n) { return (n < 10 ? '0' : '') + n; }
+function jstParts(d) {
+var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000);
+return { y: j.getFullYear(), mo: j.getMonth() + 1, da: j.getDate(), h: j.getHours(), mi: j.getMinutes(), s: j.getSeconds(),
+key: j.getFullYear() + '-' + p2(j.getMonth() + 1) + '-' + p2(j.getDate()) };
+}
+function jp(key) { if (!key) return ''; var s = key.split('-'); return (+s[0]) + '年' + (+s[1]) + '月' + (+s[2]) + '日'; }
+function dayNum(key) { var s = key.split('-'); return Math.floor(Date.UTC(+s[0], +s[1] - 1, +s[2]) / 86400000); }
+function keyOfDayNum(n) { var d = new Date(n * 86400000); return d.getUTCFullYear() + '-' + p2(d.getUTCMonth() + 1) + '-' + p2(d.getUTCDate()); }
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+
+/* the line for a given JST date key */
+function lineFor(key) {
+var s = key.split('-'); var mo = +s[1], da = +s[2];
+if (mo === 11 && da === 30) return { special: 'founding', text: FIRST_VOICE };
+if (mo === 1 && da === 1) return { special: 'newyear', text: NEW_YEAR_LINE };
+if (key >= '2026-12-20' && key <= '2026-12-31') return { special: 'yearend', text: YEAREND[da - 20] };
+return { special: '', text: LINES[((dayNum(key) % 30) + 30) % 30] };
+}
+/* state at a JST parts object: sealed / founding (all-day) / open (11:30-11:41) / closed */
+function stateAt(p) {
+if (p.key < OPEN_DATE) return 'sealed';
+if (p.mo === 11 && p.da === 30) return 'founding';
+var mins = p.h * 60 + p.mi;
+return (mins >= 690 && mins < 701) ? 'open' : 'closed';
+}
+function secondsToNextOpen(p) {
+var nowSec = p.h * 3600 + p.mi * 60 + p.s;
+var openSec = 690 * 60;
+return nowSec < openSec ? openSec - nowSec : 86400 + openSec - nowSec;
+}
+function fmtCount(sec) {
+var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+return p2(h) + ':' + p2(m) + ':' + p2(s);
+}
+/* consecutive reception days ending today (or yesterday if today not yet received) */
+function streakOf(days, todayKey) {
+if (!days || !days.length) return 0;
+var set = {}; days.forEach(function (k) { set[k] = true; });
+var n = dayNum(todayKey);
+if (!set[keyOfDayNum(n)]) n -= 1;
+var c = 0;
+while (set[keyOfDayNum(n)]) { c += 1; n -= 1; }
+return c;
+}
+
+function getRec() {
+var L = loadLog();
+return L.line1130 && L.line1130.days ? L.line1130 : { first: '', days: [] };
+}
+function renderRecord(todayKey) {
+var rec = getRec();
+if (!rec.days.length) { recordEl.textContent = '受信記録 — まだ受信はない。11:30に居合わせて、最初の受信者になってほしい。'; return; }
+recordEl.textContent = '受信記録 — 連続受信 ' + streakOf(rec.days, todayKey) + ' 日 ／ 累計 ' + rec.days.length + ' 日（初回 ' + jp(rec.first) + '）';
+}
+function renderArchive(todayKey) {
+var yKey = keyOfDayNum(dayNum(todayKey) - 1);
+archiveEl.textContent = '';
+var head = document.createElement('span'); head.className = 'ln-awhen';
+if (yKey < OPEN_DATE) {
+head.textContent = '前日の回線 ― ';
+archiveEl.appendChild(head);
+archiveEl.appendChild(document.createTextNode('回線はまだ開局していなかった。'));
+return;
+}
+var lf = lineFor(yKey);
+head.textContent = '遅れて届く回線 ― ' + jp(yKey) + ' の一行：';
+archiveEl.appendChild(head);
+var body = document.createElement('div');
+body.style.whiteSpace = 'pre-line';
+body.textContent = lf.text;
+archiveEl.appendChild(body);
+}
+function showLine(key) {
+var lf = lineFor(key);
+lineTextEl.textContent = lf.text;
+lineDateEl.textContent = jp(key) + ' 11:30 ― THE 11:30 LINE / MO-1130' + (lf.special === 'founding' ? '（創立記念日・第一声）' : lf.special === 'yearend' ? '（年末特別版）' : lf.special === 'newyear' ? '（新年の一行）' : '');
+lineEl.classList.remove('bl-hidden');
+var shareText = lf.special === 'founding' ? 'もしもし、聞こえていますか。' : lf.text;
+shareEl.href = 'https://x.com/intent/post?text=' + encodeURIComponent('11時30分の回線で受信——「' + shareText + '」\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#line-1130');
+shareEl.classList.remove('bl-hidden');
+}
+function receive() {
+var p = jstParts(new Date());
+var st = stateAt(p);
+if (st !== 'open' && st !== 'founding') return;
+var L = loadLog();
+var rec = L.line1130 && L.line1130.days ? L.line1130 : { first: p.key, days: [] };
+if (rec.days.indexOf(p.key) < 0) { rec.days.push(p.key); rec.days.sort(); }
+if (!rec.first) rec.first = rec.days[0];
+L.line1130 = rec;
+saveLog(L);
+showLine(p.key);
+renderRecord(p.key);
+tick();
+}
+function tick() {
+var p = jstParts(new Date());
+var st = stateAt(p);
+if (st === 'sealed') return;
+sealedEl.classList.add('bl-hidden');
+mainEl.classList.remove('bl-hidden');
+var yearend = p.key >= '2026-12-20' && p.key <= '2026-12-31';
+app.classList.toggle('ln-yearend', yearend);
+app.classList.toggle('ln-open', st === 'open' || st === 'founding');
+monthlyEl.classList.toggle('bl-hidden', p.key !== '2026-12-30');
+var rec = getRec();
+var receivedToday = rec.days.indexOf(p.key) >= 0;
+if (st === 'founding') {
+statusEl.textContent = '● FOUNDING DAY';
+stateEl.textContent = '本日は創立記念日。回線は終日開局し、第一声の全文が読める。';
+countEl.textContent = 'ALL DAY / 11.30';
+receiveBtn.disabled = false;
+receiveBtn.textContent = receivedToday ? '受信済み ― もう一度読む' : '受信する';
+} else if (st === 'open') {
+statusEl.textContent = '● ON AIR';
+stateEl.textContent = (yearend ? '年末の11:30、開局中。' : '回線は開局中。') + '11:41に閉じる。その前に受信してほしい。';
+countEl.textContent = 'CLOSES IN ' + fmtCount(701 * 60 - (p.h * 3600 + p.mi * 60 + p.s));
+receiveBtn.disabled = false;
+receiveBtn.textContent = receivedToday ? '受信済み ― もう一度読む' : '受信する';
+} else {
+statusEl.textContent = '● STANDBY';
+stateEl.textContent = '回線は閉じている。次回開局は' + (p.h * 60 + p.mi < 690 ? '本日' : '明日') + '11:30。';
+countEl.textContent = 'NEXT OPEN IN ' + fmtCount(secondsToNextOpen(p));
+receiveBtn.disabled = true;
+receiveBtn.textContent = '受信する（11:30に開く）';
+}
+if (receivedToday) showLine(p.key);
+renderArchive(p.key);
+renderRecord(p.key);
+}
+
+receiveBtn.addEventListener('click', receive);
+tick();
+setInterval(tick, 1000);
+/* exposed for verification */
+window.__ln1130 = { lineFor: lineFor, stateAt: stateAt, streakOf: streakOf, secondsToNextOpen: secondsToNextOpen, jstParts: jstParts };
+})();
+/* === /MO-ADD53 === */
 </script>
 
 </body></html>
