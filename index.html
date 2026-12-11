@@ -637,6 +637,40 @@
 </div>
 </section>
 
+<section class="section" id="answering-machine">
+<div class="sectionhead"><span class="num">AM /</span><h2>ANSWERING MACHINE<small>留守番電話｜不在の回線に、伝言を</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">ダイヤルは「かける」装置。だが、かけた先が不在のとき、回線はどうなるか。始声者は12月30日の月例通信第2号「年末通信」の準備のため不在となり、その間の受付はこの留守番電話が担う。自分の言葉で話しかければ、応答の一行が返る。</p>
+<style>
+.am-sealed{text-align:center;padding:26px 10px;color:#c5bba7;font-size:14px;letter-spacing:.08em;line-height:2}
+.am-greeting{border:1px solid #57471f;background:#0d0b09;padding:14px 16px;color:#e8d9a0;font-size:14px;line-height:1.9;margin-top:6px}
+.am-reply{border:1px solid #c9a227;background:#100e0a;padding:16px 18px;margin-top:16px;color:#f1d39c;font-size:15px;line-height:2}
+.am-reply .am-beep{font:11px 'Space Mono',monospace;color:#9e8b66;letter-spacing:.2em;display:block;margin-bottom:6px}
+.am-reply .am-date{display:block;margin-top:8px;font:11px 'Space Mono',monospace;color:#9e8b66;letter-spacing:.12em}
+.am-record{margin-top:16px;border:1px dashed #846b3a;color:#b6a788;font-size:12px;line-height:2;padding:12px 16px}
+.am-record .am-item{border-top:1px dashed #463a24;padding:8px 0}
+.am-record .am-item:first-of-type{border-top:none}
+.am-record .am-when{font:11px 'Space Mono',monospace;color:#9e8b66;letter-spacing:.1em}
+.am-record .am-msg{color:#e8d9a0}
+.am-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px}
+</style>
+<div class="bl-shell" id="amApp">
+<div class="bl-top"><strong>◈ ANSWERING MACHINE / MO-AM</strong><span class="bl-status" id="amStatus">● SEALED</span></div>
+<div class="bl-body">
+<div id="amSealed" class="am-sealed">―― 年末の留守電は2026年12月20日に開く。<br>始声者は12月30日の月例通信第2号「年末通信」の準備のため不在。<br>それまで、回線は沈黙している。 ――</div>
+<div id="amMain" class="bl-hidden">
+<p class="am-greeting">こちらはMOSHIMATION ORDER、始声者の留守番電話です。ただいま不在のため、伝言を承ります。発信音のあとに、短くどうぞ。</p>
+<div class="bl-inputrow"><input id="amInput" type="text" maxlength="100" placeholder="伝言をどうぞ（100字まで）" autocomplete="off" aria-label="留守番電話への伝言"><button type="button" id="amSend">伝言を吹き込む</button></div>
+<div class="am-reply bl-hidden" id="amReply" role="status" aria-live="polite"><span class="am-beep">ピー ― 応答</span><span id="amReplyText"></span><span class="am-date" id="amReplyDate"></span></div>
+<div class="bl-controls"><a class="btn bl-share bl-hidden" id="amShare" href="#" target="_blank" rel="noopener">応答をXで知らせる</a></div>
+<p class="bl-feedback" id="amFeedback" role="status" aria-live="polite"></p>
+<div class="am-record" id="amRecord">留守電記録 — 読み込み中</div>
+<p class="am-note">※応答はキーワード照合で選ばれる固定文であり、本物の会話ではありません。伝言はサーバーへ送信されず、始声者本人には届きません（創作上の演出です）。記録はこのブラウザー内のみに保存されます。</p>
+</div>
+</div>
+<div class="bl-ribbon">[ ANSWERING MACHINE NOTICE ] この演出はブラウザー内で完結します。伝言と応答の記録はこのブラウザー内にのみ保存され、外部へ送信・投稿されることはありません。</div>
+</div>
+</section>
+
 <section class="section" id="morse-transmitter">
 <div class="sectionhead"><span class="num">MT /</span><h2>MORSE TRANSMITTER<small>モールス発信機｜手動送信端末</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">認証語「モシモシ」を、和文モールスの電鍵で打つ送信端末。符号は下の表のとおり。短く押せば短点（・）、長く押せば長点（－）。一文字分の符号を打ち終えると、少しの沈黙で自動的に判定される。正しく届けば、始声者から応答がある。</p>
@@ -4984,6 +5018,135 @@ paint();
   renderRecord();
 })();
 /* === /MO-ADD50 === */
+</script>
+
+<script>
+/* === MO-ADD52 2026-12-11: ANSWERING MACHINE — leave a message, receive a fixed reply line (additions only) === */
+(function () {
+'use strict';
+var app = document.getElementById('amApp');
+if (!app) return;
+var statusEl = document.getElementById('amStatus');
+var sealedEl = document.getElementById('amSealed');
+var mainEl = document.getElementById('amMain');
+var input = document.getElementById('amInput');
+var sendBtn = document.getElementById('amSend');
+var replyEl = document.getElementById('amReply');
+var replyTextEl = document.getElementById('amReplyText');
+var replyDateEl = document.getElementById('amReplyDate');
+var shareEl = document.getElementById('amShare');
+var fbEl = document.getElementById('amFeedback');
+var recordEl = document.getElementById('amRecord');
+
+function jstKey(d) {
+var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000);
+function p(n) { return (n < 10? '0': '') + n;}
+return j.getFullYear() + '-' + p(j.getMonth() + 1) + '-' + p(j.getDate());
+}
+function jp(key) { if (!key) return ''; var s = key.split('-'); return (+s[0]) + '年' + (+s[1]) + '月' + (+s[2]) + '日';}
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {};} catch (e) { return {};}}
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L));} catch (e) {}}
+
+/* fixed reply lines chosen by keyword matching — not a real conversation */
+var RULES = [
+{ keys: ['もしもし', 'モシモシ'], reply: 'もしもし、聞こえていますか。応答のない世界にも呼びかける。その声、確かに届いた。'},
+{ keys: ['聞こえ'], reply: '聞こえている。回線の向こうで、声は確かに届いている。'},
+{ keys: ['呼びかけ'], reply: '呼びかけよ。声を届けることから、世界は動き始める。'},
+{ keys: ['沈黙'], reply: '沈黙を裁くな。応答する自由と、応答しない自由を尊重する。'},
+{ keys: ['奪う', '奪わ'], reply: '声を奪うな。異なる声にも、耳を傾ける。'},
+{ keys: ['疑う', '疑い'], reply: '疑うことを恐れるな。教義も始声者も、絶対ではない。'},
+{ keys: ['笑'], reply: '最後は笑え。深刻な世界だからこそ、ユーモアを忘れない。'},
+{ keys: ['寒い', '暑い', '雨', '雪', '天気'], reply: 'そちらの空模様は、回線越しにも伝わる。どうか暖かくして、声を絶やさないでほしい。'},
+{ keys: ['疲れ', 'つらい', 'しんどい', '眠い'], reply: 'その声の重さは、受け取った。今夜は受話器を置いて、ゆっくり休んでほしい。'},
+{ keys: ['ありがとう', '感謝'], reply: '礼には及ばない。呼びかけてくれたこと自体が、この回線の力になる。'},
+{ keys: ['年末', '今年', '来年'], reply: '年末の回線は、一年の声を集めて鳴る。12月30日の月例通信で、また会おう。'}
+];
+var DEFAULT_REPLY = '応答は義務ではない。だが、呼びかけは、ここから始まる。';
+function pickReply(msg) {
+for (var i = 0; i < RULES.length; i++) {
+for (var j = 0; j < RULES[i].keys.length; j++) {
+if (msg.indexOf(RULES[i].keys[j])!== -1) return RULES[i].reply;
+}
+}
+return DEFAULT_REPLY;
+}
+
+/* short answering-machine beep — optional, experience works without sound */
+var actx = null;
+function beep() {
+try {
+var AC = window.AudioContext || window.webkitAudioContext;
+if (!AC) return;
+actx = actx || new AC();
+if (actx.state === 'suspended' && actx.resume) actx.resume();
+var o = actx.createOscillator(), g = actx.createGain();
+o.type = 'sine'; o.frequency.value = 1000;
+g.gain.setValueAtTime(0, actx.currentTime);
+g.gain.linearRampToValueAtTime(0.12, actx.currentTime + 0.02);
+g.gain.setValueAtTime(0.12, actx.currentTime + 0.32);
+g.gain.linearRampToValueAtTime(0, actx.currentTime + 0.4);
+o.connect(g); g.connect(actx.destination);
+o.start(); o.stop(actx.currentTime + 0.45);
+} catch (e) {}
+}
+
+function renderRecord() {
+var L = loadLog();
+var am = L.answering;
+recordEl.textContent = '';
+var head = document.createElement('div');
+if (!am ||!am.items ||!am.items.length) {
+head.textContent = '留守電記録 — まだ伝言はない。';
+recordEl.appendChild(head);
+return;
+}
+head.textContent = '留守電記録 — 伝言 ' + am.count + ' 件（初回 ' + jp(am.first) + '）';
+recordEl.appendChild(head);
+am.items.slice().reverse().forEach(function (it) {
+var d = document.createElement('div'); d.className = 'am-item';
+var w = document.createElement('span'); w.className = 'am-when'; w.textContent = jp(it.date) + ' ― ';
+var m = document.createElement('span'); m.className = 'am-msg'; m.textContent = '「' + it.msg + '」';
+var r = document.createElement('div'); r.textContent = '応答：' + it.reply;
+d.appendChild(w); d.appendChild(m); d.appendChild(r);
+recordEl.appendChild(d);
+});
+}
+
+function send() {
+var msg = (input.value || '').replace(/^\s+|\s+$/g, '');
+if (!msg) { fbEl.textContent = '伝言が空だ。短くてもいい、声を残してほしい。'; return;}
+if (msg.length > 100) msg = msg.slice(0, 100);
+var reply = pickReply(msg);
+var today = jstKey(new Date());
+beep();
+replyTextEl.textContent = reply;
+replyDateEl.textContent = jp(today) + ' ― ANSWERING MACHINE / MO-AM';
+replyEl.classList.remove('bl-hidden');
+shareEl.href = 'https://x.com/intent/post?text=' + encodeURIComponent('伝言への応答——「' + reply + '」\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#answering-machine');
+shareEl.classList.remove('bl-hidden');
+fbEl.textContent = '伝言を受け付けた。記録はこのブラウザー内に残る。';
+input.value = '';
+var L = loadLog();
+var am = L.answering || { first: today, count: 0, items: []};
+am.count += 1;
+am.items.push({ date: today, msg: msg, reply: reply});
+if (am.items.length > 20) am.items = am.items.slice(am.items.length - 20);
+L.answering = am;
+saveLog(L);
+renderRecord();
+}
+
+/* sealed until Dec 20, 2026 (JST) — same pattern as YEAR-END SIGNAL REPORT */
+var today = jstKey(new Date());
+if (today < '2026-12-20') return;
+sealedEl.classList.add('bl-hidden');
+mainEl.classList.remove('bl-hidden');
+statusEl.textContent = '● ANSWERING';
+sendBtn.addEventListener('click', send);
+input.addEventListener('keydown', function (e) { if (e.key === 'Enter') send();});
+renderRecord();
+})();
+/* === /MO-ADD52 === */
 </script>
 
 </body></html>
