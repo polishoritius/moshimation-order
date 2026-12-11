@@ -535,6 +535,12 @@
   row('SIGNAL LAMP 信号灯', L.lamp ? '全信号受信' : '未完了');
   row('検定 ORDER EXAMINATION', L.exam ? (L.exam.score + ' / 5 ― 称号「' + L.exam.title + '」') : '未受験');
   row('創立回線 ROTARY DIAL', L.dial ? '接続済み（' + jp(L.dial) + '）' : '未接続');
+  /* MO-ADD54 2026-12-11: rows for SIGNAL RINGTONE / ANSWERING MACHINE / THE 11:30 LINE (display only; year-end scoring unchanged) */
+  row('回線の着信音 SIGNAL RINGTONE', L.ringtone && L.ringtone.date ? '持ち帰り済み（' + jp(L.ringtone.date) + '）' : '未作成');
+  var am = L.answering;
+  row('留守番電話 ANSWERING MACHINE', am && am.count ? '伝言 ' + am.count + ' 件（初回 ' + jp(am.first) + '）' : 'まだ伝言なし');
+  var ln = (L.line1130 && L.line1130.days) ? L.line1130.days.slice().sort() : [];
+  row('11時30分の回線 THE 11:30 LINE', ln.length ? '受信 ' + ln.length + ' 日分（最新 ' + jp(ln[ln.length - 1]) + '）' : '未受信');
 })();
 /* === /MO-ADD40 === */
 </script>
