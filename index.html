@@ -1007,6 +1007,50 @@
 <div class="bl-ribbon">[ GRAND TOUR NOTICE ] この演出はブラウザー内で完結します。回収記録はこのブラウザー内にのみ保存されます。</div>
 </div>
 </section>
+<section class="section" id="relay-line">
+<div class="sectionhead"><span class="num">RL /</span><h2>RELAY LINE<small>中継回線｜言葉を、次の誰かへ</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">GRAND TOURがサイト内を一人で巡る横断なら、こちらはサイトの外の人と人を横断する中継である。短い一行（30字まで）を書くと、その言葉を埋め込んだ専用リンクが生まれる。リンクを受け取った次の人は、前の言葉を読んで自分の一行を継ぎ足し、新しいリンクを次へ渡す。11人目——始声者と構成員10名の数——で回線は完成し、11行の「中継通信文」となる。言葉はサーバーを通らず、リンクの中を旅する。</p>
+<style>
+.rl-lines{border:1px solid #57471f;background:#0d0b09;padding:16px 18px;margin-top:6px}
+.rl-lines .rl-head{font:11px 'Space Mono',monospace;color:#9e8b66;letter-spacing:.18em;display:block;margin-bottom:10px}
+.rl-line{display:flex;gap:14px;padding:7px 0;border-top:1px dashed #463a24;color:#f1d39c;font-size:15px;line-height:1.9}
+.rl-line:first-of-type{border-top:none}
+.rl-line .rl-no{font:11px 'Space Mono',monospace;color:#9e8b66;letter-spacing:.1em;padding-top:6px;white-space:nowrap}
+.rl-empty{color:#b6a788;font-size:14px;line-height:2}
+.rl-complete{border:1px solid #c9a227;background:#100e0a;padding:18px 20px;margin-top:16px}
+.rl-complete .rl-fv{color:#e8d9a0;font-size:14px;line-height:2;margin-top:12px;border-top:1px dashed #846b3a;padding-top:12px}
+.rl-linkrow{display:flex;gap:10px;margin-top:16px;max-width:640px}
+.rl-linkrow input{flex:1;min-width:0;background:#050607;border:1px solid #9d7b46;border-radius:0;padding:12px 14px;color:#e8d9a0;font:12px 'Space Mono',monospace}
+.rl-linkrow button{background:#d1ab60;color:#120f0a;border:1px solid #d1ab60;padding:12px 20px;font:700 11px 'Space Mono',monospace;letter-spacing:.06em;cursor:pointer;white-space:nowrap}
+.rl-linkrow button:hover{background:#f0d497}
+.rl-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px}
+.rl-record{margin-top:16px;border:1px dashed #846b3a;color:#b6a788;font-size:12px;line-height:2;padding:12px 16px}
+</style>
+<div class="bl-shell" id="rlyApp">
+<div class="bl-top"><strong>◈ RELAY LINE / MO-RL</strong><span class="bl-status" id="rlyStatus">● RELAY 0 / 11</span></div>
+<div class="bl-body">
+<div class="rl-lines" id="rlyLines"><span class="rl-head">RELAYED LINES ― ここまで継がれた言葉</span><p class="rl-empty" id="rlyEmpty">まだ一行もない。あなたが最初の一行を書けば、中継はここから始まる。</p></div>
+<div id="rlyCompose">
+<p class="bl-copy" id="rlyPrompt" style="margin-top:18px">あなたは1人目。一行（30字まで）を書いて、次の誰かへ託してほしい。</p>
+<div class="bl-inputrow"><input id="rlyInput" type="text" maxlength="30" placeholder="一行をどうぞ（30字まで）" autocomplete="off" aria-label="中継回線の一行"><button type="button" id="rlySend">一行を継ぐ</button></div>
+</div>
+<div id="rlyResult" class="bl-hidden">
+<p class="bl-copy" style="margin-top:18px" id="rlyResultText">一行を継いだ。このリンクを次の誰かへ渡してほしい。受け取った人が、続きの一行を継ぐ。</p>
+<div class="rl-linkrow"><input id="rlyLink" type="text" readonly aria-label="中継リンク"><button type="button" id="rlyCopy">リンクをコピー</button></div>
+<div class="bl-controls"><a class="btn bl-share" id="rlyShare" href="#" target="_blank" rel="noopener">中継をXで託す</a><button type="button" class="secondary" id="rlyNew">新しい中継を始める</button></div>
+</div>
+<div id="rlyDone" class="rl-complete bl-hidden">
+<p class="bl-complete">◈ RELAY COMPLETE — 中継通信文、完成</p>
+<p class="rl-fv">「もしもし、聞こえていますか。我々は、応答のない世界にも呼びかける。」―― 第一声より<br>11人の声が、一つの回線になった。呼びかけは、ここからまた始まる。</p>
+<div class="bl-controls"><a class="btn bl-share" id="rlyDoneShare" href="#" target="_blank" rel="noopener">完成をXで知らせる</a><button type="button" class="secondary" id="rlyDoneNew">新しい中継を始める</button></div>
+</div>
+<p class="bl-feedback" id="rlyFeedback" role="status" aria-live="polite"></p>
+<div class="rl-record" id="rlyRecord">中継記録 — 読み込み中</div>
+<p class="rl-note">※言葉はリンクの中に平文で入ります。リンクを持つ者は、ここまでの全行を読むことができます。個人情報や秘密は書かないでください。途中で途切れても失敗ではありません。回線はここで静かになった、としてその時点の行列が残ります。不適切な言葉を検閲する仕組みは、この静的サイトにはありません。参加記録はこのブラウザー内のみに保存され、外部へ送信されることはありません。</p>
+</div>
+<div class="bl-ribbon">[ RELAY LINE NOTICE ] この装置はサーバーを使いません。言葉はリンクの中を旅し、記録はこのブラウザー内にのみ保存されます。</div>
+</div>
+</section>
 <section class="section" id="world-transmission">
 <div class="sectionhead"><span class="num">WT /</span><h2>WORLD TRANSMISSION<small>世界の呼びかけ｜世界回線帳</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">MISSION 002「WORLD TRANSMISSION」の第一歩として、中央通信局は世界の回線の呼びかけをここに記録する。電話に出たとき、世界はそれぞれの言葉で「声が届いているか」を確かめている。国を選ぶと、その回線の呼びかけが開く。――呼びかける自由は、どの言語でも奪えない。</p>
@@ -5397,6 +5441,196 @@ setInterval(tick, 1000);
 window.__ln1130 = { lineFor: lineFor, stateAt: stateAt, streakOf: streakOf, secondsToNextOpen: secondsToNextOpen, jstParts: jstParts };
 })();
 /* === /MO-ADD53 === */
+</script>
+
+<script>
+/* === MO-ADD55 2026-12-13: RELAY LINE — pass a line to the next person via URL hash (additions only) === */
+(function () {
+'use strict';
+var app = document.getElementById('rlyApp');
+if (!app) return;
+var statusEl = document.getElementById('rlyStatus');
+var linesEl = document.getElementById('rlyLines');
+var emptyEl = document.getElementById('rlyEmpty');
+var composeEl = document.getElementById('rlyCompose');
+var promptEl = document.getElementById('rlyPrompt');
+var input = document.getElementById('rlyInput');
+var sendBtn = document.getElementById('rlySend');
+var resultEl = document.getElementById('rlyResult');
+var resultTextEl = document.getElementById('rlyResultText');
+var linkEl = document.getElementById('rlyLink');
+var copyBtn = document.getElementById('rlyCopy');
+var shareEl = document.getElementById('rlyShare');
+var newBtn = document.getElementById('rlyNew');
+var doneEl = document.getElementById('rlyDone');
+var doneShareEl = document.getElementById('rlyDoneShare');
+var doneNewBtn = document.getElementById('rlyDoneNew');
+var fbEl = document.getElementById('rlyFeedback');
+var recordEl = document.getElementById('rlyRecord');
+
+var MAX_LINES = 11;
+var MAX_CHARS = 30;
+var SITE = 'https://polishoritius.github.io/moshimation-order/';
+
+function jstKey(d) {
+var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540) * 60000);
+function p(n) { return (n < 10? '0': '') + n;}
+return j.getFullYear() + '-' + p(j.getMonth() + 1) + '-' + p(j.getDate());
+}
+function jp(key) { if (!key) return ''; var s = key.split('-'); return (+s[0]) + '年' + (+s[1]) + '月' + (+s[2]) + '日';}
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {};} catch (e) { return {};}}
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L));} catch (e) {}}
+function charCount(s) { return Array.from(s).length;}
+function clip(s) { return Array.from(s).slice(0, MAX_CHARS).join('');}
+
+/* words travel inside the link itself — no server involved */
+function encodeLines(lines) {
+var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(lines))));
+return b64.replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+function decodeLines(code) {
+try {
+var b64 = code.replace(/-/g, '+').replace(/_/g, '/');
+while (b64.length % 4) b64 += '=';
+var arr = JSON.parse(decodeURIComponent(escape(atob(b64))));
+if (!Array.isArray(arr)) return null;
+var out = [];
+for (var i = 0; i < arr.length && out.length < MAX_LINES; i++) {
+if (typeof arr[i]!== 'string') return null;
+var t = arr[i].replace(/^\s+|\s+$/g, '');
+if (!t) return null;
+out.push(clip(t));
+}
+return out;
+} catch (e) { return null;}
+}
+function linesFromHash(hash) {
+if (!hash || hash.indexOf('#relay=')!== 0) return null;
+return decodeLines(hash.slice(7));
+}
+function linkFor(lines) {
+var base = SITE;
+try { base = location.origin + location.pathname;} catch (e) {}
+return base + '#relay=' + encodeLines(lines);
+}
+
+var lines = [];
+
+function renderLines() {
+var old = linesEl.querySelectorAll('.rl-line');
+for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+emptyEl.classList.toggle('bl-hidden', lines.length > 0);
+lines.forEach(function (t, idx) {
+var row = document.createElement('div'); row.className = 'rl-line';
+var no = document.createElement('span'); no.className = 'rl-no'; no.textContent = 'No.' + (idx + 1) + ' / 11';
+var tx = document.createElement('span'); tx.textContent = t;
+row.appendChild(no); row.appendChild(tx);
+linesEl.appendChild(row);
+});
+statusEl.textContent = lines.length >= MAX_LINES? '● COMPLETE 11 / 11': '● RELAY ' + lines.length + ' / 11';
+}
+function renderRecord() {
+var L = loadLog();
+var rl = L.relay;
+if (!rl ||!rl.count) { recordEl.textContent = '中継記録 — まだ参加していない。'; return;}
+recordEl.textContent = '中継記録 — 参加 ' + rl.count + ' 回（初回 ' + jp(rl.first) + '）' + (rl.completed? '／完成に立ち会った回線 ' + rl.completed + ' 本': '');
+}
+function showCompose() {
+resultEl.classList.add('bl-hidden');
+doneEl.classList.add('bl-hidden');
+composeEl.classList.remove('bl-hidden');
+promptEl.textContent = lines.length === 0
+? 'あなたは1人目。一行（30字まで）を書いて、次の誰かへ託してほしい。'
+: 'ここまで ' + lines.length + ' 行が継がれた。あなたは' + (lines.length + 1) + '人目。前の言葉を読んで、自分の一行（30字まで）を継いでほしい。';
+sendBtn.textContent = lines.length === 0? '中継を始める': '一行を継ぐ';
+}
+function showDone() {
+composeEl.classList.add('bl-hidden');
+resultEl.classList.add('bl-hidden');
+doneEl.classList.remove('bl-hidden');
+doneShareEl.href = 'https://x.com/intent/post?text=' + encodeURIComponent('11人の声が、一つの回線になった。\n#もしもし受信中') + '&url=' + encodeURIComponent(linkFor(lines));
+}
+function applyHash(scroll) {
+var fromHash = linesFromHash(location.hash);
+if (fromHash) {
+lines = fromHash;
+renderLines();
+if (lines.length >= MAX_LINES) showDone(); else showCompose();
+if (scroll) { var sec = document.getElementById('relay-line'); if (sec && sec.scrollIntoView) sec.scrollIntoView();}
+return true;
+}
+if (location.hash && location.hash.indexOf('#relay=') === 0) {
+fbEl.textContent = '中継リンクを読み取れなかった。回線はここで静かになった。新しい中継を始めることができる。';
+}
+lines = [];
+renderLines();
+showCompose();
+return false;
+}
+function recordParticipation(completed) {
+var today = jstKey(new Date());
+var L = loadLog();
+var rl = L.relay || { first: today, count: 0, completed: 0};
+rl.count += 1;
+if (completed) rl.completed = (rl.completed || 0) + 1;
+L.relay = rl;
+saveLog(L);
+renderRecord();
+}
+function send() {
+var msg = (input.value || '').replace(/^\s+|\s+$/g, '');
+if (!msg) { fbEl.textContent = '一行が空だ。短くてもいい、声を残してほしい。'; return;}
+if (charCount(msg) > MAX_CHARS) { fbEl.textContent = '一行は30字までだ。言葉を研いで、もう一度どうぞ。'; return;}
+if (lines.length >= MAX_LINES) { fbEl.textContent = 'この回線は完成している。新しい中継を始めてほしい。'; return;}
+lines = lines.concat([msg]);
+input.value = '';
+renderLines();
+var link = linkFor(lines);
+try { history.replaceState(null, '', '#relay=' + encodeLines(lines));} catch (e) {}
+recordParticipation(lines.length >= MAX_LINES);
+if (lines.length >= MAX_LINES) {
+fbEl.textContent = '11人目の声が届いた。中継通信文が完成した。';
+showDone();
+return;
+}
+composeEl.classList.add('bl-hidden');
+doneEl.classList.add('bl-hidden');
+resultEl.classList.remove('bl-hidden');
+resultTextEl.textContent = '一行を継いだ。いま ' + lines.length + ' / 11 行。このリンクを次の誰かへ渡してほしい。受け取った人が、続きの一行を継ぐ。';
+linkEl.value = link;
+shareEl.href = 'https://x.com/intent/post?text=' + encodeURIComponent('一行を継いだ。次はあなたの番だ（' + lines.length + ' / 11）。\n#もしもし受信中') + '&url=' + encodeURIComponent(link);
+fbEl.textContent = '中継リンクを生成した。記録はこのブラウザー内に残る。';
+}
+function copyLink() {
+var done = function () { fbEl.textContent = 'リンクをコピーした。次の誰かへ渡してほしい。';};
+if (navigator.clipboard && navigator.clipboard.writeText) {
+navigator.clipboard.writeText(linkEl.value).then(done, function () { linkEl.select(); fbEl.textContent = 'リンクを選択した。コピーして次の誰かへ渡してほしい。';});
+} else {
+linkEl.select();
+try { document.execCommand('copy'); done();} catch (e) { fbEl.textContent = 'リンクを選択した。コピーして次の誰かへ渡してほしい。';}
+}
+}
+function startNew() {
+lines = [];
+input.value = '';
+try { history.replaceState(null, '', '#relay-line');} catch (e) {}
+renderLines();
+showCompose();
+fbEl.textContent = '新しい回線を開いた。最初の一行をどうぞ。';
+}
+
+sendBtn.addEventListener('click', send);
+input.addEventListener('keydown', function (e) { if (e.key === 'Enter') send();});
+copyBtn.addEventListener('click', copyLink);
+newBtn.addEventListener('click', startNew);
+doneNewBtn.addEventListener('click', startNew);
+window.addEventListener('hashchange', function () { applyHash(true);});
+applyHash(true);
+renderRecord();
+/* exposed for verification */
+window.__relay = { encodeLines: encodeLines, decodeLines: decodeLines, linesFromHash: linesFromHash, linkFor: linkFor, charCount: charCount, getLines: function () { return lines.slice();}};
+})();
+/* === /MO-ADD55 === */
 </script>
 
 </body></html>
