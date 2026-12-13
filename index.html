@@ -1051,6 +1051,73 @@
 <div class="bl-ribbon">[ RELAY LINE NOTICE ] この装置はサーバーを使いません。言葉はリンクの中を旅し、記録はこのブラウザー内にのみ保存されます。</div>
 </div>
 </section>
+<section class="section" id="umbrella-line">
+<div class="sectionhead"><span class="num">UL /</span><h2>UMBRELLA LINE<small>傘の回線｜誰か一人を、濡らさない</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">回線は、声だけではない。雨の日に傘を差し出すことも、呼びかけの一つである。今日の天気を選ぶと、黒い傘が開く。傘の下には、今日、誰か一人を濡らさないための一行が置かれている。応答は義務ではない。だが、傘は差し出せる。</p>
+<style>
+.umb-stage{text-align:center;padding:26px 10px 6px}
+.umb-svg{width:min(340px,80vw);height:auto}
+.umb-canopy{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.22,1,.36,1)}
+.umb-rain .umb-canopy{transform:scaleX(1) scaleY(1)}
+.umb-cloud .umb-canopy{transform:scaleX(.55) scaleY(.82)}
+.umb-sun .umb-canopy{transform:scaleX(.13) scaleY(1.25)}
+.umb-drops{opacity:0;transition:opacity.8s}
+.umb-rain .umb-drops{opacity:.85}
+.umb-cloud .umb-drops{opacity:.3}
+.umb-weather{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.umb-weather button{background:#0d0b09;color:#e8d9a0;border:1px solid #9d7b46;padding:12px 26px;font:700 13px 'Space Mono',monospace;letter-spacing:.14em;cursor:pointer}
+.umb-weather button:hover{background:#1c170e}
+.umb-weather button[aria-pressed="true"]{background:#d1ab60;color:#120f0a;border-color:#d1ab60}
+.umb-line{max-width:560px;margin:24px auto 4px;border:1px solid #c9a227;background:#100e0a;padding:20px 22px;text-align:center;color:#f1d39c;font-size:17px;line-height:2}
+.umb-line.umb-head{display:block;font:11px 'Space Mono',monospace;color:#9e8b66;letter-spacing:.18em;margin-bottom:8px}
+.umb-record{margin-top:16px;border:1px dashed #846b3a;color:#b6a788;font-size:12px;line-height:2;padding:12px 16px}
+.umb-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px}
+.umb-game{border:1px solid #57471f;background:#0d0b09;padding:22px 24px;margin-top:8px}
+.umb-game h3{color:#f1d39c;font-size:19px;letter-spacing:.06em;margin:0 0 10px}
+.umb-game p{color:#cbbd97;font-size:14px;line-height:2;margin:0 0 14px}
+@media (prefers-reduced-motion: reduce){.umb-canopy,.umb-drops{transition:none}}
+</style>
+<div class="bl-shell" id="umbApp">
+<div class="bl-top"><strong>◈ UMBRELLA LINE / MO-UL</strong><span class="bl-status" id="umbStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="umb-stage umb-cloud" id="umbStage" aria-hidden="true">
+<svg class="umb-svg" viewBox="0 0 340 230" role="img" aria-label="黒い傘">
+<g class="umb-drops" stroke="#8fa8c8" stroke-width="2" stroke-linecap="round">
+<line x1="40" y1="18" x2="34" y2="38"/><line x1="90" y1="8" x2="84" y2="28"/><line x1="250" y1="8" x2="244" y2="28"/><line x1="300" y1="18" x2="294" y2="38"/><line x1="24" y1="70" x2="18" y2="90"/><line x1="322" y1="70" x2="316" y2="90"/>
+</g>
+<g class="umb-canopy">
+<path d="M20 118 Q170 -30 320 118 Q282 96 245 118 Q207 96 170 118 Q132 96 95 118 Q57 96 20 118 Z" fill="#0a0a0c" stroke="#c9a227" stroke-width="2"/>
+<line x1="170" y1="34" x2="170" y2="16" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/>
+</g>
+<line x1="170" y1="104" x2="170" y2="196" stroke="#9d7b46" stroke-width="4" stroke-linecap="round"/>
+<path d="M170 196 q0 20 -18 20 q-15 0 -15 -14" fill="none" stroke="#9d7b46" stroke-width="4" stroke-linecap="round"/>
+</svg>
+</div>
+<p class="bl-copy" style="text-align:center">今日の空は、どれだ。</p>
+<div class="umb-weather" role="group" aria-label="今日の天気">
+<button type="button" id="umbRain" aria-pressed="false">雨</button>
+<button type="button" id="umbCloud" aria-pressed="false">曇り</button>
+<button type="button" id="umbSun" aria-pressed="false">晴れ</button>
+</div>
+<div class="umb-line bl-hidden" id="umbLineBox"><span class="umb-head">TODAY'S LINE ― 今日の一行</span><span id="umbLineText"></span></div>
+<div class="bl-controls" style="justify-content:center"><a class="btn bl-share bl-hidden" id="umbShare" href="#" target="_blank" rel="noopener">一行をXで知らせる</a></div>
+<p class="bl-feedback" id="umbFeedback" role="status" aria-live="polite"></p>
+<div class="umb-record" id="umbRecord">傘の記録 — 読み込み中</div>
+<p class="umb-note">※天気は自己申告の創作演出です。記録はこのブラウザー内のみに保存され、外部へ送信されることはありません。</p>
+</div>
+<div class="bl-ribbon">[ UMBRELLA LINE NOTICE] この装置はブラウザー内で完結します。傘も一行も、記録も、この端末の中だけにあります。</div>
+</div>
+</section>
+<section class="section" id="worldos-game">
+<div class="sectionhead"><span class="num">WG /</span><h2>THE 11:30 LINE<small>結社のゲーム｜WorldOSワールド</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">結社の物語は、サイトの外にも回線を持っている。深夜11時30分、知らない番号から「もしもし、聞こえていますか」。あなたは新任の受信者として迎えられ、幹部たちと途切れた回線を一本ずつ繋ぎ直していく。</p>
+<div class="umb-game">
+<h3>MOSHIMATION ORDER — The 11:30 Line</h3>
+<p>外部サービス WorldOS 上の公式ワールド。無料で始められる。Police Horitius、SUMIRE、なべこ、まう、mop たちと会話しながら、結社の回線を復旧していく物語型ゲームである。</p>
+<div class="bl-controls"><a class="btn bl-share" href="https://worldos.cc/ja/worlds/moshimation-order-the-11-30-line-d4633f" target="_blank" rel="noopener">ゲームで遊ぶ（外部サイト）</a></div>
+<p class="umb-note">※リンク先は外部サイト（worldos.cc）です。プレイには WorldOS のアカウントと、その規約が適用されます。</p>
+</div>
+</section>
 <section class="section" id="world-transmission">
 <div class="sectionhead"><span class="num">WT /</span><h2>WORLD TRANSMISSION<small>世界の呼びかけ｜世界回線帳</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">MISSION 002「WORLD TRANSMISSION」の第一歩として、中央通信局は世界の回線の呼びかけをここに記録する。電話に出たとき、世界はそれぞれの言葉で「声が届いているか」を確かめている。国を選ぶと、その回線の呼びかけが開く。――呼びかける自由は、どの言語でも奪えない。</p>
@@ -5631,6 +5698,112 @@ renderRecord();
 window.__relay = { encodeLines: encodeLines, decodeLines: decodeLines, linesFromHash: linesFromHash, linkFor: linkFor, charCount: charCount, getLines: function () { return lines.slice();}};
 })();
 /* === /MO-ADD55 === */
+</script>
+
+<script>
+/* === MO-ADD56 2026-12-14: UMBRELLA LINE — open an umbrella for someone (additions only) === */
+(function () {
+'use strict';
+var app = document.getElementById('umbApp');
+if (!app) return;
+var stageEl = document.getElementById('umbStage');
+var statusEl = document.getElementById('umbStatus');
+var lineBox = document.getElementById('umbLineBox');
+var lineText = document.getElementById('umbLineText');
+var shareEl = document.getElementById('umbShare');
+var fbEl = document.getElementById('umbFeedback');
+var recordEl = document.getElementById('umbRecord');
+var buttons = { rain: document.getElementById('umbRain'), cloud: document.getElementById('umbCloud'), sun: document.getElementById('umbSun')};
+var SITE = 'https://polishoritius.github.io/moshimation-order/#umbrella-line';
+var LABEL = { rain: '雨', cloud: '曇り', sun: '晴れ'};
+var LINES = {
+rain: [
+'傘は、自分のためだけに開くものではない。隣の誰かを入れる余白を、今日は作れ。',
+'もしもし。雨の音に紛れて、届かない声がある。今日は少しだけ、耳を澄ませ。',
+'濡れる側に回る勇気が、回線を繋ぐ。今日、誰か一人を乾いた側へ。',
+'雨の日は、呼びかけが短くていい。「入ってください」。それで十分だ。',
+'傘の下の沈黙は、裁かれない。並んで歩くこと自体が、通信である。',
+'今日の雨は、誰かの涙を隠すかもしれない。気づかないふりも、優しさの一つだ。',
+'応答がなくても、傘は差し出せる。返事を待たずに、今日も呼びかけよ。'
+],
+cloud: [
+'曇りの日は、傘を半分開いて歩け。降るかもしれない空に、先回りの声を。',
+'もしもし。晴れでも雨でもない日にこそ、回線は静かに開いている。',
+'傘は持ったか、と聞くこと。それだけで、誰かの今日は少し軽くなる。',
+'曇天の下では、声が遠くまで届く気がする。今日は少し遠くの誰かへ。',
+'降るかどうか分からない日に備える者は、応答のない世界にも備えている。',
+'半開きの傘は、ためらいではない。いつでも開けるという、約束である。',
+'今日の空は決めかねている。決めかねる自由も、結社は尊重する。'
+],
+sun: [
+'傘は、晴れた日にこそ用意するものだ。',
+'晴れた日は、傘を閉じて空を見上げよ。呼びかけは、晴天にも届く。',
+'もしもし。今日の晴れは、誰かと分け合うためにある。',
+'傘のいらない日は、声をかける日だ。乾いた道で、足を止めて挨拶を。',
+'晴天は、回線の点検日。今日のうちに、大切な番号を確かめておけ。',
+'閉じた傘は、終わりではない。次の雨への、静かな備えである。',
+'最後は笑え。晴れた空の下なら、その教義は少しだけ易しい。'
+]
+};
+function jstDate(d) {
+var n = d || new Date();
+return new Date(n.getTime() + (n.getTimezoneOffset() + 540) * 60000);
+}
+function dateKey(d) {
+var j = jstDate(d);
+function p(x) { return (x < 10? '0': '') + x;}
+return j.getFullYear() + '-' + p(j.getMonth() + 1) + '-' + p(j.getDate());
+}
+function dayNumber(d) {
+var j = jstDate(d);
+return Math.floor(Date.UTC(j.getFullYear(), j.getMonth(), j.getDate()) / 86400000);
+}
+function lineFor(weather, d) {
+var arr = LINES[weather];
+if (!arr) return '';
+var i = ((dayNumber(d) % arr.length) + arr.length) % arr.length;
+return arr[i];
+}
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {};} catch (e) { return {};}}
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L));} catch (e) {}}
+function renderRecord() {
+var u = loadLog().umbrella;
+if (u && u.count) {
+recordEl.textContent = '傘の記録 — これまで ' + u.count + ' 回開いた。初回 ' + (u.first || '—') + '／前回 ' + (u.last || '—') + '（' + (LABEL[u.lastWeather] || u.lastWeather || '—') + '）。記録はこのブラウザー内のみ。';
+} else {
+recordEl.textContent = '傘の記録 — まだ開かれていない。今日の天気を選ぶと、最初の一行が届く。';
+}
+}
+function choose(weather) {
+if (!LINES[weather]) return;
+stageEl.className = 'umb-stage umb-' + weather;
+Object.keys(buttons).forEach(function (k) { buttons[k].setAttribute('aria-pressed', k === weather? 'true': 'false');});
+var line = lineFor(weather);
+lineText.textContent = line;
+lineBox.classList.remove('bl-hidden');
+statusEl.textContent = '● ' + weather.toUpperCase() + ' — UMBRELLA ' + (weather === 'rain'? 'OPEN': weather === 'cloud'? 'HALF OPEN': 'CLOSED');
+shareEl.href = 'https://x.com/intent/post?text=' + encodeURIComponent('今日の一行：「' + line + '」\n#もしもし受信中') + '&url=' + encodeURIComponent(SITE);
+shareEl.classList.remove('bl-hidden');
+var L = loadLog();
+var u = L.umbrella || {};
+var today = dateKey();
+if (!u.first) u.first = today;
+if (u.last!== today || u.lastWeather!== weather) { u.count = (u.count || 0) + 1;}
+u.last = today;
+u.lastWeather = weather;
+L.umbrella = u;
+saveLog(L);
+renderRecord();
+fbEl.textContent = weather === 'rain'? '傘が大きく開いた。隣に、誰か一人分の余白がある。': weather === 'cloud'? '傘が半分開いた。降るかもしれない空への備えだ。': '傘は閉じている。晴れた日にこそ、用意を。';
+}
+buttons.rain.addEventListener('click', function () { choose('rain');});
+buttons.cloud.addEventListener('click', function () { choose('cloud');});
+buttons.sun.addEventListener('click', function () { choose('sun');});
+renderRecord();
+/* exposed for verification */
+window.__umbrella = { lineFor: lineFor, dateKey: dateKey, LINES: LINES};
+})();
+/* === /MO-ADD56 === */
 </script>
 
 </body></html>
