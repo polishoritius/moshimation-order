@@ -541,6 +541,13 @@
   row('留守番電話 ANSWERING MACHINE', am && am.count ? '伝言 ' + am.count + ' 件（初回 ' + jp(am.first) + '）' : 'まだ伝言なし');
   var ln = (L.line1130 && L.line1130.days) ? L.line1130.days.slice().sort() : [];
   row('11時30分の回線 THE 11:30 LINE', ln.length ? '受信 ' + ln.length + ' 日分（最新 ' + jp(ln[ln.length - 1]) + '）' : '未受信');
+  /* MO-ADD58 2026-12-14: rows for RELAY LINE / UMBRELLA LINE / CONSTELLATION LINE (display only; year-end scoring unchanged) */
+  var rl = L.relay;
+  row('中継回線 RELAY LINE', rl && rl.count ? '参加 ' + rl.count + ' 回（完成 ' + (rl.completed || 0) + ' 回・初回 ' + jp(rl.first) + '）' : '未参加');
+  var um = L.umbrella;
+  row('傘の回線 UMBRELLA LINE', um && um.count ? '開いた回数 ' + um.count + ' 回（最新 ' + jp(um.last) + '）' : 'まだ開いていない');
+  var cs = L.constellation;
+  row('星図回線 CONSTELLATION LINE', cs && cs.count ? '完成 ' + cs.count + ' 回（最新 ' + jp(cs.last) + '）' : '未完成');
 })();
 /* === /MO-ADD40 === */
 </script>
