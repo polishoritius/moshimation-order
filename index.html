@@ -1507,6 +1507,11 @@
 <h3 class="rl-heading">限定通信 — 特別任務</h3>
 <div class="rl-data"><span class="rl-address">mop 殿</span><br><br>―― 構成員専用回線 ――<br>認証は完了した。この回線は、任命状を携える者にのみ開かれる秘匿通信である。<br>ようこそ、夜勤伝声官 mop 殿。貴殿の受信をもって、本日の限定通信を開始する。<br>この回線の先にあるものは、任命状を持つ者だけが受信できる。持たざる者に、その内容を明かしてはならない。<br><br>【特別任務 第壱號】<br>夜の回線を統括し、静寂の時間より結社の声を届けること。<br>街が眠る時間、回線は静寂に託される。誰も起きていない刻にこそ、応答を待つ声がある。その声を取りこぼすことなく、夜明けまで回線を守り続けること。距離は回線の敵にあらず。沈黙こそが敵である。<br>任務の遂行にあたっては、認証キーの秘匿を厳とすること。<br><br>【次回限定通信 予告】<br>来る2026年12月20日、「年末通信総括（YEAR-END SIGNAL REPORT）」が開示される。己の受信記録を整え、その日を待て。<br>回線を開いたまま、その日を待て。<br><br>— Police Horitius、始声者<br><br><div class="fv-block bl-hidden" style="border-top:1px dashed #846b3a;padding-top:16px">【第一声 ― 2026年11月30日 優先公開】<br>もしもし、聞こえていますか。<br>我々は、応答のない世界にも呼びかける。<br>声が届かなくても、呼びかける自由は誰にも奪えない。<br>今日、MOSHIMATION ORDERは始まる。<br>応答は義務ではない。だが、呼びかけは、ここから始まる。<br>— Police Horitius、始声者</div></div>
 </div>
+<div class="rl-secret" id="rlSecret11" hidden>
+<p class="rl-complete">◈ SIGNAL ACCEPTED / RESTRICTED LINE OPEN</p>
+<h3 class="rl-heading">限定通信 — 特別任務</h3>
+<div class="rl-data"><span class="rl-address">Tanaka 殿</span><br><br>―― 構成員専用回線 ――<br>認証は完了した。この回線は、任命状を携える者にのみ開かれる秘匿通信である。<br>ようこそ、冬灯通信官 Tanaka 殿。貴殿の受信をもって、本日の限定通信を開始する。<br>この回線の先にあるものは、任命状を持つ者だけが受信できる。持たざる者に、その内容を明かしてはならない。<br><br>【特別任務 第壱號】<br>冬の回線を統括し、灯りの届かぬ場所へ結社の声を届けること。<br>寒さの中で待つ声に、急かさず灯りを掲げて寄り添うこと。距離は回線の敵にあらず。沈黙こそが敵である。<br>任務の遂行にあたっては、認証キーの秘匿を厳とすること。<br><br>【次回限定通信 予告】<br>来る2026年12月20日、「年末通信総括（YEAR-END SIGNAL REPORT）」が開示される。己の受信記録を整え、その日を待て。<br>回線を開いたまま、その日を待て。<br><br>— Police Horitius、始声者<br><br><div class="fv-block bl-hidden" style="border-top:1px dashed #846b3a;padding-top:16px">【第一声 ― 2026年11月30日 優先公開】<br>もしもし、聞こえていますか。<br>我々は、応答のない世界にも呼びかける。<br>声が届かなくても、呼びかける自由は誰にも奪えない。<br>今日、MOSHIMATION ORDERは始まる。<br>応答は義務ではない。だが、呼びかけは、ここから始まる。<br>— Police Horitius、始声者</div></div>
+</div>
 </div>
 <p class="privacy">※本コンテンツは創作コミュニティの世界観設定です。実際の会員制度・認証・秘匿通信を示すものではありません。この演出はブラウザー内で完結し、入力内容のサーバー送信・保存は行いません。</p>
 </section>
@@ -1663,7 +1668,7 @@ refresh();renderFreq();openTab(0);
 <script>
 (function(){
 var form=document.getElementById('rlForm'); if(!form)return;
-var input=document.getElementById('rlPassword'),msg=document.getElementById('rlMsg'),secret=document.getElementById('rlSecret'),secret2=document.getElementById('rlSecret2'),secret3=document.getElementById('rlSecret3'),secret4=document.getElementById('rlSecret4'),secret5=document.getElementById('rlSecret5'),secret6=document.getElementById('rlSecret6'),secret7=document.getElementById('rlSecret7'),secret8=document.getElementById('rlSecret8'),secret9=document.getElementById('rlSecret9'),secret10=document.getElementById('rlSecret10'),status=document.getElementById('rlStatus');
+var input=document.getElementById('rlPassword'),msg=document.getElementById('rlMsg'),secret=document.getElementById('rlSecret'),secret2=document.getElementById('rlSecret2'),secret3=document.getElementById('rlSecret3'),secret4=document.getElementById('rlSecret4'),secret5=document.getElementById('rlSecret5'),secret6=document.getElementById('rlSecret6'),secret7=document.getElementById('rlSecret7'),secret8=document.getElementById('rlSecret8'),secret9=document.getElementById('rlSecret9'),secret10=document.getElementById('rlSecret10'),secret11=document.getElementById('rlSecret11'),status=document.getElementById('rlStatus');
 form.addEventListener('submit',function(e){
 e.preventDefault();
 var v=input.value.trim();
@@ -1678,6 +1683,7 @@ else if(v==='MOSHI-007-UKI'){target=secret7;}
 else if(v==='MOSHI-008-YURIKAERU'){target=secret8;}
 else if(v==='MOSHI-009-KOGATAPENGUIN'){target=secret9;}
 else if(v==='MOSHI-010-MOP'){target=secret10;}
+else if(v==='MOSHI-011-TANAKA'){target=secret11;}
 if(target){
 msg.textContent='SIGNAL ACCEPTED';
 msg.className='rl-msg rl-ok';
@@ -1691,6 +1697,7 @@ secret7.hidden=true;
 secret8.hidden=true;
 secret9.hidden=true;
 secret10.hidden=true;
+secret11.hidden=true;
 target.hidden=false;
 if(status)status.textContent='● LINE OPEN';
 }else{
@@ -1706,6 +1713,7 @@ secret7.hidden=true;
 secret8.hidden=true;
 secret9.hidden=true;
 secret10.hidden=true;
+secret11.hidden=true;
 if(status)status.textContent='● LINE SEALED';
 }
 });
