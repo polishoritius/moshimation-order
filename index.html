@@ -1109,8 +1109,8 @@
 </div>
 </section>
 <section class="section" id="constellation-line">
-<div class="sectionhead"><span class="num">CL /</span><h2>CONSTELLATION LINE<small>星図回線｜11の星を、結ぶ</small></h2><div class="goldline"></div></div>
-<p class="chapter-intro">傘が地上の天気なら、こちらは夜空の回線である。始声者と構成員10名、11の星が黒い星図に散らばっている。好きな順に星を結べ。順序に正解も不正解もない。11の星が一つの線になったとき、結社の星座が現れる。</p>
+<div class="sectionhead"><span class="num">CL /</span><h2>CONSTELLATION LINE<small>星図回線｜12の星を、結ぶ</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">傘が地上の天気なら、こちらは夜空の回線である。始声者と構成員11名、12の星が黒い星図に散らばっている。好きな順に星を結べ。順序に正解も不正解もない。12の星が一つの線になったとき、結社の星座が現れる。</p>
 <style>
 .cst-stage{background:radial-gradient(ellipse at 50% 38%,#17130c 0%,#0a0908 62%,#060606 100%);border:1px solid #57471f;padding:18px 8px 8px;text-align:center}
 .cst-svg{width:min(640px,94vw);height:auto;display:block;margin:0 auto}
@@ -1135,12 +1135,12 @@
 <div class="bl-top"><strong>◈ CONSTELLATION LINE / MO-CL</strong><span class="bl-status" id="cstStatus">● STANDBY</span></div>
 <div class="bl-body">
 <div class="cst-stage">
-<svg class="cst-svg" id="cstSvg" viewBox="0 0 640 420" role="group" aria-label="11の星の星図">
+<svg class="cst-svg" id="cstSvg" viewBox="0 0 640 420" role="group" aria-label="12の星の星図">
 <g id="cstLinks"></g>
 <g id="cstStars"></g>
 </svg>
 </div>
-<p class="bl-copy" style="text-align:center" id="cstGuide">星を、好きな順に結べ。あと11個。</p>
+<p class="bl-copy" style="text-align:center" id="cstGuide">星を、好きな順に結べ。あと12個。</p>
 <div class="cst-info bl-hidden" id="cstInfo"><span class="cst-head" id="cstInfoHead"></span><span id="cstInfoText"></span></div>
 <div class="bl-controls" style="justify-content:center"><a class="btn bl-share bl-hidden" id="cstShare" href="#" target="_blank" rel="noopener">星座をXで知らせる</a><button type="button" class="secondary" id="cstReset">描き直す</button></div>
 <p class="bl-feedback" id="cstFeedback" role="status" aria-live="polite"></p>
@@ -5858,7 +5858,7 @@ window.__umbrella = { lineFor: lineFor, dateKey: dateKey, LINES: LINES};
 
 
 <script>
-/* === MO-ADD57 2026-12-14: CONSTELLATION LINE — connect the eleven stars (additions only) === */
+/* === MO-ADD57 2026-12-14: CONSTELLATION LINE — connect the stars (additions only); MO-ADD60 2026-12-14: Tanaka added, twelve stars === */
 (function () {
 'use strict';
 var app = document.getElementById('cstApp');
@@ -5888,9 +5888,10 @@ var STARS = [
 { id: 'uki', name: 'うき', role: '東北支局長', x: 232, y: 356, r: 6, line: '雪の鈴音の星。北の大地から、声が届く。' },
 { id: 'yurikaeru', name: 'ゆりカエル', role: '生命研究所長', x: 408, y: 356, r: 6, line: '緑の鼓動の星。命の最前線にも、回線はある。' },
 { id: 'kogatapenguin', name: 'コガタペンギン', role: 'モチモチほっぺ管理士', x: 320, y: 300, r: 6, line: 'もちもちの翼の星。癒やしも、通信の一つである。' },
-{ id: 'mop', name: 'mop', role: '夜勤伝声官', x: 320, y: 182, r: 6.5, line: '真夜中の信号の星。眠れない夜にも、回線は開いている。' }
+{ id: 'mop', name: 'mop', role: '夜勤伝声官', x: 320, y: 182, r: 6.5, line: '真夜中の信号の星。眠れない夜にも、回線は開いている。' },
+{ id: 'tanaka', name: 'Tanaka', role: '冬灯通信官', x: 320, y: 388, r: 6, line: '冬灯の星。寒い夜にも、灯りの届かぬ場所へ声を届ける。' }
 ];
-var TWINKLES = [[52,52],[210,40],[430,44],[596,64],[36,318],[606,322],[262,120],[386,128],[196,238],[452,240],[320,398]];
+var TWINKLES = [[52,52],[210,40],[430,44],[596,64],[36,318],[606,322],[262,120],[386,128],[196,238],[452,240],[180,398],[460,398]];
 var order = [];
 var done = false;
 function jstDate(d) {
@@ -5922,7 +5923,7 @@ var c = loadLog().constellation;
 if (c && c.count) {
 recordEl.textContent = '星図の記録 — これまで ' + c.count + ' 回完成した。初回 ' + (c.first || '—') + '。記録はこのブラウザー内のみ。';
 } else {
-recordEl.textContent = '星図の記録 — まだ完成していない。11の星を結ぶと、ここに残る。';
+recordEl.textContent = '星図の記録 — まだ完成していない。12の星を結ぶと、ここに残る。';
 }
 }
 function el(tag, attrs) {
@@ -5992,7 +5993,7 @@ function complete() {
 done = true;
 drawLinks();
 statusEl.textContent = '● CONSTELLATION COMPLETE';
-guideEl.textContent = '11の星が、一つの回線になった。';
+guideEl.textContent = '12の星が、一つの回線になった。';
 var name = constellationName(order);
 var line = completionLine();
 showInfo('CONSTELLATION COMPLETE ― ' + name, '「' + line + '」―― 第一声より');
@@ -6005,7 +6006,7 @@ c.last = today;
 L.constellation = c;
 saveLog(L);
 renderRecord();
-shareEl.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent('MOSHIMATION ORDER 星図回線で「' + name + '」を完成させた。11の星が、一つの回線になった。 #もしもし受信中') + '&url=' + encodeURIComponent(SITE);
+shareEl.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent('MOSHIMATION ORDER 星図回線で「' + name + '」を完成させた。12の星が、一つの回線になった。 #もしもし受信中') + '&url=' + encodeURIComponent(SITE);
 shareEl.className = 'btn bl-share';
 fbEl.textContent = '';
 }
@@ -6015,7 +6016,7 @@ done = false;
 starEls.forEach(function (g) { g.setAttribute('class', 'cst-star'); });
 drawLinks();
 statusEl.textContent = '● STANDBY';
-guideEl.textContent = '星を、好きな順に結べ。あと11個。';
+guideEl.textContent = '星を、好きな順に結べ。あと12個。';
 infoBox.className = 'cst-info bl-hidden';
 shareEl.className = 'btn bl-share bl-hidden';
 fbEl.textContent = '';
@@ -6025,7 +6026,7 @@ function maybeFoundingStart() {
 var j = jstDate();
 if (j.getMonth() === 10 && j.getDate() === 30) {
 pick(0);
-guideEl.textContent = '創立の日。始声者の星から、最初の線が引かれている。あと10個。';
+guideEl.textContent = '創立の日。始声者の星から、最初の線が引かれている。あと11個。';
 }
 }
 resetBtn.addEventListener('click', reset);
