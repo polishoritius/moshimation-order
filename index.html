@@ -990,6 +990,45 @@
 <div class="bl-ribbon">[ THE 11:30 LINE NOTICE ] この演出はブラウザー内で完結します。受信記録はこのブラウザー内にのみ保存され、外部へ送信・投稿されることはありません。</div>
 </div>
 </section>
+<section class="section" id="signal-calendar">
+<div class="sectionhead"><span class="num">SC /</span><h2>SIGNAL CALENDAR<small>回線暦｜節目を、自分の暦へ持ち帰る</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">このサイトに通知の仕組みはない。だから節目は、自分のカレンダーへ持ち帰る。入れたい節目を選んで「暦を持ち帰る」を押すと、カレンダーファイル（.ics）が生まれる。取り込めば、開局の前に端末が知らせてくれる。</p>
+<style>
+.scl-months{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+@media(max-width:640px){.scl-months{grid-template-columns:1fr}}
+.scl-month{border:1px solid #846b3a;background:#100e0a;padding:12px}
+.scl-mtitle{text-align:center;color:#e8d9a0;font:13px 'Space Mono',monospace;letter-spacing:.2em;margin-bottom:8px}
+.scl-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.scl-dow{color:#9e8b66;font-size:10px;padding:2px 0}
+.scl-day{color:#b6a788;font-size:12px;padding:5px 0;border:1px solid transparent}
+.scl-mark{color:#100e0a;background:#c9a227;font-weight:bold;border-color:#e8d9a0}
+.scl-today{border-color:#c9a227;color:#f1d39c}
+.scl-legend{color:#9a8a68;font-size:12px;line-height:1.9}
+.scl-opts{display:grid;gap:8px;margin:14px 0}
+.scl-opt{display:flex;gap:10px;align-items:flex-start;border:1px dashed #846b3a;padding:10px 12px;color:#d8c9a3;font-size:14px;line-height:1.7;cursor:pointer}
+.scl-opt input{margin-top:5px;accent-color:#c9a227}
+.scl-opt small{display:block;color:#9a8a68;font-size:12px}
+.scl-record{margin-top:14px;border:1px dashed #846b3a;color:#b6a788;font-size:12px;line-height:2;padding:12px 16px;text-align:center}
+.scl-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px}
+</style>
+<div class="bl-shell" id="sclApp">
+<div class="bl-top"><strong>◈ SIGNAL CALENDAR / MO-SC</strong><span class="bl-status" id="sclStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="scl-months" id="sclMonths"></div>
+<p class="scl-legend">金の印：12月20日 年末三回線開局／12月30日・1月30日 月例通信／1月1日 新年の一行。毎日11:30の回線は暦の格子には刻まない。</p>
+<div class="scl-opts">
+<label class="scl-opt"><input type="checkbox" id="sclYearend" checked><span>年末三回線開局<small>2026年12月20日 11:30（年末通信総括・留守番電話・11時30分の回線）</small></span></label>
+<label class="scl-opt"><input type="checkbox" id="sclMonthly" checked><span>月例通信<small>毎月30日（次回は2026年12月30日「年末通信」。30日のない月は休み）</small></span></label>
+<label class="scl-opt"><input type="checkbox" id="sclDaily"><span>11時30分の回線<small>毎日11:30から11分間（2026年12月20日開局以降。希望者だけ）</small></span></label>
+<label class="scl-opt"><input type="checkbox" id="sclFounding" checked><span>創立記念日<small>2027年11月30日（創立1周年・TIME CAPSULE開封日）</small></span></label>
+</div>
+<div class="bl-controls" style="text-align:center"><button type="button" id="sclDownload">暦を持ち帰る（.ics）</button></div>
+<div class="scl-record" id="sclRecord">持ち帰り記録 — 読み込み中</div>
+<p class="scl-note">※.icsの取り込み方法は端末・アプリで異なります。iPhoneではファイルを開いて「追加」を選ぶ手順が要る場合があります。予定はあなたのカレンダーに入るだけで、このサイトへ送信・保存はされません。繰り返し予定は、止めたくなったらカレンダー側で削除できます。</p>
+</div>
+<div class="bl-ribbon">[ SIGNAL CALENDAR NOTICE ] この演出はブラウザー内で完結します。記録はこのブラウザー内にのみ保存され、外部へ送信・投稿されることはありません。</div>
+</div>
+</section>
 <section class="section" id="grand-tour">
 <div class="sectionhead"><span class="num">GT /</span><h2>GRAND TOUR<small>横断指令｜五つの印</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">本サイトの五つの場所に、小さな印が隠されている。すべて見つけて集めよ。集まった断片は、結社の認証語を形作る。制覇は MY SIGNAL LOG に記録される。</p>
@@ -6040,4 +6079,97 @@ window.__constellation = { STARS: STARS, completionLine: completionLine, constel
 /* === /MO-ADD57 === */
 </script>
 
+<script>
+/* === MO-ADD61 2026-12-15: SIGNAL CALENDAR — take the milestones home as .ics (additions only) === */
+(function () {
+'use strict';
+var SITE = 'https://polishoritius.github.io/moshimation-order/';
+function esc(t) { return String(t).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
+function fold(line) {
+var out = [], cur = '';
+for (var i = 0; i < line.length; i++) {
+var ch = line[i];
+var bytes = unescape(encodeURIComponent(cur + ch)).length;
+if (bytes > 73 && cur) { out.push(cur); cur = ' ' + ch; } else { cur += ch; }
+}
+out.push(cur);
+return out.join('\r\n');
+}
+var EVENTS = {
+yearend: { uid: 'mo-yearend-20261220@moshimation-order', summary: 'MOSHIMATION ORDER 年末三回線開局', dtstart: 'DTSTART;TZID=Asia/Tokyo:20261220T113000', dtend: 'DTEND;TZID=Asia/Tokyo:20261220T114100', desc: '年末通信総括・留守番電話・11時30分の回線が開く。' + SITE, alarm: '-PT30M' },
+monthly: { uid: 'mo-monthly@moshimation-order', summary: 'MOSHIMATION ORDER 月例通信', dtstart: 'DTSTART;VALUE=DATE:20261230', dtend: 'DTEND;VALUE=DATE:20261231', rrule: 'RRULE:FREQ=MONTHLY;BYMONTHDAY=30', desc: '毎月30日の月例通信。30日のない月は休み。' + SITE, alarm: '-P1D' },
+daily: { uid: 'mo-line1130@moshimation-order', summary: 'MOSHIMATION ORDER 11時30分の回線', dtstart: 'DTSTART;TZID=Asia/Tokyo:20261220T113000', dtend: 'DTEND;TZID=Asia/Tokyo:20261220T114100', rrule: 'RRULE:FREQ=DAILY', desc: '毎日11:30から11分だけ開く回線。' + SITE, alarm: '-PT10M' },
+founding: { uid: 'mo-founding-20271130@moshimation-order', summary: 'MOSHIMATION ORDER 創立記念日', dtstart: 'DTSTART;VALUE=DATE:20271130', dtend: 'DTEND;VALUE=DATE:20271201', desc: '創立1周年・TIME CAPSULE開封日。' + SITE, alarm: '-P1D' }
+};
+function buildIcs(keys, stamp) {
+var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//MOSHIMATION ORDER//SIGNAL CALENDAR//JA', 'CALSCALE:GREGORIAN',
+'BEGIN:VTIMEZONE', 'TZID:Asia/Tokyo', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:+0900', 'TZOFFSETTO:+0900', 'TZNAME:JST', 'END:STANDARD', 'END:VTIMEZONE'];
+keys.forEach(function (k) {
+var e = EVENTS[k]; if (!e) return;
+lines.push('BEGIN:VEVENT', 'UID:' + e.uid, 'DTSTAMP:' + stamp, e.dtstart, e.dtend);
+if (e.rrule) lines.push(e.rrule);
+lines.push('SUMMARY:' + esc(e.summary), 'DESCRIPTION:' + esc(e.desc), 'URL:' + SITE,
+'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(e.summary), 'TRIGGER:' + e.alarm, 'END:VALARM', 'END:VEVENT');
+});
+lines.push('END:VCALENDAR');
+return lines.map(fold).join('\r\n') + '\r\n';
+}
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+var monthsEl = document.getElementById('sclMonths');
+var recordEl = document.getElementById('sclRecord');
+var statusEl = document.getElementById('sclStatus');
+var btn = document.getElementById('sclDownload');
+if (!monthsEl || !btn) { window.__signalCalendar = { buildIcs: buildIcs, EVENTS: EVENTS }; return; }
+var MARKS = { '2026-12-20': '年末三回線開局', '2026-12-30': '月例通信', '2027-01-01': '新年の一行', '2027-01-30': '月例通信' };
+function renderMonth(y, m) {
+var box = document.createElement('div'); box.className = 'scl-month';
+var t = document.createElement('div'); t.className = 'scl-mtitle'; t.textContent = y + ' / ' + (m + 1); box.appendChild(t);
+var grid = document.createElement('div'); grid.className = 'scl-grid';
+['日','月','火','水','木','金','土'].forEach(function (d) { var c = document.createElement('div'); c.className = 'scl-dow'; c.textContent = d; grid.appendChild(c); });
+var first = new Date(y, m, 1).getDay();
+var days = new Date(y, m + 1, 0).getDate();
+var now = new Date();
+for (var i = 0; i < first; i++) { var e0 = document.createElement('div'); e0.className = 'scl-day'; grid.appendChild(e0); }
+for (var d = 1; d <= days; d++) {
+var c2 = document.createElement('div'); c2.className = 'scl-day'; c2.textContent = d;
+var key = y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + d).slice(-2);
+if (MARKS[key]) { c2.className += ' scl-mark'; c2.title = MARKS[key]; }
+if (now.getFullYear() === y && now.getMonth() === m && now.getDate() === d) c2.className += ' scl-today';
+grid.appendChild(c2);
+}
+box.appendChild(grid);
+return box;
+}
+monthsEl.appendChild(renderMonth(2026, 11));
+monthsEl.appendChild(renderMonth(2027, 0));
+function renderRecord() {
+var L = loadLog(); var r = L.calendar;
+recordEl.textContent = r && r.count ? ('暦を持ち帰った回数 ' + r.count + ' 回（初回 ' + r.first + '）') : 'まだ暦を持ち帰っていない。節目を選んで、持ち帰れ。';
+}
+btn.addEventListener('click', function () {
+var keys = [];
+if (document.getElementById('sclYearend').checked) keys.push('yearend');
+if (document.getElementById('sclMonthly').checked) keys.push('monthly');
+if (document.getElementById('sclDaily').checked) keys.push('daily');
+if (document.getElementById('sclFounding').checked) keys.push('founding');
+if (!keys.length) { statusEl.textContent = '● 節目を選べ'; return; }
+var stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+var blob = new Blob([buildIcs(keys, stamp)], { type: 'text/calendar;charset=utf-8' });
+var a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = 'moshimation-signal-calendar.ics';
+document.body.appendChild(a); a.click(); a.remove();
+setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+var L = loadLog(); var today = new Date().toISOString().slice(0, 10);
+var r = L.calendar && L.calendar.count ? L.calendar : { first: today, count: 0 };
+r.count += 1; r.last = today; L.calendar = r; saveLog(L);
+statusEl.textContent = '● 暦を持ち帰った';
+renderRecord();
+});
+renderRecord();
+window.__signalCalendar = { buildIcs: buildIcs, EVENTS: EVENTS };
+})();
+/* === /MO-ADD61 === */
+</script>
 </body></html>
