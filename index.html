@@ -567,6 +567,69 @@
 <div class="dispatch"><div><span class="eyebrow">[ SIGNAL PACKAGE ]</span><h3>TRANSMISSION 001</h3><p>最初の通信文を取得する。外部への投稿は自動で行われない。</p></div><button class="btn" type="button" id="copySignal">通信文をコピー</button></div><p class="copy-result" id="copyResult" role="status" aria-live="polite"></p>
 </section>
 <section class="section part-divider" id="part-experience"><div class="sectionhead"><span class="num">PART 03 /</span><h2>EXPERIENCE<small>第三部｜体験</small></h2><div class="goldline"></div></div><p class="chapter-intro">読むだけでは終わらない。ダイヤルを回し、モールスを打ち、暗号を解く——「通信」を体験する装置群。看板装置は、回転ダイヤル、モールス発信機、黒回線の三つ。</p></section>
+<!-- MO-ADD63 2026-12-16: SWITCHBOARD -->
+<section class="section" id="switchboard">
+<div class="sectionhead"><span class="num">SW /</span><h2>SWITCHBOARD<small>中央交換台｜全回線の開通盤</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">かつての交換手は、プラグを差し替えて人と人を繋いだ。ここは結社の中央交換台。全装置のランプが一面に並ぶ。金のランプは開通、沈んだランプは封印中。行きたい回線のジャックを選べば、その装置へ跳べる。</p>
+<style>
+.sw-board{border:1px solid #57471f;background:radial-gradient(120% 90% at 50% 0%,#241d12 0%,#14110c 55%,#0a0908 100%);padding:18px 14px 8px;box-shadow:inset 0 1px 0 rgba(232,217,160,.22),0 18px 40px rgba(0,0,0,.55)}
+.sw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px}
+.sw-jack{display:flex;flex-direction:column;gap:3px;border:1px solid rgba(197,164,94,.4);background:rgba(0,0,0,.35);padding:12px 12px 10px;text-decoration:none;color:#e8d9a0;transition:border-color .2s,background .2s}
+.sw-jack:hover{border-color:#c9a227;background:rgba(201,162,39,.10)}
+.sw-lamp{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#c9a227 60%,#7a5f14);box-shadow:0 0 10px rgba(232,201,106,.85),0 0 22px rgba(201,162,39,.45)}
+.sw-sealed .sw-lamp{background:radial-gradient(circle at 35% 35%,#5a4a3a,#33291d 65%,#1c1610);box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+.sw-sealed{color:#9a8a68}
+.sw-no{font-family:Georgia,serif;font-size:.72rem;letter-spacing:.25em;color:#9a8a68}
+.sw-name{font-family:Georgia,serif;font-size:.86rem;letter-spacing:.06em;line-height:1.35}
+.sw-jp{font-size:.78rem;color:#c5bba7}
+.sw-state{font-size:.68rem;letter-spacing:.14em;color:#8fd07a}
+.sw-sealed .sw-state{color:#c98a5e}
+.sw-legend{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;padding:14px 4px 8px;font-size:.78rem;letter-spacing:.1em;color:#c5bba7}
+.sw-legend .sw-lamp{display:inline-block;vertical-align:-2px;margin-right:7px}
+.sw-legend .sw-dim{background:radial-gradient(circle at 35% 35%,#5a4a3a,#33291d 65%,#1c1610);box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+@media(max-width:560px){.sw-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
+</style>
+<div class="bl-shell" id="swApp">
+<div class="bl-top"><strong>◈ SWITCHBOARD / MO-SW</strong><span class="bl-status" id="swStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="sw-board">
+<div class="sw-grid" id="swGrid">
+<a class="sw-jack" href="#rotary-dial" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">01</span><span class="sw-name">ROTARY DIAL</span><span class="sw-jp">創立回線</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack sw-sealed" href="#answering-machine" data-sw-sealed="1"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">02</span><span class="sw-name">ANSWERING MACHINE</span><span class="sw-jp">留守番電話</span><span class="sw-state">SEALED ― 12月20日開局</span></a>
+<a class="sw-jack" href="#morse-transmitter" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">03</span><span class="sw-name">MORSE TRANSMITTER</span><span class="sw-jp">モールス発信機</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#signal-ringtone" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">04</span><span class="sw-name">SIGNAL RINGTONE</span><span class="sw-jp">回線の着信音</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="blackline.html" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">05</span><span class="sw-name">BLACK LINE</span><span class="sw-jp">黒回線</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#transmission" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">06</span><span class="sw-name">SECURE TRANSMISSION</span><span class="sw-jp">内部通信端末</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#signal-training" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">07</span><span class="sw-name">SIGNAL TRAINING</span><span class="sw-jp">受信訓練所</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#daily-cipher" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">08</span><span class="sw-name">DAILY CIPHER</span><span class="sw-jp">日替わり暗号</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#freq-explorer" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">09</span><span class="sw-name">FREQ EXPLORER</span><span class="sw-jp">周波数探索</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#signal-lamp" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">10</span><span class="sw-name">SIGNAL LAMP</span><span class="sw-jp">信号灯</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#founding-cert" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">11</span><span class="sw-name">FOUNDING CERTIFICATE</span><span class="sw-jp">創立記念受信証</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#time-capsule" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">12</span><span class="sw-name">TIME CAPSULE</span><span class="sw-jp">未来への通信</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#monthly-transmission" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">13</span><span class="sw-name">MONTHLY TRANSMISSION</span><span class="sw-jp">月例通信</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack sw-sealed" href="#line-1130" data-sw-sealed="1"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">14</span><span class="sw-name">THE 11:30 LINE</span><span class="sw-jp">11時30分の回線</span><span class="sw-state">SEALED ― 12月20日開局</span></a>
+<a class="sw-jack" href="#signal-calendar" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">15</span><span class="sw-name">SIGNAL CALENDAR</span><span class="sw-jp">回線暦</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#grand-tour" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">16</span><span class="sw-name">GRAND TOUR</span><span class="sw-jp">横断指令</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#relay-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">17</span><span class="sw-name">RELAY LINE</span><span class="sw-jp">中継回線</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#umbrella-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">18</span><span class="sw-name">UMBRELLA LINE</span><span class="sw-jp">傘の回線</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#constellation-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">19</span><span class="sw-name">CONSTELLATION LINE</span><span class="sw-jp">星図回線</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#worldos-game" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">20</span><span class="sw-name">THE 11:30 LINE — GAME</span><span class="sw-jp">結社のゲーム</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#world-transmission" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">21</span><span class="sw-name">WORLD TRANSMISSION</span><span class="sw-jp">世界の呼びかけ</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="exam.html" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">22</span><span class="sw-name">ORDER EXAMINATION</span><span class="sw-jp">MOSHIMATION 検定</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="exam.html#signal-karuta" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">23</span><span class="sw-name">SIGNAL KARUTA</span><span class="sw-jp">通信かるた</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="weekly.html" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">24</span><span class="sw-name">WEEKLY CALL</span><span class="sw-jp">週次指令</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="log.html" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">25</span><span class="sw-name">MY SIGNAL LOG</span><span class="sw-jp">受信記録</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack sw-sealed" href="log.html#year-end-report" data-sw-sealed="1"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">26</span><span class="sw-name">YEAR-END SIGNAL REPORT</span><span class="sw-jp">年末通信総括</span><span class="sw-state">SEALED ― 12月20日開局</span></a>
+</div>
+<div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中（12月20日開局）</span></div>
+</div>
+<p class="bl-feedback" id="swRecord" role="status" aria-live="polite"></p>
+</div>
+<div class="bl-ribbon">[ SWITCHBOARD NOTICE ] この盤面はブラウザー内で完結します。接続の記録はこのブラウザー内にのみ保存されます。</div>
+</div>
+</section>
+<!-- /MO-ADD63 -->
+
 <section class="section" id="rotary-dial">
 <div class="sectionhead"><span class="num">RD /</span><h2>ROTARY DIAL<small>創立回線｜ダイヤルを回して、かける</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">かつての電話は、ダイヤルを回してつながった。この回線の番号は、結社が生まれた日――「11-30」。数字の穴に指を入れ、金のストッパーまで回して、離す。四つの数字を正しく回せば、回線はつながる。</p>
@@ -6180,5 +6243,53 @@ renderRecord();
 window.__signalCalendar = { buildIcs: buildIcs, EVENTS: EVENTS };
 })();
 /* === /MO-ADD61 === */
+</script>
+<script>
+/* === MO-ADD63 2026-12-16: SWITCHBOARD — lamp board for every device (additions only) === */
+(function () {
+var OPEN_DATE = '2026-12-20';
+function jstKey(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+function p(n) { return (n < 10 ? '0' : '') + n; }
+return j.getFullYear() + '-' + p(j.getMonth() + 1) + '-' + p(j.getDate());
+}
+function isOpen(sealed, key) { return !sealed || key >= OPEN_DATE; }
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+var grid = document.getElementById('swGrid');
+var statusEl = document.getElementById('swStatus');
+var recordEl = document.getElementById('swRecord');
+if (!grid) { window.__switchboard = { isOpen: isOpen, jstKey: jstKey, OPEN_DATE: OPEN_DATE }; return; }
+var key = jstKey(new Date());
+var jacks = grid.querySelectorAll('.sw-jack');
+var openCount = 0;
+for (var i = 0; i < jacks.length; i++) {
+var sealed = jacks[i].getAttribute('data-sw-sealed') === '1';
+var stateEl = jacks[i].querySelector('.sw-state');
+if (isOpen(sealed, key)) {
+openCount++;
+jacks[i].classList.remove('sw-sealed');
+if (stateEl) stateEl.textContent = 'OPEN ― 開通';
+} else if (stateEl) {
+stateEl.textContent = 'SEALED ― 12月20日開局';
+}
+}
+if (statusEl) statusEl.textContent = '● ' + openCount + ' / ' + jacks.length + ' LINES OPEN';
+function renderRecord() {
+var r = loadLog().switchboard;
+if (recordEl) recordEl.textContent = r && r.count ? ('交換台から接続した回数 ' + r.count + ' 回（初回 ' + r.first + '）') : 'まだ交換台から接続していない。行きたい回線を選べ。';
+}
+grid.addEventListener('click', function (ev) {
+var a = ev.target;
+while (a && a !== grid && !(a.classList && a.classList.contains('sw-jack'))) a = a.parentNode;
+if (!a || a === grid) return;
+var L = loadLog();
+var r = L.switchboard && L.switchboard.count ? L.switchboard : { first: key, count: 0 };
+r.count += 1; r.last = key; L.switchboard = r; saveLog(L);
+});
+renderRecord();
+window.__switchboard = { isOpen: isOpen, jstKey: jstKey, OPEN_DATE: OPEN_DATE, openCount: openCount, total: jacks.length };
+})();
+/* === /MO-ADD63 === */
 </script>
 </body></html>
