@@ -551,6 +551,18 @@
 })();
 /* === /MO-ADD40 === */
 </script>
+<script>
+/* === MO-ADD65 2026-12-17: SILENT LINE row (display only; scoring unchanged) === */
+(function () {
+var slList = document.getElementById('slList'); if (!slList) return;
+var L = {}; try { L = JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) {}
+var r = document.createElement('div'); r.className = 'sl-row';
+var a = document.createElement('span'); a.className = 'sl-k'; a.textContent = '沈黙の回線 THE SILENT LINE';
+var b = document.createElement('span'); b.className = 'sl-v';
+b.textContent = L.silent && L.silent.count ? ('沈黙 ' + L.silent.count + ' 回 ／ 累計 ' + L.silent.totalSec + ' 秒') : 'まだ開いていない';
+r.appendChild(a); r.appendChild(b); slList.appendChild(r);
+})();
+</script>
 
 <script>
 /* === MO-ADD35 2026-12-05 : YEAR-END SIGNAL REPORT — 2026 reception totals from local records (additions only) === */

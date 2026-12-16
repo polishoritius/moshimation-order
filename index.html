@@ -641,6 +641,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="weekly.html" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">24</span><span class="sw-name">WEEKLY CALL</span><span class="sw-jp">週次指令</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="log.html" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">25</span><span class="sw-name">MY SIGNAL LOG</span><span class="sw-jp">受信記録</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack sw-sealed" href="log.html#year-end-report" data-sw-sealed="1"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">26</span><span class="sw-name">YEAR-END SIGNAL REPORT</span><span class="sw-jp">年末通信総括</span><span class="sw-state">SEALED ― 12月20日開局</span></a>
+<a class="sw-jack" href="#silent-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">27</span><span class="sw-name">THE SILENT LINE</span><span class="sw-jp">沈黙の回線</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中（12月20日11:30開局）</span></div>
 </div>
@@ -754,6 +755,57 @@ window.__telDay = { isTelDay: isTelDay };
 <div class="bl-ribbon">[ ANSWERING MACHINE NOTICE ] この演出はブラウザー内で完結します。伝言と応答の記録はこのブラウザー内にのみ保存され、外部へ送信・投稿されることはありません。</div>
 </div>
 </section>
+
+<!-- MO-ADD65: THE SILENT LINE -->
+<section class="section" id="silent-line">
+<div class="sectionhead"><span class="num">SL2 /</span><h2>THE SILENT LINE<small>沈黙の回線｜送らないことを選ぶ</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">留守番電話が「不在の回線に言葉を残す」装置なら、これは「在席の回線で言葉を出さない」装置だ。コースを選んで回線を開き、決めた時間、何も送らずに黙る。途中で閉じても失敗ではない。応答しない自由、離脱の自由も、この回線の一部である。</p>
+<style>
+.sl2-stage{text-align:center;padding:30px 14px;border:1px solid #57471f;background:radial-gradient(120% 100% at 50% 0%,#171410,#0a0908 70%);transition:opacity 1.2s}
+.sl2-stage.sl2-quiet{opacity:.72}
+.sl2-stage.sl2-founding{border-color:#c9a227;box-shadow:inset 0 0 0 1px #c9a227,0 0 24px rgba(201,162,39,.25)}
+.sl2-lamp{width:18px;height:18px;margin:0 auto 16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#c9a227 60%,#7a5f14);box-shadow:0 0 14px rgba(232,201,106,.8)}
+.sl2-stage.sl2-quiet .sl2-lamp{animation:sl2Pulse 4s ease-in-out infinite}
+@keyframes sl2Pulse{50%{opacity:.25;box-shadow:0 0 4px rgba(232,201,106,.3)}}
+@media (prefers-reduced-motion: reduce){.sl2-stage.sl2-quiet .sl2-lamp{animation:none}.sl2-stage{transition:none}}
+.sl2-remain{font-family:Georgia,serif;font-size:34px;letter-spacing:.2em;color:#e8d9a0;min-height:1.4em}
+.sl2-msg{color:#c5bba7;font-size:14px;line-height:2;min-height:2em}
+.sl2-courses{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.sl2-courses button[aria-pressed="true"]{background:#c9a227;color:#171410}
+.sl2-result{border:1px solid #c9a227;background:#100e0a;padding:18px;margin-top:16px;color:#f1d39c;line-height:2;text-align:center}
+.sl2-result .sl2-line{font-size:19px;letter-spacing:.12em}
+.sl2-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px}
+</style>
+<div class="bl-shell" id="sl2App">
+<div class="bl-top"><strong>◈ THE SILENT LINE / MO-SL</strong><span class="bl-status" id="sl2Status">● STANDBY</span></div>
+<div class="bl-body">
+<div class="sl2-stage" id="sl2Stage">
+<div class="sl2-lamp" aria-hidden="true"></div>
+<div class="sl2-remain" id="sl2Remain" aria-live="off">――</div>
+<p class="sl2-msg" id="sl2Msg">回線は、まだ開いていない。</p>
+</div>
+<div class="sl2-courses" role="group" aria-label="沈黙のコース">
+<button type="button" class="sl2-course" data-sec="30" aria-pressed="true">30秒</button>
+<button type="button" class="sl2-course" data-sec="60" aria-pressed="false">60秒</button>
+<button type="button" class="sl2-course" data-sec="113" aria-pressed="false">113秒 ― 11.30</button>
+</div>
+<div class="bl-controls">
+<button type="button" id="sl2Start">回線を開く</button>
+<button type="button" id="sl2Close" class="secondary" disabled>回線を閉じる</button>
+<a class="btn bl-share bl-hidden" id="sl2Share" href="#" target="_blank" rel="noopener">沈黙をXで知らせる</a>
+</div>
+<div class="sl2-result bl-hidden" id="sl2Result" role="status" aria-live="polite">
+<div class="sl2-line" id="sl2Line">沈黙も、通信である。</div>
+<div id="sl2Doctrine">教義第II条「沈黙を裁くな。応答する自由と、応答しない自由を尊重する。」</div>
+<div id="sl2Special"></div>
+</div>
+<p class="bl-feedback" id="sl2Record" role="status" aria-live="polite"></p>
+<p class="sl2-note" id="sl2SeasonNote">12月31日は「年越しの沈黙」。23:58:07に113秒コースを始めると、沈黙のまま新年を迎えられる。※タイマーは端末の時計に基づく創作上の儀式であり、厳密な計測ではありません。達成・失敗の判定はなく、途中で閉じた沈黙も同じく記録されます。記録はこのブラウザー内のみに保存され、外部へ送信・投稿されることはありません。</p>
+</div>
+<div class="bl-ribbon">[ SILENT LINE NOTICE ] この演出はブラウザー内で完結します。音は鳴りません。沈黙が主題のためです。</div>
+</div>
+</section>
+<!-- /MO-ADD65 -->
 
 <section class="section" id="morse-transmitter">
 <div class="sectionhead"><span class="num">MT /</span><h2>MORSE TRANSMITTER<small>モールス発信機｜手動送信端末</small></h2><div class="goldline"></div></div>
@@ -1303,7 +1355,7 @@ window.__telDay = { isTelDay: isTelDay };
 <div class="mission-grid">
 <article class="mission-card"><span class="eyebrow">MISSION / 001</span><h3>FIRST CALL</h3><p>一日のどこかで「もしもし」と呼びかける。挨拶の相手を増やす、小さな通信実験。</p><small>STATUS: PROPOSED</small></article>
 <article class="mission-card"><span class="eyebrow">MISSION / 002</span><h3>WORLD TRANSMISSION</h3><p>世界の文化や通信をテーマに、ユーモアのある公開メッセージを制作する。著名人への大量メンションは行わない。</p><small>STATUS: PROPOSED</small></article>
-<article class="mission-card"><span class="eyebrow">MISSION / 003</span><h3>THE SILENT LINE</h3><p>返事を求めないメッセージを考える日。発言する自由と、沈黙する自由を体験する。</p><small>STATUS: PROPOSED</small></article>
+<article class="mission-card"><span class="eyebrow">MISSION / 003</span><h3>THE SILENT LINE</h3><p>返事を求めないメッセージを考える日。発言する自由と、沈黙する自由を体験する。</p><small>STATUS: OPEN ― 実施装置が開通した</small><p><a href="#silent-line">実施装置はこちら ― 沈黙の回線</a></p></article>
 <article class="mission-card"><span class="eyebrow">MISSION / 004</span><h3>THE SIGNAL ARCHIVE</h3><p>許可を得た名言、迷言、交流の記録をアーカイブ化する。引用・公開前の同意を重視する。</p><small>STATUS: PROPOSED</small></article>
 </div><div class="mission-notice">中央通信局の活動計画は構想段階です。実施日・担当者・参加人数は現時点で確定していません。</div>
 <a class="section-jump" href="#join">参加方法を見る ↗</a></section>
@@ -6313,5 +6365,104 @@ renderRecord();
 window.__switchboard = { isOpen: isOpen, jstKey: jstKey, OPEN_AT: OPEN_AT, openCount: openCount, total: jacks.length };
 })();
 /* === /MO-ADD63 === */
+</script>
+<script>
+/* === MO-ADD65 2026-12-17: THE SILENT LINE — chosen silence, no pass/fail (additions only) === */
+(function () {
+var COURSES = [30, 60, 113];
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { y: j.getFullYear(), m: j.getMonth() + 1, d: j.getDate() };
+}
+function specialFor(now) {
+var j = jstParts(now);
+if (j.m === 12 && j.d === 31) return 'year-end';
+if (j.m === 11 && j.d === 30) return 'founding';
+return '';
+}
+function finishLine(kind, special) {
+if (special === 'year-end') return '年越しの沈黙。沈黙も、通信である。';
+return '沈黙も、通信である。';
+}
+window.__silentLine = { COURSES: COURSES, specialFor: specialFor, finishLine: finishLine };
+var stage = document.getElementById('sl2Stage');
+if (!stage) return;
+var statusEl = document.getElementById('sl2Status');
+var remainEl = document.getElementById('sl2Remain');
+var msgEl = document.getElementById('sl2Msg');
+var startBtn = document.getElementById('sl2Start');
+var closeBtn = document.getElementById('sl2Close');
+var resultEl = document.getElementById('sl2Result');
+var lineEl = document.getElementById('sl2Line');
+var specialEl = document.getElementById('sl2Special');
+var recordEl = document.getElementById('sl2Record');
+var shareEl = document.getElementById('sl2Share');
+var courseBtns = document.querySelectorAll('.sl2-course');
+var selected = 30, timer = null, remain = 0, elapsed = 0, running = false, paused = false;
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+function jstKey(now) { var j = jstParts(now); function p(n){return (n<10?'0':'')+n;} return j.y + '-' + p(j.m) + '-' + p(j.d); }
+function renderRecord() {
+var r = loadLog().silent;
+recordEl.textContent = r && r.count ? ('沈黙の記録 ' + r.count + ' 回 ／ 累計 ' + r.totalSec + ' 秒（初回 ' + r.first + '）') : 'まだ沈黙の記録はない。';
+}
+var special = specialFor(new Date());
+if (special === 'founding') stage.classList.add('sl2-founding');
+for (var i = 0; i < courseBtns.length; i++) {
+courseBtns[i].addEventListener('click', function () {
+if (running) return;
+selected = +this.getAttribute('data-sec');
+for (var k = 0; k < courseBtns.length; k++) courseBtns[k].setAttribute('aria-pressed', courseBtns[k] === this ? 'true' : 'false');
+remainEl.textContent = selected + ' 秒';
+});
+}
+function tick() {
+if (paused) return;
+elapsed += 1; remain -= 1;
+remainEl.textContent = Math.max(remain, 0) + ' 秒';
+if (remain <= 0) finish('complete');
+}
+function start() {
+if (running) return;
+running = true; paused = false; remain = selected; elapsed = 0;
+resultEl.classList.add('bl-hidden'); shareEl.classList.add('bl-hidden');
+stage.classList.add('sl2-quiet');
+statusEl.textContent = '● SILENT ― 回線開放中';
+msgEl.textContent = '何も送らなくてよい。回線は開いている。';
+remainEl.textContent = remain + ' 秒';
+startBtn.disabled = true; closeBtn.disabled = false;
+timer = setInterval(tick, 1000);
+}
+function finish(kind) {
+if (!running) return;
+running = false;
+if (timer) clearInterval(timer); timer = null;
+stage.classList.remove('sl2-quiet');
+statusEl.textContent = '● STANDBY';
+startBtn.disabled = false; closeBtn.disabled = true;
+remainEl.textContent = '――';
+msgEl.textContent = kind === 'complete' ? '沈黙を守り切った。' : '沈黙を終えた。それも、選んだ通信だ。';
+var sp = specialFor(new Date());
+lineEl.textContent = finishLine(kind, sp);
+specialEl.textContent = sp === 'founding' ? '「もしもし、聞こえていますか。我々は、応答のない世界にも呼びかける。」―― 第一声より' : (sp === 'year-end' ? '年越しの沈黙として記録した。' : '');
+resultEl.classList.remove('bl-hidden');
+var L = loadLog(); var key = jstKey(new Date());
+var r = L.silent && L.silent.count ? L.silent : { first: key, count: 0, totalSec: 0 };
+r.count += 1; r.totalSec += elapsed; r.last = key; L.silent = r; saveLog(L);
+shareEl.href = 'https://x.com/intent/post?text=' + encodeURIComponent('沈黙も、通信である。―― 沈黙の回線で ' + elapsed + ' 秒、送らないことを選んだ。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#silent-line');
+shareEl.classList.remove('bl-hidden');
+renderRecord();
+}
+startBtn.addEventListener('click', start);
+closeBtn.addEventListener('click', function () { finish('early'); });
+document.addEventListener('visibilitychange', function () {
+if (!running) return;
+paused = document.hidden;
+msgEl.textContent = paused ? '回線は開いたまま、一時停止している。' : '何も送らなくてよい。回線は開いている。';
+});
+remainEl.textContent = selected + ' 秒';
+renderRecord();
+})();
+/* === /MO-ADD65 === */
 </script>
 </body></html>
