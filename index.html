@@ -496,6 +496,27 @@
 <main id="top"><header class="hero"><canvas id="moWave" class="mo-wave" aria-hidden="true"></canvas><div class="hero-inner"><div><div class="eyebrow">[ SECURE CHANNEL // EST. 2026 ]</div><div class="mo-morse" aria-hidden="true"><span class="mo-lamp" id="moLamp"></span><span class="mo-morse-label">MORSE // MOSHI MOSHI</span></div><h1><span>MOSHIMATION</span><span>ORDER</span></h1><div class="rule"></div><p class="jcopy">我々は、応答のない世界にも呼びかける。</p><p class="desc">最初の通信は、たった一言から始まる。<br>世界の沈黙に向けて、今日も信号を送る。<br>これは支配のための結社ではない。対話のための結社である。</p><p class="desc">ここでできること——暗号を解き、周波数を合わせ、モールスを打ち、ダイヤルを回す。「通信」を体験する場所が、ここだ。</p><div class="buttons"><a class="btn gold" href="#command-center">📡 &nbsp; CENTRAL COMMAND</a><a class="btn" href="#transmission">TRANSMISSION</a><a class="btn" href="#manifesto">READ THE MANIFESTO</a></div><p class="micro">FIRST CALLER / POLICE HORITIUS<br>FOUNDING DATE: 2026.11.30<br>AUTHORIZATION CODE: MOSHI MOSHI</p><div class="mo-typebox"><span id="moTyped"></span><span class="mo-caret">&nbsp;</span></div></div><span class="hero-emblem"><span class="mo-pulse-anchor"><img class="mo-emblem-img" src="assets/emblem.png" alt="アンティーク電話、電波、長い月桂樹の黄金紋章"><span class="mo-ring"></span><span class="mo-ring mo-r2"></span></span></span></div></header>
 <div class="mo-ticker" aria-hidden="true"><div class="mo-ticker-track"><span>もしもし、聞こえていますか。 ◈ 我々は、応答のない世界にも呼びかける。 ◈ 第一条 呼びかけよ。 ◈ 第二条 沈黙を裁くな。 ◈ 第三条 声を奪うな。 ◈ 第四条 疑うことを恐れるな。 ◈ 第五条 最後は笑え。 ◈ 認証語は一つ。「もしもし」。 ◈ FOUNDING DATE: 2026.11.30 ◈ 本日の周波数は、通信時計で確認せよ。 ◈ </span><span>もしもし、聞こえていますか。 ◈ 我々は、応答のない世界にも呼びかける。 ◈ 第一条 呼びかけよ。 ◈ 第二条 沈黙を裁くな。 ◈ 第三条 声を奪うな。 ◈ 第四条 疑うことを恐れるな。 ◈ 第五条 最後は笑え。 ◈ 認証語は一つ。「もしもし」。 ◈ FOUNDING DATE: 2026.11.30 ◈ 本日の周波数は、通信時計で確認せよ。 ◈ </span></div></div>
 
+<!-- MO-ADD64: Telephone Founding Day banner, Dec 16 JST only -->
+<style>
+.mo-telday{display:none;max-width:1100px;margin:28px auto 0;padding:22px 26px;border:1px solid #c9a227;background:linear-gradient(135deg,#19160f,#0b0c0f 60%);text-align:center;box-shadow:inset 0 0 55px #c7a4570a}
+.mo-telday.mo-on{display:block}
+.mo-telday .td-k{font:10px 'Space Mono',monospace;letter-spacing:.3em;color:#d7b771}
+.mo-telday .td-t{font-size:clamp(20px,3vw,28px);letter-spacing:.18em;color:#f1d39c;margin:8px 0 4px}
+.mo-telday .td-b{font-size:13px;color:#c5bba7;line-height:2}
+</style>
+<div class="mo-telday" id="moTelDay" role="note"><div class="td-k">◈ DECEMBER 16 ◈</div><div class="td-t">電話創業の日</div><div class="td-b">1890年12月16日、日本で最初の電話が開通した。<br>もしもし、聞こえていますか。</div></div>
+<script>
+/* === MO-ADD64: show only on Dec 16 JST === */
+(function () {
+function isTelDay(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return j.getMonth() === 11 && j.getDate() === 16;
+}
+var el = document.getElementById('moTelDay');
+if (el && isTelDay(new Date())) el.classList.add('mo-on');
+window.__telDay = { isTelDay: isTelDay };
+})();
+</script>
 <nav class="part-guide" aria-label="サイト構成ガイド"><a href="#part-hq">PART 01 司令室</a><a href="#part-story">PART 02 物語</a><a href="#part-experience">PART 03 体験</a><a href="#part-record">PART 04 証明と記録</a><a href="#part-join">PART 05 参加</a></nav>
 <section class="section part-divider" id="part-hq"><div class="sectionhead"><span class="num">PART 01 /</span><h2>HEADQUARTERS<small>第一部｜司令室</small></h2><div class="goldline"></div></div><p class="chapter-intro">すべての回線は、ここから始まる。中央通信司令室が、このサイト全体の入口だ。</p></section>
 <section class="section" id="command-center">
