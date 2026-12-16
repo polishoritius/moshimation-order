@@ -621,7 +621,7 @@
 <a class="sw-jack" href="log.html" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">25</span><span class="sw-name">MY SIGNAL LOG</span><span class="sw-jp">受信記録</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack sw-sealed" href="log.html#year-end-report" data-sw-sealed="1"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">26</span><span class="sw-name">YEAR-END SIGNAL REPORT</span><span class="sw-jp">年末通信総括</span><span class="sw-state">SEALED ― 12月20日開局</span></a>
 </div>
-<div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中（12月20日開局）</span></div>
+<div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中（12月20日11:30開局）</span></div>
 </div>
 <p class="bl-feedback" id="swRecord" role="status" aria-live="polite"></p>
 </div>
@@ -719,7 +719,7 @@
 <div class="bl-shell" id="amApp">
 <div class="bl-top"><strong>◈ ANSWERING MACHINE / MO-AM</strong><span class="bl-status" id="amStatus">● SEALED</span></div>
 <div class="bl-body">
-<div id="amSealed" class="am-sealed">―― 年末の留守電は2026年12月20日に開く。<br>始声者は12月30日の月例通信第2号「年末通信」の準備のため不在。<br>それまで、回線は沈黙している。 ――</div>
+<div id="amSealed" class="am-sealed">―― 年末の留守電は2026年12月20日11:30に開く。<br>始声者は12月30日の月例通信第2号「年末通信」の準備のため不在。<br>それまで、回線は沈黙している。 ――</div>
 <div id="amMain" class="bl-hidden">
 <p class="am-greeting">こちらはMOSHIMATION ORDER、始声者の留守番電話です。ただいま不在のため、伝言を承ります。発信音のあとに、短くどうぞ。</p>
 <div class="bl-inputrow"><input id="amInput" type="text" maxlength="100" placeholder="伝言をどうぞ（100字まで）" autocomplete="off" aria-label="留守番電話への伝言"><button type="button" id="amSend">伝言を吹き込む</button></div>
@@ -5443,9 +5443,8 @@ saveLog(L);
 renderRecord();
 }
 
-/* sealed until Dec 20, 2026 (JST) — same pattern as YEAR-END SIGNAL REPORT */
-var today = jstKey(new Date());
-if (today < '2026-12-20') return;
+/* MO-ADD64: sealed until 2026-12-20 11:30 JST — unified year-end opening */
+if (Date.now() < Date.parse('2026-12-20T11:30:00+09:00')) return;
 sealedEl.classList.add('bl-hidden');
 mainEl.classList.remove('bl-hidden');
 statusEl.textContent = '● ANSWERING';
@@ -5550,7 +5549,8 @@ return { special: '', text: LINES[((dayNum(key) % 30) + 30) % 30] };
 }
 /* state at a JST parts object: sealed / founding (all-day) / open (11:30-11:41) / closed */
 function stateAt(p) {
-if (p.key < OPEN_DATE) return 'sealed';
+/* MO-ADD64: sealed until 2026-12-20 11:30 JST; reception window unchanged */
+if (p.key < OPEN_DATE || (p.key === OPEN_DATE && p.h * 60 + p.mi < 690)) return 'sealed';
 if (p.mo === 11 && p.da === 30) return 'founding';
 var mins = p.h * 60 + p.mi;
 return (mins >= 690 && mins < 701) ? 'open' : 'closed';
@@ -6247,31 +6247,32 @@ window.__signalCalendar = { buildIcs: buildIcs, EVENTS: EVENTS };
 <script>
 /* === MO-ADD63 2026-12-16: SWITCHBOARD — lamp board for every device (additions only) === */
 (function () {
-var OPEN_DATE = '2026-12-20';
+/* MO-ADD64: lamps open at 2026-12-20 11:30 JST */
+var OPEN_AT = Date.parse('2026-12-20T11:30:00+09:00');
 function jstKey(now) {
 var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
 function p(n) { return (n < 10 ? '0' : '') + n; }
 return j.getFullYear() + '-' + p(j.getMonth() + 1) + '-' + p(j.getDate());
 }
-function isOpen(sealed, key) { return !sealed || key >= OPEN_DATE; }
+function isOpen(sealed, nowMs) { return !sealed || nowMs >= OPEN_AT; }
 function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
 function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
 var grid = document.getElementById('swGrid');
 var statusEl = document.getElementById('swStatus');
 var recordEl = document.getElementById('swRecord');
-if (!grid) { window.__switchboard = { isOpen: isOpen, jstKey: jstKey, OPEN_DATE: OPEN_DATE }; return; }
+if (!grid) { window.__switchboard = { isOpen: isOpen, jstKey: jstKey, OPEN_AT: OPEN_AT }; return; }
 var key = jstKey(new Date());
 var jacks = grid.querySelectorAll('.sw-jack');
 var openCount = 0;
 for (var i = 0; i < jacks.length; i++) {
 var sealed = jacks[i].getAttribute('data-sw-sealed') === '1';
 var stateEl = jacks[i].querySelector('.sw-state');
-if (isOpen(sealed, key)) {
+if (isOpen(sealed, Date.now())) {
 openCount++;
 jacks[i].classList.remove('sw-sealed');
 if (stateEl) stateEl.textContent = 'OPEN ― 開通';
 } else if (stateEl) {
-stateEl.textContent = 'SEALED ― 12月20日開局';
+stateEl.textContent = 'SEALED ― 12月20日11:30開局';
 }
 }
 if (statusEl) statusEl.textContent = '● ' + openCount + ' / ' + jacks.length + ' LINES OPEN';
@@ -6288,7 +6289,7 @@ var r = L.switchboard && L.switchboard.count ? L.switchboard : { first: key, cou
 r.count += 1; r.last = key; L.switchboard = r; saveLog(L);
 });
 renderRecord();
-window.__switchboard = { isOpen: isOpen, jstKey: jstKey, OPEN_DATE: OPEN_DATE, openCount: openCount, total: jacks.length };
+window.__switchboard = { isOpen: isOpen, jstKey: jstKey, OPEN_AT: OPEN_AT, openCount: openCount, total: jacks.length };
 })();
 /* === /MO-ADD63 === */
 </script>

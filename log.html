@@ -483,11 +483,11 @@
 
 <section class="section" id="year-end-report">
 <div class="sectionhead"><span class="num">YR /</span><h2>YEAR-END SIGNAL REPORT<small>年末通信総括｜2026年の受信成績</small></h2><div class="goldline"></div></div>
-<p class="chapter-intro">2026年の受信活動を、この端末の記録から集計する。期間限定の通信成績表。開示は2026年12月20日から。</p>
+<p class="chapter-intro">2026年の受信活動を、この端末の記録から集計する。期間限定の通信成績表。開示は2026年12月20日11:30から。</p>
 <div class="bl-shell" id="yerApp">
 <div class="bl-top"><strong>◈ YEAR-END REPORT / MO-YR2026</strong><span class="bl-status" id="yerStatus">● SEALED</span></div>
 <div class="bl-body">
-<div id="yerSealed" class="yer-sealed">―― 開示は2026年12月20日。年末の回線が開くまで、受信を続けよ。 ――</div>
+<div id="yerSealed" class="yer-sealed">―― 開示は2026年12月20日11:30。年末の回線が開くまで、受信を続けよ。 ――</div>
 <div id="yerMain" class="bl-hidden">
 <div class="yer-rank"><div class="rk" id="yerRank">―</div><div class="sc" id="yerScore">SCORE 0</div></div>
 <div id="yerRows"></div>
@@ -563,8 +563,8 @@
     function p(n) { return (n < 10 ? '0' : '') + n; }
     return j.getFullYear() + '-' + p(j.getMonth() + 1) + '-' + p(j.getDate());
   }
-  var today = jstKey(new Date());
-  if (today < '2026-12-20') return; /* sealed until Dec 20 */
+  /* MO-ADD64: sealed until 2026-12-20 11:30 JST */
+  if (Date.now() < Date.parse('2026-12-20T11:30:00+09:00')) return;
   function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
   var L = loadLog();
   var rows = [];
