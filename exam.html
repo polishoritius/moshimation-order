@@ -634,7 +634,7 @@
     if (!L.exam || score > L.exam.score) { L.exam = { score: score, title: title, date: jstKey(new Date()) }; saveLog(L); }
     paintStatus();
     var share = document.getElementById('examShare');
-    share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜検定】MOSHIMATION 検定で 5問中 ' + score + ' 問正解、称号「' + title + '」を授与された。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
+    share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜検定】MOSHIMATION 検定で 5問中 ' + score + ' 問正解、称号「' + title + '」を授与された。\n#MOSHIMATION_ORDER') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
   });
   document.getElementById('examRetry').addEventListener('click', function () {
     graded = false; picked = [-1, -1, -1, -1, -1];

@@ -517,7 +517,7 @@
 <p class="bl-complete">◈ RECEPTION COMPLETE / ALL STAGES CLEAR</p>
 <h3 class="bl-heading">受信完了</h3>
 <div class="bl-data"><br>もしもし、聞こえていますか。声は届かなくても、呼びかける自由は誰にも奪えない。</div>
-<div class="bl-controls"><a class="bl-share" id="blShare" href="https://x.com/intent/post?text=%E3%82%82%E3%81%97%E3%82%82%E3%81%97%E3%80%81%E5%8F%97%E4%BF%A1%E5%AE%8C%E4%BA%86%E3%80%82BLACK%20LINE%E3%82%92%E3%82%AF%E3%83%AA%E3%82%A2%E3%81%97%E3%81%9F%E3%80%82%23%E3%82%82%E3%81%97%E3%82%82%E3%81%97%E5%8F%97%E4%BF%A1%E4%B8%AD" target="_blank" rel="noopener noreferrer">Xでシェアする</a><button type="button" id="blResetAll" class="secondary">RESTART</button></div>
+<div class="bl-controls"><a class="bl-share" id="blShare" href="https://x.com/intent/post?text=%E3%82%82%E3%81%97%E3%82%82%E3%81%97%E3%80%81%E5%8F%97%E4%BF%A1%E5%AE%8C%E4%BA%86%E3%80%82BLACK%20LINE%E3%82%92%E3%82%AF%E3%83%AA%E3%82%A2%E3%81%97%E3%81%9F%E3%80%82%23MOSHIMATION_ORDER" target="_blank" rel="noopener noreferrer">Xでシェアする</a><button type="button" id="blResetAll" class="secondary">RESTART</button></div>
 <p class="bl-copy">シェアは、自分の意思で投稿するものです。外部への投稿は自動で行われません。</p>
 </div>
 <p class="bl-feedback" id="blFeedback" role="status" aria-live="polite"></p>
@@ -693,7 +693,7 @@ function jstKey(d) { var j = new Date(d.getTime() + (d.getTimezoneOffset() + 540
       }
     });
     var share = document.getElementById('bl4Share');
-    share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜BLACK LINE STAGE 04】二重回線を復号した。通信は、終わらない。\n#もしもし受信中') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
+    share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜BLACK LINE STAGE 04】二重回線を復号した。通信は、終わらない。\n#MOSHIMATION_ORDER') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
     document.getElementById('bl4Form2').addEventListener('submit', function (e) {
       e.preventDefault();
       if (!unlocked) return;
@@ -737,7 +737,7 @@ var L = loadLog();
       hb5.textContent = hc5 >= hints5.length ? 'ヒントは以上' : 'ヒントを見る（' + (hc5 + 1) + '/3）';
       if (hc5 >= hints5.length) hb5.disabled = true;
     });
-    share(document.getElementById('bl5Share'), '【MOSHIMATION ORDER｜BLACK LINE STAGE 05】年代記の鍵で、未来通信を復号した。\n#もしもし受信中');
+    share(document.getElementById('bl5Share'), '【MOSHIMATION ORDER｜BLACK LINE STAGE 05】年代記の鍵で、未来通信を復号した。\n#MOSHIMATION_ORDER');
     bl5Form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (norm(document.getElementById('bl5Answer').value) === norm('ミライカラキコエル')) {
