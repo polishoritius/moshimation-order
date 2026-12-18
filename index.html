@@ -642,6 +642,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="log.html" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">25</span><span class="sw-name">MY SIGNAL LOG</span><span class="sw-jp">受信記録</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack sw-sealed" href="log.html#year-end-report" data-sw-sealed="1"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">26</span><span class="sw-name">YEAR-END SIGNAL REPORT</span><span class="sw-jp">年末通信総括</span><span class="sw-state">SEALED ― 12月20日開局</span></a>
 <a class="sw-jack" href="#silent-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">27</span><span class="sw-name">THE SILENT LINE</span><span class="sw-jp">沈黙の回線</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#operator-guide" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">28</span><span class="sw-name">OPERATOR'S GUIDE</span><span class="sw-jp">交換手の案内</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中（12月20日11:30開局）</span></div>
 </div>
@@ -651,6 +652,74 @@ window.__telDay = { isTelDay: isTelDay };
 </div>
 </section>
 <!-- /MO-ADD63 -->
+
+<!-- MO-ADD68 2026-12-18: OPERATOR'S GUIDE -->
+<section class="section" id="operator-guide">
+<div class="sectionhead"><span class="num">OG /</span><h2>OPERATOR'S GUIDE<small>交換手の案内｜どちらへお繋ぎしますか</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">「もしもし、どちらへお繋ぎしますか。」装置が増えた今、行き先に迷うのは自然なことだ。三つの問いに答えれば、交換手が今のあなたに合う回線を一つ、予備をもう一つ勧める。勧めは強制ではない。答え直しはいつでもできる。</p>
+<style>
+.og-shell{border:1px solid #57471f;background:radial-gradient(120% 90% at 50% 0%,#241d12 0%,#14110c 55%,#0a0908 100%);padding:20px 16px;box-shadow:inset 0 1px 0 rgba(232,217,160,.22),0 18px 40px rgba(0,0,0,.55)}
+.og-voice{text-align:center;color:#e8d9a0;font-size:1.05rem;letter-spacing:.08em;margin:4px 0 18px}
+.og-voice .og-receiver{font-size:1.6rem;color:#c9a227;display:block;margin-bottom:6px}
+.og-q{margin:0 0 16px}
+.og-q legend,.og-q .og-qlabel{color:#c9a227;letter-spacing:.14em;font-size:.82rem;margin-bottom:8px}
+.og-opts{display:flex;flex-wrap:wrap;gap:8px}
+.og-opt{border:1px solid rgba(197,164,94,.45);background:rgba(0,0,0,.35);color:#e8d9a0;padding:10px 16px;cursor:pointer;font-size:.92rem;transition:border-color .2s,background .2s}
+.og-opt:hover{border-color:#c9a227}
+.og-opt[aria-pressed="true"]{background:rgba(201,162,39,.18);border-color:#c9a227;color:#fff3c4}
+.og-ticket{border:1px dashed #c9a227;background:#0d0b09;padding:16px;margin-top:18px}
+.og-ticket-k{color:#9a8a68;letter-spacing:.25em;font-size:.7rem;text-align:center}
+.og-dest{display:block;border:1px solid rgba(197,164,94,.4);padding:14px;margin-top:12px;text-decoration:none;color:#e8d9a0}
+.og-dest:hover{border-color:#c9a227;background:rgba(201,162,39,.08)}
+.og-dest .og-role{font-size:.7rem;letter-spacing:.2em;color:#9a8a68}
+.og-dest .og-name{font-family:Georgia,serif;font-size:1.05rem;letter-spacing:.05em}
+.og-dest .og-jp{color:#c5bba7;font-size:.85rem}
+.og-dest .og-reason{display:block;margin-top:6px;color:#c5bba7;font-size:.88rem;line-height:1.7}
+.og-dest .og-go{display:block;margin-top:8px;color:#c9a227;font-size:.85rem;letter-spacing:.1em}
+.og-season{border:1px solid #57471f;padding:12px 14px;margin-top:14px;color:#c5bba7;font-size:.88rem;line-height:1.8}
+.og-season a{color:#e8d9a0}
+.og-note{color:#9a8a68;font-size:.78rem;line-height:1.8;margin-top:14px}
+</style>
+<div class="bl-shell" id="ogApp">
+<div class="bl-top"><strong>◈ OPERATOR'S GUIDE / MO-OG</strong><span class="bl-status" id="ogStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="og-shell">
+<p class="og-voice"><span class="og-receiver" aria-hidden="true">☎</span>もしもし、どちらへお繋ぎしますか。</p>
+<div class="og-q" role="group" aria-label="問い1 いまの目的">
+<div class="og-qlabel">問い 1 ― いまの目的は？</div>
+<div class="og-opts">
+<button type="button" class="og-opt" data-og-q="purpose" data-og-v="quiet" aria-pressed="false">静かに過ごしたい</button>
+<button type="button" class="og-opt" data-og-q="purpose" data-og-v="think" aria-pressed="false">頭を使いたい</button>
+<button type="button" class="og-opt" data-og-q="purpose" data-og-v="send" aria-pressed="false">誰かへ言葉を送りたい</button>
+<button type="button" class="og-opt" data-og-q="purpose" data-og-v="take" aria-pressed="false">何か持ち帰りたい</button>
+</div></div>
+<div class="og-q" role="group" aria-label="問い2 使える時間">
+<div class="og-qlabel">問い 2 ― 使える時間は？</div>
+<div class="og-opts">
+<button type="button" class="og-opt" data-og-q="time" data-og-v="1" aria-pressed="false">1分</button>
+<button type="button" class="og-opt" data-og-q="time" data-og-v="5" aria-pressed="false">5分</button>
+<button type="button" class="og-opt" data-og-q="time" data-og-v="deep" aria-pressed="false">じっくり</button>
+</div></div>
+<div class="og-q" role="group" aria-label="問い3 音を出せるか">
+<div class="og-qlabel">問い 3 ― 音を出せますか？</div>
+<div class="og-opts">
+<button type="button" class="og-opt" data-og-q="sound" data-og-v="yes" aria-pressed="false">出せる</button>
+<button type="button" class="og-opt" data-og-q="sound" data-og-v="no" aria-pressed="false">出せない</button>
+</div></div>
+<div class="og-ticket bl-hidden" id="ogResult" role="status" aria-live="polite">
+<div class="og-ticket-k">― 交換手の伝票 / OPERATOR'S TICKET ―</div>
+<a class="og-dest" id="ogPrimary" href="#silent-line"><span class="og-role">お勧めの回線</span><br><span class="og-name" id="ogPrimaryName"></span> <span class="og-jp" id="ogPrimaryJp"></span><span class="og-reason" id="ogPrimaryReason"></span><span class="og-go">この回線へ跳ぶ →</span></a>
+<a class="og-dest" id="ogSecondary" href="#umbrella-line"><span class="og-role">予備の回線</span><br><span class="og-name" id="ogSecondaryName"></span> <span class="og-jp" id="ogSecondaryJp"></span><span class="og-reason" id="ogSecondaryReason"></span><span class="og-go">この回線へ跳ぶ →</span></a>
+</div>
+<div class="og-season bl-hidden" id="ogSeason"></div>
+<p class="bl-feedback" id="ogRecord" role="status" aria-live="polite"></p>
+<p class="og-note">※この案内は静的な判定表によるもので、AIの相談や本物の交換手との会話ではありません。自由入力欄はなく、個人情報は集めません。案内を受けた記録はこのブラウザー内にのみ保存されます。</p>
+</div>
+</div>
+<div class="bl-ribbon">[ OPERATOR'S GUIDE NOTICE ] 勧めは強制ではありません。行き先は、いつでも自分で選べます。</div>
+</div>
+</section>
+<!-- /MO-ADD68 -->
 
 <section class="section" id="rotary-dial">
 <div class="sectionhead"><span class="num">RD /</span><h2>ROTARY DIAL<small>創立回線｜ダイヤルを回して、かける</small></h2><div class="goldline"></div></div>
@@ -6470,4 +6539,131 @@ renderRecord();
 })();
 /* === /MO-ADD65 === */
 </script>
+<script>
+/* === MO-ADD68 2026-12-18: OPERATOR'S GUIDE — three questions, one recommendation (additions only) === */
+(function () {
+var OPEN_AT = Date.parse('2026-12-20T11:30:00+09:00');
+var DEVICES = {
+silent: { name: 'THE SILENT LINE', jp: '沈黙の回線', href: '#silent-line', reason: '回線を開いたまま、何も送らない。30秒から選べる、静けさそのものの通信だ。' },
+umbrella: { name: 'UMBRELLA LINE', jp: '傘の回線', href: '#umbrella-line', reason: '今日の天気で傘が開き、誰か一人を濡らさないための一行が届く。' },
+constellation: { name: 'CONSTELLATION LINE', jp: '星図回線', href: '#constellation-line', reason: '始声者と構成員の星を自由な順に結ぶ。急がず眺める回線だ。' },
+cipher: { name: 'DAILY CIPHER', jp: '日替わり暗号', href: '#daily-cipher', reason: '今日の暗号を解く。短くても、頭はしっかり使う。' },
+freq: { name: 'FREQ EXPLORER', jp: '周波数探索', href: '#freq-explorer', reason: '周波数を合わせて秘匿された通信を探す。音なしでも進められる。' },
+training: { name: 'SIGNAL TRAINING', jp: '受信訓練所', href: '#signal-training', reason: 'モールス信号を聴き取り、受信技能の認定を目指す。音が出せる今こそ。', sound: true },
+tour: { name: 'GRAND TOUR', jp: '横断指令', href: '#grand-tour', reason: '装置を横断して印を集める。じっくり回るならこれだ。' },
+exam: { name: 'ORDER EXAMINATION', jp: 'MOSHIMATION 検定', href: 'exam.html', reason: '結社の知識を試す五問。称号が返ってくる。' },
+relay: { name: 'RELAY LINE', jp: '中継回線', href: '#relay-line', reason: '一行を書いてリンクで次の誰かへ託す。13人で一つの通信が完成する。' },
+capsule: { name: 'TIME CAPSULE', jp: '未来への通信', href: '#time-capsule', reason: '未来の誰かへ言葉を封緘する。送る相手は、まだ見ぬ受信者だ。' },
+calendar: { name: 'SIGNAL CALENDAR', jp: '回線暦', href: '#signal-calendar', reason: '節目の日を選んで、暦として持ち帰れる。' },
+cert: { name: 'FOUNDING CERTIFICATE', jp: '創立記念受信証', href: '#founding-cert', reason: '自分の名とシリアル入りの受信証を受け取る。' },
+ringtone: { name: 'SIGNAL RINGTONE', jp: '回線の着信音', href: '#signal-ringtone', reason: '言葉をモールス符号の着信音にして、WAVで持ち帰れる。', sound: true },
+answering: { name: 'ANSWERING MACHINE', jp: '留守番電話', href: '#answering-machine', reason: '不在の始声者へ伝言を吹き込むと、応答の一行が返る。', sealed: true },
+line1130: { name: 'THE 11:30 LINE', jp: '11時30分の回線', href: '#line-1130', reason: '毎日11:30から11分だけ開く回線。その日の一行を受け取る。', sealed: true },
+yearend: { name: 'YEAR-END SIGNAL REPORT', jp: '年末通信総括', href: 'log.html#year-end-report', reason: '今年の受信記録を総括し、階級とスコアを受け取る。', sealed: true },
+monthly: { name: 'MONTHLY TRANSMISSION', jp: '月例通信', href: '#monthly-transmission', reason: '毎月30日の通信。第2号「年末通信」は12月30日に開く。' },
+rotary: { name: 'ROTARY DIAL', jp: '創立回線', href: '#rotary-dial', reason: '結社が生まれた日の番号「11-30」を回す。第一声に連なる回線だ。' }
+};
+function basePick(purpose, time, sound) {
+var snd = sound === 'yes';
+if (purpose === 'quiet') {
+if (time === '1') return ['silent', 'umbrella'];
+if (time === '5') return ['silent', 'constellation'];
+return ['constellation', 'silent'];
+}
+if (purpose === 'think') {
+if (time === '1') return ['cipher', 'freq'];
+if (time === '5') return snd ? ['training', 'cipher'] : ['cipher', 'freq'];
+return snd ? ['training', 'tour'] : ['tour', 'exam'];
+}
+if (purpose === 'send') {
+if (time === '1') return ['relay', 'umbrella'];
+if (time === '5') return ['relay', 'capsule'];
+return ['capsule', 'relay'];
+}
+if (time === '1') return ['calendar', 'cert'];
+if (time === '5') return snd ? ['ringtone', 'cert'] : ['cert', 'calendar'];
+return ['cert', 'calendar'];
+}
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { y: j.getFullYear(), m: j.getMonth() + 1, d: j.getDate() };
+}
+function seasonFor(now) {
+var j = jstParts(now);
+if (now.getTime() < OPEN_AT) return 'pre-open';
+if (j.m === 11 && j.d === 30) return 'founding';
+if (j.m === 12 && j.d === 30) return 'monthly';
+if (j.m === 12 && j.d >= 20) return 'year-end';
+return '';
+}
+function recommend(purpose, time, sound, now) {
+var pick = basePick(purpose, time, sound);
+var season = seasonFor(now || new Date());
+return { primary: DEVICES[pick[0]], secondary: DEVICES[pick[1]], primaryKey: pick[0], secondaryKey: pick[1], season: season };
+}
+window.__operatorGuide = { DEVICES: DEVICES, recommend: recommend, seasonFor: seasonFor, OPEN_AT: OPEN_AT };
+var app = document.getElementById('ogApp');
+if (!app) return;
+var statusEl = document.getElementById('ogStatus');
+var resultEl = document.getElementById('ogResult');
+var seasonEl = document.getElementById('ogSeason');
+var recordEl = document.getElementById('ogRecord');
+var opts = app.querySelectorAll('.og-opt');
+var answers = {};
+var lastTriple = '';
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+function jstKey(now) { var j = jstParts(now); function p(n){return (n<10?'0':'')+n;} return j.y + '-' + p(j.m) + '-' + p(j.d); }
+function renderRecord() {
+var r = loadLog().operator;
+recordEl.textContent = r && r.count ? ('交換手の案内を受けた回数 ' + r.count + ' 回（初回 ' + r.first + '）') : 'まだ案内を受けていない。三つの問いに答えてみよ。';
+}
+function fill(prefix, dev) {
+document.getElementById(prefix).href = dev.href;
+document.getElementById(prefix + 'Name').textContent = dev.name;
+document.getElementById(prefix + 'Jp').textContent = '｜' + dev.jp;
+document.getElementById(prefix + 'Reason').textContent = dev.reason;
+}
+function renderSeason(season) {
+var html = '';
+if (season === 'pre-open') html = 'なお、12月20日11:30に年末の三回線（留守番電話・11時30分の回線・年末通信総括）が開く。開局までは封緘中だ。日付は <a href="#signal-calendar">回線暦</a> で持ち帰れる。';
+else if (season === 'year-end') html = '年末の三回線が開いている。優先してお繋ぎするなら <a href="#answering-machine">留守番電話</a>、<a href="#line-1130">11時30分の回線</a>、<a href="log.html#year-end-report">年末通信総括</a> だ。';
+else if (season === 'monthly') html = '今日は月例通信の日だ。<a href="#monthly-transmission">月例通信</a> への案内も添える。';
+else if (season === 'founding') html = '今日は創立記念日。第一声に連なる <a href="#rotary-dial">創立回線</a> と <a href="#founding-cert">創立記念受信証</a> を優先してお繋ぎする。';
+seasonEl.innerHTML = html;
+if (html) seasonEl.classList.remove('bl-hidden'); else seasonEl.classList.add('bl-hidden');
+}
+function update() {
+if (!answers.purpose || !answers.time || !answers.sound) return;
+var rec = recommend(answers.purpose, answers.time, answers.sound, new Date());
+fill('ogPrimary', rec.primary);
+fill('ogSecondary', rec.secondary);
+resultEl.classList.remove('bl-hidden');
+renderSeason(rec.season);
+statusEl.textContent = '● CONNECTING ― ' + rec.primary.name;
+var triple = answers.purpose + '/' + answers.time + '/' + answers.sound;
+if (triple !== lastTriple) {
+lastTriple = triple;
+var L = loadLog(); var key = jstKey(new Date());
+var r = L.operator && L.operator.count ? L.operator : { first: key, count: 0 };
+r.count += 1; r.last = key; r.lastDest = rec.primaryKey; L.operator = r; saveLog(L);
+renderRecord();
+}
+}
+for (var i = 0; i < opts.length; i++) {
+opts[i].addEventListener('click', function () {
+var q = this.getAttribute('data-og-q');
+answers[q] = this.getAttribute('data-og-v');
+for (var k = 0; k < opts.length; k++) {
+if (opts[k].getAttribute('data-og-q') === q) opts[k].setAttribute('aria-pressed', opts[k] === this ? 'true' : 'false');
+}
+update();
+});
+}
+renderSeason(seasonFor(new Date()));
+renderRecord();
+})();
+/* === /MO-ADD68 === */
+</script>
 </body></html>
+
