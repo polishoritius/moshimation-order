@@ -481,6 +481,39 @@
 </div>
 </section>
 
+<!-- MO-ADD70 2026-12-19: SIGNAL ENVELOPE -->
+<section class="section" id="signal-envelope">
+<div class="sectionhead"><span class="num">SE /</span><h2>SIGNAL ENVELOPE<small>受信記録の封筒｜足跡を持ち帰る</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">この端末に積み上がった受信記録を、封筒ファイルに封じて持ち帰る。別の端末で開けば、続きから通信できる。封筒の中身は平文だ。他人へ渡さないこと。</p>
+<style>
+.env-face{border:1px solid rgba(197,164,94,.55);background:linear-gradient(160deg,rgba(197,164,94,.10),rgba(0,0,0,.25));padding:26px 18px;text-align:center;position:relative;margin:14px 0}
+.env-face:before,.env-face:after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(197,164,94,.35)}
+.env-face:before{top:12px}.env-face:after{bottom:12px}
+.env-seal{width:58px;height:58px;margin:0 auto 10px;border-radius:50%;border:2px solid #c5a45e;color:#c5a45e;display:flex;align-items:center;justify-content:center;font-size:22px;background:radial-gradient(circle at 35% 35%,rgba(197,164,94,.35),rgba(0,0,0,.4))}
+.env-meta{color:#e8dcc0;font-size:.95rem;line-height:1.9}
+.env-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.env-check{display:flex;gap:8px;align-items:center;justify-content:center;color:#d8c9a3;font-size:.9rem;margin:8px 0}
+.env-preview{border:1px dashed rgba(197,164,94,.6);padding:14px;margin:14px 0;color:#e8dcc0;line-height:1.9;text-align:left}
+</style>
+<div class="bl-shell" id="envApp">
+<div class="bl-top"><strong>◈ SIGNAL ENVELOPE / MO-SE</strong><span class="bl-status" id="envStatus">● READY</span></div>
+<div class="bl-body">
+<div class="env-face"><div class="env-seal" aria-hidden="true">✦</div><div class="env-meta" id="envFace">封筒の表書きを読み取っている。</div></div>
+<label class="env-check"><input type="checkbox" id="envIncludeCapsule"> TIME CAPSULE の封書（自分の言葉）も封筒に含める（初期値は含めない）</label>
+<div class="env-row">
+<button class="btn" id="envExport" type="button">封筒に入れる ― 書き出す</button>
+<label class="btn" for="envFile" style="cursor:pointer">封筒を開く ― ファイルを選ぶ</label>
+<input type="file" id="envFile" accept=".json,application/json" style="display:none">
+</div>
+<div class="env-preview" id="envPreview" hidden></div>
+<div class="env-row"><button class="btn" id="envImport" type="button" hidden>確認した ― この封筒を取り込む</button></div>
+<p class="bl-feedback" id="envMsg" role="status" aria-live="polite"></p>
+<p class="bl-copy">取り込みは上書きではない。既存記録と封筒の中身を統合し、件数の多い方・日付の新しい方を残す。取り込む前に、現在の記録の封筒を控えとして自動で書き出す。パスワードや認証の記録は封筒に含めない。</p>
+</div>
+<div class="bl-ribbon">[ ENVELOPE NOTICE ] 封筒はこのブラウザー内で生成・開封されます。サーバー送信は行いません。</div>
+</div>
+</section>
+
 <section class="section" id="year-end-report">
 <div class="sectionhead"><span class="num">YR /</span><h2>YEAR-END SIGNAL REPORT<small>年末通信総括｜2026年の受信成績</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">2026年の受信活動を、この端末の記録から集計する。期間限定の通信成績表。開示は2026年12月20日11:30から。</p>
@@ -637,6 +670,122 @@ r.appendChild(a); r.appendChild(b); slList.appendChild(r);
   share.href = 'https://x.com/intent/post?text=' + encodeURIComponent('【MOSHIMATION ORDER｜年末通信総括】2026年の受信成績 ―― 階級「' + rank + '」、スコア ' + score + ' / 154。通信は、終わらない。\n#MOSHIMATION_ORDER') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/');
 })();
 /* === /MO-ADD35 === */
+</script>
+<script>
+/* === MO-ADD70 2026-12-19: SIGNAL ENVELOPE — export/import local records (additions only; scoring unchanged) === */
+(function () {
+'use strict';
+var ALLOW = ['mo-log-v1','mo-hq-v2','mo-freq-v1','mo-mt-record-v1'];
+var CAPSULE = 'mo-timecapsule-v1';
+var FORMAT = 'moshimation-signal-envelope';
+function isObj(v){return v!==null&&typeof v==='object'&&!Array.isArray(v);}
+function clone(v){return v===undefined?undefined:JSON.parse(JSON.stringify(v));}
+function stripSecrets(v){
+  if(Array.isArray(v)) return v.map(stripSecrets);
+  if(isObj(v)){var o={};Object.keys(v).forEach(function(k){if(/pass|secret|token|credential/i.test(k))return;o[k]=stripSecrets(v[k]);});return o;}
+  return v;
+}
+function countOf(records){
+  var n=0;Object.keys(records||{}).forEach(function(k){var v=records[k];
+    if(Array.isArray(v))n+=v.length;else if(isObj(v))n+=Object.keys(v).length;else if(v!==null&&v!==undefined)n+=1;});
+  return n;
+}
+function collect(includeCapsule){
+  var records={};var keys=ALLOW.concat(includeCapsule?[CAPSULE]:[]);
+  keys.forEach(function(k){try{var raw=localStorage.getItem(k);if(raw!==null)records[k]=stripSecrets(JSON.parse(raw));}catch(e){}});
+  return records;
+}
+function makeEnvelope(includeCapsule){
+  var records=collect(includeCapsule);
+  return {format:FORMAT,version:1,sealedAt:new Date().toISOString(),includesCapsule:!!includeCapsule,recordCount:countOf(records),records:records};
+}
+function validate(env){
+  if(!isObj(env))return '封筒の形をしていない。';
+  if(env.format!==FORMAT)return 'MOSHIMATION ORDER の封筒ではない。';
+  if(env.version!==1)return '未対応の封筒の版だ。';
+  if(!isObj(env.records))return '封筒の中身が壊れている。';
+  var keys=Object.keys(env.records);
+  if(!keys.length)return '封筒が空だ。';
+  for(var i=0;i<keys.length;i++){if(ALLOW.indexOf(keys[i])<0&&keys[i]!==CAPSULE)return '受け付けられない記録が混ざっている: '+keys[i];}
+  return null;
+}
+function merge(a,b){
+  if(a===undefined)return clone(b);
+  if(b===undefined)return clone(a);
+  if(Array.isArray(a)&&Array.isArray(b)){
+    var seen={},out=[];
+    a.concat(b).forEach(function(v){var s=JSON.stringify(v);if(!seen[s]){seen[s]=1;out.push(clone(v));}});
+    return out;
+  }
+  if(isObj(a)&&isObj(b)){var o={};Object.keys(a).concat(Object.keys(b)).forEach(function(k){if(!(k in o))o[k]=merge(a[k],b[k]);});return o;}
+  if(typeof a==='number'&&typeof b==='number')return Math.max(a,b);
+  if(typeof a==='boolean'||typeof b==='boolean')return !!(a||b);
+  if(typeof a==='string'&&typeof b==='string'){
+    if(/^\d{4}-\d{2}-\d{2}/.test(a)&&/^\d{4}-\d{2}-\d{2}/.test(b))return a>=b?a:b;
+    return a.length>=b.length?a:b;
+  }
+  return clone(a);
+}
+function importEnvelope(env){
+  var err=validate(env);if(err)throw new Error(err);
+  var before=collect(true);var beforeCount=countOf(before);
+  var merged={};
+  Object.keys(env.records).forEach(function(k){
+    var cur;try{var raw=localStorage.getItem(k);cur=raw===null?undefined:JSON.parse(raw);}catch(e){cur=undefined;}
+    merged[k]=stripSecrets(merge(cur,env.records[k]));
+  });
+  var afterCount=beforeCount;
+  Object.keys(merged).forEach(function(k){var tmp={};tmp[k]=merged[k];var old={};if(before[k]!==undefined)old[k]=before[k];afterCount+=countOf(tmp)-countOf(old);});
+  if(afterCount<beforeCount)throw new Error('統合で記録が減るため、取り込みを止めた。');
+  Object.keys(merged).forEach(function(k){localStorage.setItem(k,JSON.stringify(merged[k]));});
+  return {before:beforeCount,after:afterCount};
+}
+function download(env,prefix){
+  var blob=new Blob([JSON.stringify(env,null,2)],{type:'application/json'});
+  var a=document.createElement('a');var d=env.sealedAt.slice(0,10);
+  a.href=URL.createObjectURL(blob);a.download=(prefix||'moshimation-envelope')+'-'+d+'.json';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+}
+window.__signalEnvelope={makeEnvelope:makeEnvelope,validate:validate,merge:merge,importEnvelope:importEnvelope,countOf:countOf,collect:collect,ALLOW:ALLOW.slice()};
+var face=document.getElementById('envFace');if(!face)return;
+var msg=document.getElementById('envMsg'),preview=document.getElementById('envPreview'),importBtn=document.getElementById('envImport');
+var pending=null;
+function refreshFace(){
+  var records=collect(document.getElementById('envIncludeCapsule').checked);
+  var kinds=Object.keys(records).length;
+  face.textContent='この端末の記録 ― '+kinds+' 種類 ／ '+countOf(records)+' 件。封じれば、別の場所でも続きから通信できる。';
+}
+document.getElementById('envIncludeCapsule').addEventListener('change',refreshFace);
+refreshFace();
+document.getElementById('envExport').addEventListener('click',function(){
+  var env=makeEnvelope(document.getElementById('envIncludeCapsule').checked);
+  download(env);msg.textContent='封筒に封じた。記録 '+env.recordCount+' 件。大切に保管せよ。';
+  try{var L=JSON.parse(localStorage.getItem('mo-log-v1')||'{}')||{};var r=L.envelope&&L.envelope.count?L.envelope:{count:0};r.count+=1;r.last=env.sealedAt.slice(0,10);L.envelope=r;localStorage.setItem('mo-log-v1',JSON.stringify(L));}catch(e){}
+  refreshFace();
+});
+document.getElementById('envFile').addEventListener('change',function(ev){
+  var f=ev.target.files&&ev.target.files[0];if(!f)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var env;try{env=JSON.parse(String(reader.result));}catch(e){pending=null;importBtn.hidden=true;preview.hidden=false;preview.textContent='この封筒は開けない。ファイルが壊れているか、JSONではない。';return;}
+    var err=validate(env);
+    if(err){pending=null;importBtn.hidden=true;preview.hidden=false;preview.textContent='この封筒は受け付けられない。'+err;return;}
+    pending=env;preview.hidden=false;importBtn.hidden=false;
+    preview.textContent='封入日: '+(env.sealedAt||'不明')+' ／ 記録 '+countOf(env.records)+' 件（'+Object.keys(env.records).length+' 種類）'+(env.records[CAPSULE]?' ／ TIME CAPSULE の封書を含む':'')+'。取り込むと現在の記録と統合され、減ることはない。';
+  };
+  reader.readAsText(f);
+});
+importBtn.addEventListener('click',function(){
+  if(!pending)return;
+  try{
+    download(makeEnvelope(true),'moshimation-envelope-backup');
+    var res=importEnvelope(pending);
+    msg.textContent='封筒を取り込んだ。記録は '+res.before+' 件から '+res.after+' 件になった。控えの封筒も書き出した。ページを再読み込みすると記録に反映される。';
+    pending=null;importBtn.hidden=true;preview.hidden=true;refreshFace();
+  }catch(e){msg.textContent='取り込みを止めた。'+e.message;}
+});
+})();
 </script>
 <footer style="text-align:center;padding:26px 16px 40px;font-size:12px;color:#9a8a68"><a href="index.html">公式サイト</a>　｜　<a href="exam.html">検定 ORDER EXAMINATION</a>　｜　<a href="log.html">記録 MY SIGNAL LOG</a><br><br>※本サイトは創作コミュニティの世界観設定です。実際の会員制度・認証・秘匿通信を示すものではありません。</footer>
 </body></html>
