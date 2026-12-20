@@ -644,6 +644,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="#silent-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">27</span><span class="sw-name">THE SILENT LINE</span><span class="sw-jp">沈黙の回線</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#operator-guide" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">28</span><span class="sw-name">OPERATOR'S GUIDE</span><span class="sw-jp">交換手の案内</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="log.html#signal-envelope" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">29</span><span class="sw-name">SIGNAL ENVELOPE</span><span class="sw-jp">受信記録の封筒</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#officer-on-duty" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">30</span><span class="sw-name">OFFICER ON DUTY</span><span class="sw-jp">本日の当直通信員</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中（12月20日11:30開局）</span></div>
 </div>
@@ -1474,6 +1475,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-17</span><span class="e">沈黙の回線（THE SILENT LINE）を公開。</span></li>
 <li><span class="d">2026-12-18</span><span class="e">交換手の案内（OPERATOR'S GUIDE）を公開。中継回線は13人完成に。</span></li>
 <li><span class="d">2026-12-19</span><span class="e">受信記録の封筒（SIGNAL ENVELOPE）を公開。</span></li>
+<li><span class="d">2026-12-20</span><span class="e">年末三回線の開局日に、本日の当直通信員（OFFICER ON DUTY）を公開。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -1487,6 +1489,47 @@ window.__telDay = { isTelDay: isTelDay };
 <article class="archive-entry"><div class="tag">PROTOCOL / ACTIVE</div><div><h3>通信に関する基本原則</h3><p>呼びかける自由、応答しない自由、異論を述べる自由を相互に尊重する。</p></div></article>
 </div><p class="privacy">※上記はこの創作コミュニティの世界観設定・構想記録です。実際の対外通信実績や構成員認証を示すものではありません。</p>
 </section>
+
+<!-- MO-ADD72 2026-12-20: OFFICER ON DUTY -->
+<section class="section" id="officer-on-duty">
+<div class="sectionhead"><span class="num">OD /</span><h2>OFFICER ON DUTY<small>本日の当直通信員｜今日の顔</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">名簿は全員の一覧。ここは今日の一人。始声者と構成員12名が、番号順に日替わりで当直に立つ。13日で一巡し、誰も飛ばされない。同じ日は、誰が見ても同じ一人だ。</p>
+<style>
+.od-card{border:1px solid #57471f;background:radial-gradient(120% 90% at 50% 0%,#241d12 0%,#14110c 55%,#0a0908 100%);padding:22px 18px;box-shadow:inset 0 1px 0 rgba(232,217,160,.22),0 18px 40px rgba(0,0,0,.55);text-align:center}
+.od-date{color:#9a8a68;letter-spacing:.25em;font-size:.72rem}
+.od-no{font-family:Georgia,serif;color:#c9a227;letter-spacing:.3em;margin-top:10px}
+.od-name{font-family:Georgia,serif;color:#fff3c4;font-size:1.7rem;margin:6px 0 2px}
+.od-role{color:#e8d9a0;letter-spacing:.08em}
+.od-mission{color:#c5bba7;line-height:1.9;margin:14px auto;max-width:560px}
+.od-card img{max-width:min(520px,100%);width:100%;height:auto;border:1px solid rgba(197,164,94,.45);margin:8px auto;display:block}
+.od-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.od-next{color:#9a8a68;font-size:.85rem;margin-top:14px;line-height:1.8}
+</style>
+<div class="bl-shell" id="odApp">
+<div class="bl-top"><strong>◈ OFFICER ON DUTY / MO-OD</strong><span class="bl-status" id="odStatus">● ON DUTY</span></div>
+<div class="bl-body">
+<div class="od-card">
+<div class="od-date" id="odDate">当直表を読み取っている。</div>
+<div class="od-no" id="odNo">―</div>
+<div class="od-name" id="odName">―</div>
+<div class="od-role" id="odRole">―</div>
+<p class="od-mission" id="odMission"></p>
+<img id="odCard" alt="" loading="lazy">
+<div class="od-links">
+<a class="btn" id="odMember" href="members.html">この人の個別ページへ</a>
+<a class="btn" href="#member-registry">構成員名簿を見る</a>
+<a class="btn" href="members.html">構成員画廊へ</a>
+<a class="btn" id="odShare" href="#" target="_blank" rel="noopener">Xで共有する</a>
+</div>
+<p class="od-next" id="odNext"></p>
+<p class="bl-feedback" id="odRecord" role="status" aria-live="polite"></p>
+</div>
+<p class="bl-copy">当直は創作上の設定であり、実在の勤務や本人の在席を示すものではありません。表示は公開用構成員証の範囲に限ります。記録はこのブラウザー内にのみ保存されます。</p>
+</div>
+<div class="bl-ribbon">[ OFFICER ON DUTY NOTICE ] 当直は日付（日本時間）で決まります。毎年11月30日は始声者が当直に立ちます。</div>
+</div>
+</section>
+<!-- /MO-ADD72 -->
 
 <section class="section" id="member-registry">
 <div class="sectionhead"><h2>MEMBER REGISTRY<small>構成員名簿</small></h2><div class="goldline"></div></div>
@@ -6668,6 +6711,68 @@ renderSeason(seasonFor(new Date()));
 renderRecord();
 })();
 /* === /MO-ADD68 === */
+</script>
+<script>
+/* === MO-ADD72 2026-12-20: OFFICER ON DUTY — daily rotation, 13 officers (additions only) === */
+(function () {
+var OFFICERS = [
+{ no: 'FOUNDER', name: 'Police Horitius', role: '始声者', mission: '応答のない世界にも呼びかけること。声が届かなくても、呼びかける自由は誰にも奪えない。', card: 'assets/member-card-000-police.jpg', page: 'member-000.html' },
+{ no: 'No.001', name: 'SUMIRE', role: '親善広報大使', mission: 'MOSHIMATION ORDERの理念と魅力を広め、外部との友好的な交流を促進する。', card: 'assets/member-card-001-sumire.jpg', page: 'member-001.html' },
+{ no: 'No.002', name: 'なべこ', role: '広報統括官', mission: '結社の広報を統括し、その声をすべての回線へ届ける。', card: 'assets/member-card-002-nabeko.jpg', page: 'member-002.html' },
+{ no: 'No.003', name: '仮面しい', role: '暗躍挨拶卿', mission: '表に立たず、最初の挨拶を影から届け、回線の安寧を陰で支える。', card: 'assets/member-card-003-kamenshii.jpg', page: 'member-003.html' },
+{ no: 'No.004', name: 'まう', role: '極光爆撃隊長', mission: '極光のごとき笑いを放ち、すべての回線に朝の光を届ける。', card: 'assets/member-card-004-mau.jpg', page: 'member-004.html' },
+{ no: 'No.005', name: 'ビス', role: '機神創造師', mission: '機神を創り、鉄に魂を宿らせ、回線に新たな形を与える。', card: 'assets/member-card-005-bis.jpg', page: 'member-005.html' },
+{ no: 'No.006', name: 'Mia', role: '米国局長', mission: '太平洋の彼方の回線を統括し、新大陸の地より結社の声を届ける。', card: 'assets/member-card-006-mia.jpg', page: 'member-006.html' },
+{ no: 'No.007', name: 'うき', role: '東北支局長', mission: '東北の回線を統括し、北の大地より結社の声を届ける。', card: 'assets/member-card-007-uki.jpg', page: 'member-007.html' },
+{ no: 'No.008', name: 'ゆりカエル', role: '生命研究所長', mission: '生命の回線を統括し、命の最前線より結社の声を届ける。', card: 'assets/member-card-008-yurikaeru.jpg', page: 'member-008.html' },
+{ no: 'No.009', name: 'コガタペンギン', role: 'モチモチほっぺ管理士', mission: '小さき頬の柔らかさを守り、癒やしの回線より結社の声を届ける。', card: 'assets/member-card-009-kogatapenguin.jpg', page: 'member-009.html' },
+{ no: 'No.010', name: 'mop', role: '夜勤伝声官', mission: '夜の回線を統括し、静寂の時間より結社の声を届ける。', card: 'assets/member-card-010-mop.jpg', page: 'member-010.html' },
+{ no: 'No.011', name: 'Tanaka', role: '冬灯通信官', mission: '冬の回線を統括し、灯りの届かぬ場所へ結社の声を届ける。', card: 'assets/member-card-011-tanaka.svg', page: 'member-011.html' },
+{ no: 'No.012', name: 'YUKA', role: '炎灯通信官', mission: '炎の回線を統括し、冷えた夜に温かな声の灯を届ける。', card: 'assets/member-card-012-yuka.svg', page: 'member-012.html' }
+];
+var BASE = Date.UTC(2026, 11, 20);
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { y: j.getFullYear(), m: j.getMonth() + 1, d: j.getDate() };
+}
+function officerIndexFor(now) {
+var j = jstParts(now);
+if (j.m === 11 && j.d === 30) return 0;
+var diff = Math.round((Date.UTC(j.y, j.m - 1, j.d) - BASE) / 86400000);
+return ((diff % 13) + 13) % 13;
+}
+function jstKey(now) {
+var j = jstParts(now);
+function p(n) { return (n < 10 ? '0' : '') + n; }
+return j.y + '-' + p(j.m) + '-' + p(j.d);
+}
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+var now = new Date();
+var idx = officerIndexFor(now);
+var o = OFFICERS[idx];
+var next = OFFICERS[(idx + 1) % 13];
+var key = jstKey(now);
+var L = loadLog();
+var r = L.duty && L.duty.dates ? L.duty : { first: key, dates: [] };
+if (r.dates.indexOf(key) < 0) r.dates.push(key);
+r.count = r.dates.length; r.last = key; r.lastOfficer = o.name; L.duty = r; saveLog(L);
+function set(id, text) { var el = document.getElementById(id); if (el) el.textContent = text; }
+var jp = jstParts(now);
+set('odDate', jp.y + '年' + jp.m + '月' + jp.d + '日（日本時間）の当直');
+set('odNo', o.no); set('odName', o.name); set('odRole', o.role);
+set('odMission', '任務：' + o.mission);
+set('odNext', '明日の当直は ' + next.no + ' ' + next.name + '（' + next.role + '）。');
+set('odRecord', '当直表を見た日 ' + r.count + ' 日分（初回 ' + r.first + '）');
+var img = document.getElementById('odCard');
+if (img) { img.src = o.card; img.alt = o.name + ' 構成員証 PUBLIC EDITION'; }
+var member = document.getElementById('odMember');
+if (member) member.href = o.page;
+var share = document.getElementById('odShare');
+if (share) share.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent('もしもし。今日の当直通信員は ' + o.no + ' ' + o.name + '（' + o.role + '）。\n#MOSHIMATION_ORDER') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#officer-on-duty');
+window.__officerOnDuty = { officerIndexFor: officerIndexFor, OFFICERS: OFFICERS, today: o, key: key };
+})();
+/* === /MO-ADD72 === */
 </script>
 </body></html>
 
