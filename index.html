@@ -646,7 +646,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="log.html#signal-envelope" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">29</span><span class="sw-name">SIGNAL ENVELOPE</span><span class="sw-jp">受信記録の封筒</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#officer-on-duty" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">30</span><span class="sw-name">OFFICER ON DUTY</span><span class="sw-jp">本日の当直通信員</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
-<div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中（12月20日11:30開局）</span></div>
+<div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中</span></div>
 </div>
 <p class="bl-feedback" id="swRecord" role="status" aria-live="polite"></p>
 </div>
@@ -1199,7 +1199,7 @@ window.__telDay = { isTelDay: isTelDay };
 </section>
 <section class="section" id="signal-calendar">
 <div class="sectionhead"><span class="num">SC /</span><h2>SIGNAL CALENDAR<small>回線暦｜節目を、自分の暦へ持ち帰る</small></h2><div class="goldline"></div></div>
-<p class="chapter-intro">このサイトに通知の仕組みはない。だから節目は、自分のカレンダーへ持ち帰る。入れたい節目を選んで「暦を持ち帰る」を押すと、カレンダーファイル（.ics）が生まれる。取り込めば、開局の前に端末が知らせてくれる。</p>
+<p class="chapter-intro">このサイトに通知の仕組みはない。だから節目は、自分のカレンダーへ持ち帰る。入れたい節目を選んで「暦を持ち帰る」を押すと、カレンダーファイル（.ics）が生まれる。取り込めば、節目の前に端末が知らせてくれる。</p>
 <style>
 .scl-months{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
 @media(max-width:640px){.scl-months{grid-template-columns:1fr}}
@@ -1224,7 +1224,7 @@ window.__telDay = { isTelDay: isTelDay };
 <div class="scl-months" id="sclMonths"></div>
 <p class="scl-legend">金の印：12月20日 年末三回線開局／12月30日・1月30日 月例通信／1月1日 新年の一行。毎日11:30の回線は暦の格子には刻まない。</p>
 <div class="scl-opts">
-<label class="scl-opt"><input type="checkbox" id="sclYearend" checked><span>年末三回線開局<small>2026年12月20日 11:30（年末通信総括・留守番電話・11時30分の回線）</small></span></label>
+<label class="scl-opt"><input type="checkbox" id="sclYearend"><span>年末三回線開局（開局済み）<small>2026年12月20日 11:30開局（年末通信総括・留守番電話・11時30分の回線）</small></span></label>
 <label class="scl-opt"><input type="checkbox" id="sclMonthly" checked><span>月例通信<small>毎月30日（次回は2026年12月30日「年末通信」。30日のない月は休み）</small></span></label>
 <label class="scl-opt"><input type="checkbox" id="sclDaily"><span>11時30分の回線<small>毎日11:30から11分間（2026年12月20日開局以降。希望者だけ）</small></span></label>
 <label class="scl-opt"><input type="checkbox" id="sclFounding" checked><span>創立記念日<small>2027年11月30日（創立1周年・TIME CAPSULE開封日）</small></span></label>
@@ -1476,6 +1476,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-18</span><span class="e">交換手の案内（OPERATOR'S GUIDE）を公開。中継回線は13人完成に。</span></li>
 <li><span class="d">2026-12-19</span><span class="e">受信記録の封筒（SIGNAL ENVELOPE）を公開。</span></li>
 <li><span class="d">2026-12-20</span><span class="e">年末三回線の開局日に、本日の当直通信員（OFFICER ON DUTY）を公開。</span></li>
+<li><span class="d">2026-12-21</span><span class="e">開局後の表示整合を更新（交換台凡例・回線暦・限定通信）。本日の当直はSUMIRE。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -1786,32 +1787,32 @@ window.__telDay = { isTelDay: isTelDay };
 <div class="rl-secret" id="rlSecret7" hidden>
 <p class="rl-complete">◈ SIGNAL ACCEPTED / RESTRICTED LINE OPEN</p>
 <h3 class="rl-heading">限定通信 — 特別任務</h3>
-<div class="rl-data"><span class="rl-address">うき 殿</span><br><br>―― 構成員専用回線 ――<br>認証は完了した。この回線は、任命状を携える者にのみ開かれる秘匿通信である。<br>ようこそ、東北支局長 うき 殿。貴殿の受信をもって、本日の限定通信を開始する。<br>この回線の先にあるものは、任命状を持つ者だけが受信できる。持たざる者に、その内容を明かしてはならない。<br><br>【特別任務 第壱號】<br>東北の回線を統括し、北の大地より結社の声を届けること。<br>雪に閉ざされる地にあっても、呼びかけは途切れることがない。北の大地の回線を整え、遠く離れた声への応答に備えること。距離は回線の敵にあらず。沈黙こそが敵である。<br>任務の遂行にあたっては、認証キーの秘匿を厳とすること。<br><br>【次回限定通信 予告】<br>来る2026年12月20日、「年末通信総括（YEAR-END SIGNAL REPORT）」が開示される。己の受信記録を整え、その日を待て。<br>回線を開いたまま、その日を待て。<br><br>— Police Horitius、始声者<br><br><div class="fv-block bl-hidden" style="border-top:1px dashed #846b3a;padding-top:16px">【第一声 ― 2026年11月30日 優先公開】<br>もしもし、聞こえていますか。<br>我々は、応答のない世界にも呼びかける。<br>声が届かなくても、呼びかける自由は誰にも奪えない。<br>今日、MOSHIMATION ORDERは始まる。<br>応答は義務ではない。だが、呼びかけは、ここから始まる。<br>— Police Horitius、始声者</div></div>
+<div class="rl-data"><span class="rl-address">うき 殿</span><br><br>―― 構成員専用回線 ――<br>認証は完了した。この回線は、任命状を携える者にのみ開かれる秘匿通信である。<br>ようこそ、東北支局長 うき 殿。貴殿の受信をもって、本日の限定通信を開始する。<br>この回線の先にあるものは、任命状を持つ者だけが受信できる。持たざる者に、その内容を明かしてはならない。<br><br>【特別任務 第壱號】<br>東北の回線を統括し、北の大地より結社の声を届けること。<br>雪に閉ざされる地にあっても、呼びかけは途切れることがない。北の大地の回線を整え、遠く離れた声への応答に備えること。距離は回線の敵にあらず。沈黙こそが敵である。<br>任務の遂行にあたっては、認証キーの秘匿を厳とすること。<br><br>【限定通信】<br>2026年12月20日、「年末通信総括（YEAR-END SIGNAL REPORT）」が開示された。己の受信記録を整え、総括を受けよ。<br>回線を開いたまま、年末を迎えよ。<br><br>— Police Horitius、始声者<br><br><div class="fv-block bl-hidden" style="border-top:1px dashed #846b3a;padding-top:16px">【第一声 ― 2026年11月30日 優先公開】<br>もしもし、聞こえていますか。<br>我々は、応答のない世界にも呼びかける。<br>声が届かなくても、呼びかける自由は誰にも奪えない。<br>今日、MOSHIMATION ORDERは始まる。<br>応答は義務ではない。だが、呼びかけは、ここから始まる。<br>— Police Horitius、始声者</div></div>
 </div>
 <div class="rl-secret" id="rlSecret8" hidden>
 <p class="rl-complete">◈ SIGNAL ACCEPTED / RESTRICTED LINE OPEN</p>
 <h3 class="rl-heading">限定通信 — 特別任務</h3>
-<div class="rl-data"><span class="rl-address">ゆりカエル 殿</span><br><br>―― 構成員専用回線 ――<br>認証は完了した。この回線は、任命状を携える者にのみ開かれる秘匿通信である。<br>ようこそ、生命研究所長 ゆりカエル 殿。貴殿の受信をもって、本日の限定通信を開始する。<br>この回線の先にあるものは、任命状を持つ者だけが受信できる。持たざる者に、その内容を明かしてはならない。<br><br>【特別任務 第壱號】<br>生命の回線を統括し、命の最前線より結社の声を届けること。<br>声は、命あるものの証である。生きとし生けるものの呼びかけに耳を澄まし、その応答を記録し続けること。距離は回線の敵にあらず。沈黙こそが敵である。<br>任務の遂行にあたっては、認証キーの秘匿を厳とすること。<br><br>【次回限定通信 予告】<br>来る2026年12月20日、「年末通信総括（YEAR-END SIGNAL REPORT）」が開示される。己の受信記録を整え、その日を待て。<br>回線を開いたまま、その日を待て。<br><br>— Police Horitius、始声者<br><br><div class="fv-block bl-hidden" style="border-top:1px dashed #846b3a;padding-top:16px">【第一声 ― 2026年11月30日 優先公開】<br>もしもし、聞こえていますか。<br>我々は、応答のない世界にも呼びかける。<br>声が届かなくても、呼びかける自由は誰にも奪えない。<br>今日、MOSHIMATION ORDERは始まる。<br>応答は義務ではない。だが、呼びかけは、ここから始まる。<br>— Police Horitius、始声者</div></div>
+<div class="rl-data"><span class="rl-address">ゆりカエル 殿</span><br><br>―― 構成員専用回線 ――<br>認証は完了した。この回線は、任命状を携える者にのみ開かれる秘匿通信である。<br>ようこそ、生命研究所長 ゆりカエル 殿。貴殿の受信をもって、本日の限定通信を開始する。<br>この回線の先にあるものは、任命状を持つ者だけが受信できる。持たざる者に、その内容を明かしてはならない。<br><br>【特別任務 第壱號】<br>生命の回線を統括し、命の最前線より結社の声を届けること。<br>声は、命あるものの証である。生きとし生けるものの呼びかけに耳を澄まし、その応答を記録し続けること。距離は回線の敵にあらず。沈黙こそが敵である。<br>任務の遂行にあたっては、認証キーの秘匿を厳とすること。<br><br>【限定通信】<br>2026年12月20日、「年末通信総括（YEAR-END SIGNAL REPORT）」が開示された。己の受信記録を整え、総括を受けよ。<br>回線を開いたまま、年末を迎えよ。<br><br>— Police Horitius、始声者<br><br><div class="fv-block bl-hidden" style="border-top:1px dashed #846b3a;padding-top:16px">【第一声 ― 2026年11月30日 優先公開】<br>もしもし、聞こえていますか。<br>我々は、応答のない世界にも呼びかける。<br>声が届かなくても、呼びかける自由は誰にも奪えない。<br>今日、MOSHIMATION ORDERは始まる。<br>応答は義務ではない。だが、呼びかけは、ここから始まる。<br>— Police Horitius、始声者</div></div>
 </div>
 <div class="rl-secret" id="rlSecret9" hidden>
 <p class="rl-complete">◈ SIGNAL ACCEPTED / RESTRICTED LINE OPEN</p>
 <h3 class="rl-heading">限定通信 — 特別任務</h3>
-<div class="rl-data"><span class="rl-address">コガタペンギン 殿</span><br><br>―― 構成員専用回線 ――<br>認証は完了した。この回線は、任命状を携える者にのみ開かれる秘匿通信である。<br>ようこそ、モチモチほっぺ管理士 コガタペンギン 殿。貴殿の受信をもって、本日の限定通信を開始する。<br>この回線の先にあるものは、任命状を持つ者だけが受信できる。持たざる者に、その内容を明かしてはならない。<br><br>【特別任務 第壱號】<br>小さき頬の柔らかさを守り、癒やしの回線より結社の声を届けること。<br>声は届かずとも、ぬくもりは届く。小さな命の眠りを妨げることなく、その日々の記録を見守り続けること。距離は回線の敵にあらず。沈黙こそが敵である。<br>任務の遂行にあたっては、認証キーの秘匿を厳とすること。<br><br>【次回限定通信 予告】<br>来る2026年12月20日、「年末通信総括（YEAR-END SIGNAL REPORT）」が開示される。己の受信記録を整え、その日を待て。<br>回線を開いたまま、その日を待て。<br><br>— Police Horitius、始声者<br><br><div class="fv-block bl-hidden" style="border-top:1px dashed #846b3a;padding-top:16px">【第一声 ― 2026年11月30日 優先公開】<br>もしもし、聞こえていますか。<br>我々は、応答のない世界にも呼びかける。<br>声が届かなくても、呼びかける自由は誰にも奪えない。<br>今日、MOSHIMATION ORDERは始まる。<br>応答は義務ではない。だが、呼びかけは、ここから始まる。<br>— Police Horitius、始声者</div></div>
+<div class="rl-data"><span class="rl-address">コガタペンギン 殿</span><br><br>―― 構成員専用回線 ――<br>認証は完了した。この回線は、任命状を携える者にのみ開かれる秘匿通信である。<br>ようこそ、モチモチほっぺ管理士 コガタペンギン 殿。貴殿の受信をもって、本日の限定通信を開始する。<br>この回線の先にあるものは、任命状を持つ者だけが受信できる。持たざる者に、その内容を明かしてはならない。<br><br>【特別任務 第壱號】<br>小さき頬の柔らかさを守り、癒やしの回線より結社の声を届けること。<br>声は届かずとも、ぬくもりは届く。小さな命の眠りを妨げることなく、その日々の記録を見守り続けること。距離は回線の敵にあらず。沈黙こそが敵である。<br>任務の遂行にあたっては、認証キーの秘匿を厳とすること。<br><br>【限定通信】<br>2026年12月20日、「年末通信総括（YEAR-END SIGNAL REPORT）」が開示された。己の受信記録を整え、総括を受けよ。<br>回線を開いたまま、年末を迎えよ。<br><br>— Police Horitius、始声者<br><br><div class="fv-block bl-hidden" style="border-top:1px dashed #846b3a;padding-top:16px">【第一声 ― 2026年11月30日 優先公開】<br>もしもし、聞こえていますか。<br>我々は、応答のない世界にも呼びかける。<br>声が届かなくても、呼びかける自由は誰にも奪えない。<br>今日、MOSHIMATION ORDERは始まる。<br>応答は義務ではない。だが、呼びかけは、ここから始まる。<br>— Police Horitius、始声者</div></div>
 </div>
 <div class="rl-secret" id="rlSecret10" hidden>
 <p class="rl-complete">◈ SIGNAL ACCEPTED / RESTRICTED LINE OPEN</p>
 <h3 class="rl-heading">限定通信 — 特別任務</h3>
-<div class="rl-data"><span class="rl-address">mop 殿</span><br><br>―― 構成員専用回線 ――<br>認証は完了した。この回線は、任命状を携える者にのみ開かれる秘匿通信である。<br>ようこそ、夜勤伝声官 mop 殿。貴殿の受信をもって、本日の限定通信を開始する。<br>この回線の先にあるものは、任命状を持つ者だけが受信できる。持たざる者に、その内容を明かしてはならない。<br><br>【特別任務 第壱號】<br>夜の回線を統括し、静寂の時間より結社の声を届けること。<br>街が眠る時間、回線は静寂に託される。誰も起きていない刻にこそ、応答を待つ声がある。その声を取りこぼすことなく、夜明けまで回線を守り続けること。距離は回線の敵にあらず。沈黙こそが敵である。<br>任務の遂行にあたっては、認証キーの秘匿を厳とすること。<br><br>【次回限定通信 予告】<br>来る2026年12月20日、「年末通信総括（YEAR-END SIGNAL REPORT）」が開示される。己の受信記録を整え、その日を待て。<br>回線を開いたまま、その日を待て。<br><br>— Police Horitius、始声者<br><br><div class="fv-block bl-hidden" style="border-top:1px dashed #846b3a;padding-top:16px">【第一声 ― 2026年11月30日 優先公開】<br>もしもし、聞こえていますか。<br>我々は、応答のない世界にも呼びかける。<br>声が届かなくても、呼びかける自由は誰にも奪えない。<br>今日、MOSHIMATION ORDERは始まる。<br>応答は義務ではない。だが、呼びかけは、ここから始まる。<br>— Police Horitius、始声者</div></div>
+<div class="rl-data"><span class="rl-address">mop 殿</span><br><br>―― 構成員専用回線 ――<br>認証は完了した。この回線は、任命状を携える者にのみ開かれる秘匿通信である。<br>ようこそ、夜勤伝声官 mop 殿。貴殿の受信をもって、本日の限定通信を開始する。<br>この回線の先にあるものは、任命状を持つ者だけが受信できる。持たざる者に、その内容を明かしてはならない。<br><br>【特別任務 第壱號】<br>夜の回線を統括し、静寂の時間より結社の声を届けること。<br>街が眠る時間、回線は静寂に託される。誰も起きていない刻にこそ、応答を待つ声がある。その声を取りこぼすことなく、夜明けまで回線を守り続けること。距離は回線の敵にあらず。沈黙こそが敵である。<br>任務の遂行にあたっては、認証キーの秘匿を厳とすること。<br><br>【限定通信】<br>2026年12月20日、「年末通信総括（YEAR-END SIGNAL REPORT）」が開示された。己の受信記録を整え、総括を受けよ。<br>回線を開いたまま、年末を迎えよ。<br><br>— Police Horitius、始声者<br><br><div class="fv-block bl-hidden" style="border-top:1px dashed #846b3a;padding-top:16px">【第一声 ― 2026年11月30日 優先公開】<br>もしもし、聞こえていますか。<br>我々は、応答のない世界にも呼びかける。<br>声が届かなくても、呼びかける自由は誰にも奪えない。<br>今日、MOSHIMATION ORDERは始まる。<br>応答は義務ではない。だが、呼びかけは、ここから始まる。<br>— Police Horitius、始声者</div></div>
 </div>
 <div class="rl-secret" id="rlSecret11" hidden>
 <p class="rl-complete">◈ SIGNAL ACCEPTED / RESTRICTED LINE OPEN</p>
 <h3 class="rl-heading">限定通信 — 特別任務</h3>
-<div class="rl-data"><span class="rl-address">Tanaka 殿</span><br><br>―― 構成員専用回線 ――<br>認証は完了した。この回線は、任命状を携える者にのみ開かれる秘匿通信である。<br>ようこそ、冬灯通信官 Tanaka 殿。貴殿の受信をもって、本日の限定通信を開始する。<br>この回線の先にあるものは、任命状を持つ者だけが受信できる。持たざる者に、その内容を明かしてはならない。<br><br>【特別任務 第壱號】<br>冬の回線を統括し、灯りの届かぬ場所へ結社の声を届けること。<br>寒さの中で待つ声に、急かさず灯りを掲げて寄り添うこと。距離は回線の敵にあらず。沈黙こそが敵である。<br>任務の遂行にあたっては、認証キーの秘匿を厳とすること。<br><br>【次回限定通信 予告】<br>来る2026年12月20日、「年末通信総括（YEAR-END SIGNAL REPORT）」が開示される。己の受信記録を整え、その日を待て。<br>回線を開いたまま、その日を待て。<br><br>— Police Horitius、始声者<br><br><div class="fv-block bl-hidden" style="border-top:1px dashed #846b3a;padding-top:16px">【第一声 ― 2026年11月30日 優先公開】<br>もしもし、聞こえていますか。<br>我々は、応答のない世界にも呼びかける。<br>声が届かなくても、呼びかける自由は誰にも奪えない。<br>今日、MOSHIMATION ORDERは始まる。<br>応答は義務ではない。だが、呼びかけは、ここから始まる。<br>— Police Horitius、始声者</div></div>
+<div class="rl-data"><span class="rl-address">Tanaka 殿</span><br><br>―― 構成員専用回線 ――<br>認証は完了した。この回線は、任命状を携える者にのみ開かれる秘匿通信である。<br>ようこそ、冬灯通信官 Tanaka 殿。貴殿の受信をもって、本日の限定通信を開始する。<br>この回線の先にあるものは、任命状を持つ者だけが受信できる。持たざる者に、その内容を明かしてはならない。<br><br>【特別任務 第壱號】<br>冬の回線を統括し、灯りの届かぬ場所へ結社の声を届けること。<br>寒さの中で待つ声に、急かさず灯りを掲げて寄り添うこと。距離は回線の敵にあらず。沈黙こそが敵である。<br>任務の遂行にあたっては、認証キーの秘匿を厳とすること。<br><br>【限定通信】<br>2026年12月20日、「年末通信総括（YEAR-END SIGNAL REPORT）」が開示された。己の受信記録を整え、総括を受けよ。<br>回線を開いたまま、年末を迎えよ。<br><br>— Police Horitius、始声者<br><br><div class="fv-block bl-hidden" style="border-top:1px dashed #846b3a;padding-top:16px">【第一声 ― 2026年11月30日 優先公開】<br>もしもし、聞こえていますか。<br>我々は、応答のない世界にも呼びかける。<br>声が届かなくても、呼びかける自由は誰にも奪えない。<br>今日、MOSHIMATION ORDERは始まる。<br>応答は義務ではない。だが、呼びかけは、ここから始まる。<br>— Police Horitius、始声者</div></div>
 </div>
 <div class="rl-secret" id="rlSecret12" hidden>
 <p class="rl-complete">◈ SIGNAL ACCEPTED / RESTRICTED LINE OPEN</p>
 <h3 class="rl-heading">限定通信 — 特別任務</h3>
-<div class="rl-data"><span class="rl-address">YUKA 殿</span><br><br>―― 構成員専用回線 ――<br>認証は完了した。この回線は、任命状を携える者にのみ開かれる秘匿通信である。<br>ようこそ、炎灯通信官 YUKA 殿。貴殿の受信をもって、本日の限定通信を開始する。<br>この回線の先にあるものは、任命状を持つ者だけが受信できる。持たざる者に、その内容を明かしてはならない。<br><br><br>炎の回線を統括し、冷えた夜に温かな声の灯を届けること。<br>寒さの中で震える声に、炎の灯を掲げて寄り添うこと。距離は回線の敵にあらず。沈黙こそが敵である。<br>任務の遂行にあたっては、認証キーの秘匿を厳とすること。<br><br><br>来る2026年12月20日、「年末通信総括（YEAR-END SIGNAL REPORT）」が開示される。己の受信記録を整え、その日を待て。<br>回線を開いたまま、その日を待て。<br><br>— Police Horitius、始声者<br><br><div class="fv-block bl-hidden" style="border-top:1px dashed #846b3a;padding-top:16px"><br>もしもし、聞こえていますか。<br>我々は、応答のない世界にも呼びかける。<br>声が届かなくても、呼びかける自由は誰にも奪えない。<br>今日、MOSHIMATION ORDERは始まる。<br>応答は義務ではない。だが、呼びかけは、ここから始まる。<br>— Police Horitius、始声者</div></div>
+<div class="rl-data"><span class="rl-address">YUKA 殿</span><br><br>―― 構成員専用回線 ――<br>認証は完了した。この回線は、任命状を携える者にのみ開かれる秘匿通信である。<br>ようこそ、炎灯通信官 YUKA 殿。貴殿の受信をもって、本日の限定通信を開始する。<br>この回線の先にあるものは、任命状を持つ者だけが受信できる。持たざる者に、その内容を明かしてはならない。<br><br><br>炎の回線を統括し、冷えた夜に温かな声の灯を届けること。<br>寒さの中で震える声に、炎の灯を掲げて寄り添うこと。距離は回線の敵にあらず。沈黙こそが敵である。<br>任務の遂行にあたっては、認証キーの秘匿を厳とすること。<br><br><br>2026年12月20日、「年末通信総括（YEAR-END SIGNAL REPORT）」が開示された。己の受信記録を整え、総括を受けよ。<br>回線を開いたまま、年末を迎えよ。<br><br>— Police Horitius、始声者<br><br><div class="fv-block bl-hidden" style="border-top:1px dashed #846b3a;padding-top:16px"><br>もしもし、聞こえていますか。<br>我々は、応答のない世界にも呼びかける。<br>声が届かなくても、呼びかける自由は誰にも奪えない。<br>今日、MOSHIMATION ORDERは始まる。<br>応答は義務ではない。だが、呼びかけは、ここから始まる。<br>— Police Horitius、始声者</div></div>
 </div>
 </div>
 <p class="privacy">※本コンテンツは創作コミュニティの世界観設定です。実際の会員制度・認証・秘匿通信を示すものではありません。この演出はブラウザー内で完結し、入力内容のサーバー送信・保存は行いません。</p>
