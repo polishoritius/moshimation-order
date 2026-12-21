@@ -645,6 +645,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="#operator-guide" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">28</span><span class="sw-name">OPERATOR'S GUIDE</span><span class="sw-jp">交換手の案内</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="log.html#signal-envelope" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">29</span><span class="sw-name">SIGNAL ENVELOPE</span><span class="sw-jp">受信記録の封筒</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#officer-on-duty" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">30</span><span class="sw-name">OFFICER ON DUTY</span><span class="sw-jp">本日の当直通信員</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#voice-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">31</span><span class="sw-name">VOICE LINE</span><span class="sw-jp">声の回線</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中</span></div>
 </div>
@@ -877,6 +878,44 @@ window.__telDay = { isTelDay: isTelDay };
 </div>
 </section>
 <!-- /MO-ADD65 -->
+
+<!-- MO-ADD74 2026-12-21: VOICE LINE -->
+<section class="section" id="voice-line">
+<div class="sectionhead"><span class="num">VL /</span><h2>VOICE LINE<small>声の回線｜認証語を、声に出す</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">沈黙の回線が「送らないことを選ぶ」装置なら、これは「声を出すことを選ぶ」装置だ。マイクを許可して、短く「もしもし」と言う。声の大きさの移り変わりが黒地に金の波形として定着し、声の標本カードとして持ち帰れる。声を出せない日は、ボタンを押す長さで波形を描く代替入力もある。</p>
+<style>
+.vl-stage{border:1px solid #57471f;background:radial-gradient(120% 100% at 50% 0%,#171410,#0a0908 70%);padding:22px 14px;text-align:center}
+.vl-label{color:#c9a227;letter-spacing:.2em;font-size:.85rem;margin-bottom:10px}
+.vl-canvas{display:block;width:100%;max-width:880px;height:auto;margin:0 auto;border:1px solid rgba(197,164,94,.4);background:#070605}
+.vl-msg{color:#c5bba7;font-size:14px;line-height:2;min-height:2em;margin:14px 0 4px}
+.vl-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px;text-align:left}
+.vl-hold{touch-action:none;user-select:none;-webkit-user-select:none}
+.vl-hold[aria-pressed="true"]{background:#c9a227;color:#171410}
+@media (prefers-reduced-motion: reduce){.vl-stage{transition:none}}
+</style>
+<div class="bl-shell" id="vlApp">
+<div class="bl-top"><strong>◈ VOICE LINE / MO-VL</strong><span class="bl-status" id="vlStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="vl-stage">
+<div class="vl-label" id="vlLabel">声の標本 ― VOICE SPECIMEN</div>
+<canvas class="vl-canvas" id="vlCanvas" width="1200" height="630" role="img" aria-label="声の波形を描く標本カード"></canvas>
+<p class="vl-msg" id="vlMsg" role="status" aria-live="polite">回線は、まだ開いていない。マイクを許可するか、代替入力を選べ。</p>
+</div>
+<div class="bl-controls">
+<button type="button" id="vlMic">マイクで「もしもし」と言う（約3秒）</button>
+<button type="button" id="vlHold" class="secondary vl-hold" aria-pressed="false">代替入力 ― 押している長さで描く</button>
+</div>
+<div class="bl-controls">
+<button type="button" id="vlSave" class="secondary" disabled>標本カードを保存（PNG）</button>
+<a class="btn bl-share bl-hidden" id="vlShare" href="#" target="_blank" rel="noopener">声をXで知らせる</a>
+</div>
+<p class="bl-feedback" id="vlRecord" role="status" aria-live="polite"></p>
+<p class="vl-note">※音声認識は使わないため、「もしもし」と正しく言えたかの判定はしないし、できない。拾うのは声の有無と大きさの推移だけで、音声そのものは録音・保存・送信されず、解析はこのブラウザー内だけで行い、終わればマイクを直ちに止める。波形は個人を特定する声紋ではなく、標本カードは創作上の演出である。12月31日は「今年最後の声」、1月1日は「今年最初の声」、11月30日（創立記念日）は「あなたの第一声」として表記が切り替わる（日本時間）。記録は回数と日付のみ、このブラウザー内に保存される。</p>
+</div>
+<div class="bl-ribbon">[ VOICE LINE NOTICE ] この演出はブラウザー内で完結します。音声は保存・送信されません。</div>
+</div>
+</section>
+<!-- /MO-ADD74 -->
 
 <section class="section" id="morse-transmitter">
 <div class="sectionhead"><span class="num">MT /</span><h2>MORSE TRANSMITTER<small>モールス発信機｜手動送信端末</small></h2><div class="goldline"></div></div>
@@ -1476,7 +1515,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-18</span><span class="e">交換手の案内（OPERATOR'S GUIDE）を公開。中継回線は13人完成に。</span></li>
 <li><span class="d">2026-12-19</span><span class="e">受信記録の封筒（SIGNAL ENVELOPE）を公開。</span></li>
 <li><span class="d">2026-12-20</span><span class="e">年末三回線の開局日に、本日の当直通信員（OFFICER ON DUTY）を公開。</span></li>
-<li><span class="d">2026-12-21</span><span class="e">開局後の表示整合を更新（交換台凡例・回線暦・限定通信）。本日の当直はSUMIRE。</span></li>
+<li><span class="d">2026-12-21</span><span class="e">開局後の表示整合を更新（交換台凡例・回線暦・限定通信）。声の回線（VOICE LINE）を公開。本日の当直はSUMIRE。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -6774,6 +6813,190 @@ if (share) share.href = 'https://twitter.com/intent/tweet?text=' + encodeURIComp
 window.__officerOnDuty = { officerIndexFor: officerIndexFor, OFFICERS: OFFICERS, today: o, key: key };
 })();
 /* === /MO-ADD72 === */
+</script>
+<script>
+/* === MO-ADD74 2026-12-21: VOICE LINE — voice level waveform specimen, no recording/judgment (additions only) === */
+(function () {
+var DOCTRINES = [
+'教義第I条「呼びかけよ。声を届けることから、世界は動き始める。」',
+'教義第II条「沈黙を裁くな。応答する自由と、応答しない自由を尊重する。」',
+'教義第III条「声を奪うな。異なる声にも、耳を傾ける。」',
+'教義第IV条「疑うことを恐れるな。教義も始声者も、絶対ではない。」',
+'教義第V条「最後は笑え。深刻な世界だからこそ、ユーモアを忘れない。」'
+];
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { y: j.getFullYear(), m: j.getMonth() + 1, d: j.getDate() };
+}
+function labelFor(now) {
+var j = jstParts(now);
+if (j.m === 12 && j.d === 31) return '今年最後の声';
+if (j.m === 1 && j.d === 1) return '今年最初の声';
+if (j.m === 11 && j.d === 30) return 'あなたの第一声';
+return '声の標本';
+}
+function doctrineFor(now) {
+var j = jstParts(now);
+var n = Math.round(Date.UTC(j.y, j.m - 1, j.d) / 86400000);
+return DOCTRINES[((n % 5) + 5) % 5];
+}
+function normalize(levels) {
+var max = 0, i;
+for (i = 0; i < levels.length; i++) if (levels[i] > max) max = levels[i];
+if (max <= 0) return levels.slice();
+return levels.map(function (v) { return Math.min(1, v / max); });
+}
+window.__voiceLine = { labelFor: labelFor, doctrineFor: doctrineFor, normalize: normalize, DOCTRINES: DOCTRINES };
+var canvas = document.getElementById('vlCanvas');
+if (!canvas) return;
+var statusEl = document.getElementById('vlStatus');
+var labelEl = document.getElementById('vlLabel');
+var msgEl = document.getElementById('vlMsg');
+var micBtn = document.getElementById('vlMic');
+var holdBtn = document.getElementById('vlHold');
+var saveBtn = document.getElementById('vlSave');
+var shareEl = document.getElementById('vlShare');
+var recordEl = document.getElementById('vlRecord');
+var DURATION = 3000, TICK = 33, TARGET = Math.round(DURATION / TICK);
+var running = false, holding = false, levels = [], timer = null, stream = null, audioCtx = null, startedAt = 0;
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+function jstKey(now) { var j = jstParts(now); function p(n){return (n<10?'0':'')+n;} return j.y + '-' + p(j.m) + '-' + p(j.d); }
+function renderRecord() {
+var r = loadLog().voice;
+recordEl.textContent = r && r.count ? ('声の記録 ' + r.count + ' 回（初回 ' + r.first + '・最新 ' + (r.lastLabel || '声の標本') + '）') : 'まだ声の記録はない。';
+}
+function drawCard(rawLevels, finished) {
+var ctx = canvas.getContext('2d');
+var W = canvas.width, H = canvas.height;
+var now = new Date(), j = jstParts(now), label = labelFor(now);
+ctx.fillStyle = '#070605'; ctx.fillRect(0, 0, W, H);
+var grad = ctx.createRadialGradient(W/2, 0, 60, W/2, 0, W * 0.75);
+grad.addColorStop(0, 'rgba(201,162,39,0.20)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 3; ctx.strokeRect(28, 28, W - 56, H - 56);
+ctx.strokeStyle = 'rgba(201,162,39,0.45)'; ctx.lineWidth = 1; ctx.strokeRect(44, 44, W - 88, H - 88);
+ctx.textAlign = 'center';
+ctx.fillStyle = '#c9a227'; ctx.font = '30px Georgia, serif';
+ctx.fillText('M O S H I M A T I O N   O R D E R', W/2, 108);
+ctx.fillStyle = '#f1d39c'; ctx.font = '64px "Noto Serif JP", serif';
+ctx.fillText(label, W/2, 196);
+ctx.fillStyle = '#c5bba7'; ctx.font = '26px "Noto Serif JP", serif';
+ctx.fillText('もしもし ― VOICE LINE / 声の回線', W/2, 242);
+/* waveform */
+var lv = normalize(rawLevels);
+var x0 = 110, x1 = W - 110, mid = 400, amp = 118;
+ctx.strokeStyle = 'rgba(197,164,94,0.35)'; ctx.lineWidth = 1;
+ctx.beginPath(); ctx.moveTo(x0, mid); ctx.lineTo(x1, mid); ctx.stroke();
+if (lv.length) {
+var bw = (x1 - x0) / TARGET;
+for (var i = 0; i < lv.length; i++) {
+var h = Math.max(3, lv[i] * amp);
+ctx.fillStyle = lv[i] > 0.66 ? '#f4cd81' : '#c9a227';
+ctx.fillRect(x0 + i * bw + 1, mid - h, Math.max(2, bw - 2), h * 2);
+}
+} else {
+ctx.fillStyle = '#9a8a68'; ctx.font = '24px "Noto Serif JP", serif';
+ctx.fillText('―― 波形は、まだ定着していない ――', W/2, mid + 8);
+}
+ctx.fillStyle = '#e8d9a0'; ctx.font = '25px "Noto Serif JP", serif';
+ctx.fillText(doctrineFor(now), W/2, 548);
+ctx.fillStyle = '#9a8a68'; ctx.font = '22px Georgia, serif';
+ctx.fillText(j.y + '-' + (j.m<10?'0':'') + j.m + '-' + (j.d<10?'0':'') + j.d + '  /  11.30 MHz  /  VOICE SPECIMEN', W/2, 588);
+labelEl.textContent = label + ' ― VOICE SPECIMEN';
+return label;
+}
+function stopMic() {
+if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
+}
+function setRunning(on) {
+running = on;
+micBtn.disabled = on; holdBtn.disabled = on;
+statusEl.textContent = on ? '● ON AIR ― 受信中' : '● STANDBY';
+}
+function finish(mode) {
+if (timer) clearInterval(timer); timer = null;
+stopMic(); holding = false; holdBtn.setAttribute('aria-pressed', 'false');
+setRunning(false);
+var label = drawCard(levels, true);
+var heard = levels.some(function (v) { return v > 0.02; });
+msgEl.textContent = heard ? '波形が定着した。判定はしない。声は、届いた形だけが残る。' : '静かな波形が定着した。それも一つの声の形だ。判定はしない。';
+saveBtn.disabled = false;
+var L = loadLog(), key = jstKey(new Date());
+var r = L.voice && L.voice.count ? L.voice : { first: key, count: 0 };
+r.count += 1; r.last = key; r.lastLabel = label; r.lastMode = mode; L.voice = r; saveLog(L);
+shareEl.href = 'https://x.com/intent/post?text=' + encodeURIComponent('もしもし。声の回線で「' + label + '」の波形を受け取った。\n#MOSHIMATION_ORDER') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#voice-line');
+shareEl.classList.remove('bl-hidden');
+renderRecord();
+}
+function begin(mode, sampler) {
+if (running) return;
+levels = []; startedAt = Date.now();
+setRunning(true); saveBtn.disabled = true; shareEl.classList.add('bl-hidden');
+msgEl.textContent = mode === 'mic' ? '受信中。「もしもし」と言え。' : '受信中。ボタンを押したり離したりして、波形を描け。';
+timer = setInterval(function () {
+levels.push(sampler());
+drawCard(levels, false);
+if (levels.length >= TARGET || Date.now() - startedAt >= DURATION + 200) finish(mode);
+}, TICK);
+}
+micBtn.addEventListener('click', function () {
+if (running) return;
+if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+msgEl.textContent = 'このブラウザーではマイクを使えない。代替入力で波形を描ける。';
+return;
+}
+msgEl.textContent = 'マイクの許可を待っている。';
+navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) {
+stream = s;
+var AC = window.AudioContext || window.webkitAudioContext;
+if (!AC) { stopMic(); msgEl.textContent = '音声解析に対応していない。代替入力で波形を描ける。'; return; }
+audioCtx = new AC();
+var src = audioCtx.createMediaStreamSource(stream);
+var analyser = audioCtx.createAnalyser();
+analyser.fftSize = 1024;
+src.connect(analyser);
+var buf = new Float32Array(analyser.fftSize);
+begin('mic', function () {
+analyser.getFloatTimeDomainData(buf);
+var sum = 0;
+for (var i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+return Math.min(1, Math.sqrt(sum / buf.length) * 4);
+});
+}).catch(function () {
+stopMic();
+msgEl.textContent = 'マイクは許可されなかった。それでよい。代替入力で波形を描ける。';
+});
+});
+function holdStart(ev) {
+if (ev) ev.preventDefault();
+if (!running) {
+begin('hold', function () {
+var t = (Date.now() - startedAt) / 1000;
+return holding ? 0.55 + 0.35 * Math.abs(Math.sin(t * 9)) : 0.03;
+});
+}
+holding = true; holdBtn.setAttribute('aria-pressed', 'true');
+}
+function holdEnd() { holding = false; holdBtn.setAttribute('aria-pressed', 'false'); }
+holdBtn.addEventListener('pointerdown', holdStart);
+holdBtn.addEventListener('pointerup', holdEnd);
+holdBtn.addEventListener('pointerleave', holdEnd);
+holdBtn.addEventListener('pointercancel', holdEnd);
+holdBtn.addEventListener('keydown', function (ev) { if (ev.code === 'Space' || ev.code === 'Enter') holdStart(ev); });
+holdBtn.addEventListener('keyup', function (ev) { if (ev.code === 'Space' || ev.code === 'Enter') holdEnd(); });
+saveBtn.addEventListener('click', function () {
+var a = document.createElement('a');
+a.download = 'moshimation-voice-line-' + jstKey(new Date()) + '.png';
+a.href = canvas.toDataURL('image/png');
+document.body.appendChild(a); a.click(); a.remove();
+msgEl.textContent = '標本カードを持ち帰った。';
+});
+drawCard([], false);
+renderRecord();
+})();
+/* === /MO-ADD74 === */
 </script>
 </body></html>
 

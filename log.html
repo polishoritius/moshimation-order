@@ -624,6 +624,19 @@ r.appendChild(a); r.appendChild(b); slList.appendChild(r);
 </script>
 
 <script>
+/* === MO-ADD74 2026-12-21: VOICE LINE row (display only; scoring unchanged) === */
+(function () {
+var slList = document.getElementById('slList'); if (!slList) return;
+var L = {}; try { L = JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) {}
+var r = document.createElement('div'); r.className = 'sl-row';
+var a = document.createElement('span'); a.className = 'sl-k'; a.textContent = '声の回線 VOICE LINE';
+var b = document.createElement('span'); b.className = 'sl-v';
+b.textContent = L.voice && L.voice.count ? ('声 ' + L.voice.count + ' 回（最新 ' + (L.voice.lastLabel || '声の標本') + '）') : 'まだ声を出していない';
+r.appendChild(a); r.appendChild(b); slList.appendChild(r);
+})();
+</script>
+
+<script>
 /* === MO-ADD35 2026-12-05 : YEAR-END SIGNAL REPORT — 2026 reception totals from local records (additions only) === */
 (function () {
   'use strict';
