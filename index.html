@@ -646,6 +646,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="log.html#signal-envelope" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">29</span><span class="sw-name">SIGNAL ENVELOPE</span><span class="sw-jp">受信記録の封筒</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#officer-on-duty" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">30</span><span class="sw-name">OFFICER ON DUTY</span><span class="sw-jp">本日の当直通信員</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#voice-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">31</span><span class="sw-name">VOICE LINE</span><span class="sw-jp">声の回線</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#extension-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">32</span><span class="sw-name">EXTENSION LINE</span><span class="sw-jp">内線交換</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中</span></div>
 </div>
@@ -793,6 +794,73 @@ window.__telDay = { isTelDay: isTelDay };
 <div class="bl-ribbon">[ ROTARY DIAL NOTICE ] この演出はブラウザー内で完結します。接続記録はこのブラウザー内にのみ保存されます。</div>
 </div>
 </section>
+
+
+<!-- MO-ADD75 2026-12-22: EXTENSION LINE -->
+<section class="section" id="extension-line">
+<div class="sectionhead"><span class="num">EX /</span><h2>EXTENSION LINE<small>内線交換｜番号で、かける</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">回転ダイヤルは結社の創立番号にかける装置。こちらは結社の中の誰かにかける交換機だ。黒金のプッシュボタンで内線3桁を押せば、始声者と構成員12名、一人ひとりの回線が開く。000は始声者、001〜012は構成員番号。存在しない番号は、まだ開いていない未来の空き番号だ。</p>
+<style>
+.ex-phone{max-width:392px;margin:6px auto 0;padding:24px 18px 22px;border-radius:28px;background:radial-gradient(130% 95% at 50% 0%,#2c261b 0%,#171410 48%,#0a0908 100%);border:1px solid #57471f;box-shadow:0 26px 55px rgba(0,0,0,.68),inset 0 1px 0 rgba(232,217,160,.28),inset 0 -16px 32px rgba(0,0,0,.65)}
+.ex-read{font-family:Georgia,serif;letter-spacing:.6em;font-size:30px;color:#fff3c4;text-align:center;margin:4px 0 2px;text-indent:.6em}
+.ex-sub{text-align:center;color:#9a8a68;font-size:.78rem;letter-spacing:.2em;margin-bottom:14px}
+.ex-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ex-key{font-family:Georgia,serif;font-size:22px;color:#e8d9a0;background:radial-gradient(120% 120% at 50% 0%,#2a2317,#100e0a 70%);border:1px solid rgba(197,164,94,.55);border-radius:14px;padding:14px 0 10px;cursor:pointer;box-shadow:0 4px 0 #000,inset 0 1px 0 rgba(232,217,160,.25)}
+.ex-key small{display:block;font-size:9px;letter-spacing:.3em;color:#9a8a68;margin-top:2px}
+.ex-key:active{transform:translateY(3px);box-shadow:0 1px 0 #000}
+.ex-key:focus-visible{outline:2px solid #c9a227;outline-offset:2px}
+.ex-key.ex-util{font-size:13px;letter-spacing:.15em;color:#c5bba7}
+.ex-card{border:1px solid #c9a227;background:#100e0a;padding:18px;margin-top:16px;text-align:center;color:#e8d9a0}
+.ex-card .ex-no{font-family:Georgia,serif;color:#c9a227;letter-spacing:.3em}
+.ex-card .ex-name{font-family:Georgia,serif;color:#fff3c4;font-size:1.5rem;margin:6px 0 2px}
+.ex-card .ex-role{letter-spacing:.08em}
+.ex-card .ex-mission{color:#c5bba7;line-height:1.9;margin:12px auto;max-width:540px}
+.ex-card .ex-season{color:#f1d39c;line-height:1.9}
+.ex-links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.ex-progress{text-align:center;color:#9a8a68;font-size:.85rem;margin-top:14px;line-height:1.8}
+</style>
+<div class="bl-shell" id="exApp">
+<div class="bl-top"><strong>◈ EXTENSION LINE / MO-EX</strong><span class="bl-status" id="exStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="ex-phone">
+<div class="ex-read" id="exRead" aria-live="polite">_ _ _</div>
+<div class="ex-sub">内線番号を押してください ― EXTENSION 000-012</div>
+<div class="ex-pad" role="group" aria-label="プッシュボタン盤">
+<button type="button" class="ex-key" data-ex-d="1">1<small>&nbsp;</small></button>
+<button type="button" class="ex-key" data-ex-d="2">2<small>ABC</small></button>
+<button type="button" class="ex-key" data-ex-d="3">3<small>DEF</small></button>
+<button type="button" class="ex-key" data-ex-d="4">4<small>GHI</small></button>
+<button type="button" class="ex-key" data-ex-d="5">5<small>JKL</small></button>
+<button type="button" class="ex-key" data-ex-d="6">6<small>MNO</small></button>
+<button type="button" class="ex-key" data-ex-d="7">7<small>PQRS</small></button>
+<button type="button" class="ex-key" data-ex-d="8">8<small>TUV</small></button>
+<button type="button" class="ex-key" data-ex-d="9">9<small>WXYZ</small></button>
+<button type="button" class="ex-key ex-util" id="exClear">消す<small>CLEAR</small></button>
+<button type="button" class="ex-key" data-ex-d="0">0<small>+</small></button>
+<button type="button" class="ex-key ex-util" id="exSound" aria-pressed="true">音 ON<small>SOUND</small></button>
+</div>
+</div>
+<p class="bl-feedback" id="exFeedback" role="status" aria-live="polite">内線3桁を押すと、その回線が開く。</p>
+<div class="ex-card bl-hidden" id="exCard">
+<div class="ex-no" id="exNo">―</div>
+<div class="ex-name" id="exName">―</div>
+<div class="ex-role" id="exRole">―</div>
+<p class="ex-mission" id="exMission"></p>
+<p class="ex-season bl-hidden" id="exSeason"></p>
+<div class="ex-links">
+<a class="btn" id="exMember" href="members.html">この人の個別ページへ</a>
+<a class="btn" href="#member-registry">構成員名簿を見る</a>
+<a class="btn" href="members.html">構成員画廊へ</a>
+<a class="btn bl-hidden" id="exMonthly" href="#monthly-transmission">月例通信へ ― MONTHLY TRANSMISSION</a>
+</div>
+</div>
+<p class="ex-progress" id="exProgress"></p>
+<p class="bl-copy">応答カードは固定文の演出であり、構成員本人との通話・会話ではありません。DTMF音はブラウザー内で合成する近似で、実際の電話網には接続しません。表示は公開用構成員証の範囲に限り、限定回線には触れません。かけた内線の記録はこのブラウザー内にのみ保存されます。</p>
+</div>
+<div class="bl-ribbon">[ EXTENSION LINE NOTICE ] この演出はブラウザー内で完結します。接続記録はこのブラウザー内にのみ保存されます。</div>
+</div>
+</section>
+<!-- /MO-ADD75 -->
 
 <section class="section" id="answering-machine">
 <div class="sectionhead"><span class="num">AM /</span><h2>ANSWERING MACHINE<small>留守番電話｜不在の回線に、伝言を</small></h2><div class="goldline"></div></div>
@@ -1516,6 +1584,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-19</span><span class="e">受信記録の封筒（SIGNAL ENVELOPE）を公開。</span></li>
 <li><span class="d">2026-12-20</span><span class="e">年末三回線の開局日に、本日の当直通信員（OFFICER ON DUTY）を公開。</span></li>
 <li><span class="d">2026-12-21</span><span class="e">開局後の表示整合を更新（交換台凡例・回線暦・限定通信）。声の回線（VOICE LINE）を公開。本日の当直はSUMIRE。</span></li>
+<li><span class="d">2026-12-22</span><span class="e">内線交換（EXTENSION LINE）を公開。内線000〜012が開通。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -6648,6 +6717,7 @@ answering: { name: 'ANSWERING MACHINE', jp: '留守番電話', href: '#answering
 line1130: { name: 'THE 11:30 LINE', jp: '11時30分の回線', href: '#line-1130', reason: '毎日11:30から11分だけ開く回線。その日の一行を受け取る。', sealed: true },
 yearend: { name: 'YEAR-END SIGNAL REPORT', jp: '年末通信総括', href: 'log.html#year-end-report', reason: '今年の受信記録を総括し、階級とスコアを受け取る。', sealed: true },
 monthly: { name: 'MONTHLY TRANSMISSION', jp: '月例通信', href: '#monthly-transmission', reason: '毎月30日の通信。第2号「年末通信」は12月30日に開く。' },
+extension: { name: 'EXTENSION LINE', jp: '内線交換', href: '#extension-line', reason: '内線000〜012を押して、始声者と構成員一人ひとりへかける。番号で選ぶ回線だ。' },
 rotary: { name: 'ROTARY DIAL', jp: '創立回線', href: '#rotary-dial', reason: '結社が生まれた日の番号「11-30」を回す。第一声に連なる回線だ。' }
 };
 function basePick(purpose, time, sound) {
@@ -6663,7 +6733,7 @@ if (time === '5') return snd ? ['training', 'cipher'] : ['cipher', 'freq'];
 return snd ? ['training', 'tour'] : ['tour', 'exam'];
 }
 if (purpose === 'send') {
-if (time === '1') return ['relay', 'umbrella'];
+if (time === '1') return ['extension', 'relay'];
 if (time === '5') return ['relay', 'capsule'];
 return ['capsule', 'relay'];
 }
@@ -6997,6 +7067,148 @@ drawCard([], false);
 renderRecord();
 })();
 /* === /MO-ADD74 === */
+</script>
+
+<script>
+/* === MO-ADD75 2026-12-22: EXTENSION LINE — push-button extensions 000-012, DTMF tones (additions only) === */
+(function () {
+var MEMBERS = [
+{ ext: '000', no: 'FOUNDER', name: 'Police Horitius', role: '始声者', mission: '応答のない世界にも呼びかけること。声が届かなくても、呼びかける自由は誰にも奪えない。', page: 'member-000.html' },
+{ ext: '001', no: 'No.001', name: 'SUMIRE', role: '親善広報大使', mission: 'MOSHIMATION ORDERの理念と魅力を広め、外部との友好的な交流を促進する。', page: 'member-001.html' },
+{ ext: '002', no: 'No.002', name: 'なべこ', role: '広報統括官', mission: '結社の広報を統括し、その声をすべての回線へ届ける。', page: 'member-002.html' },
+{ ext: '003', no: 'No.003', name: '仮面しい', role: '暗躍挨拶卿', mission: '表に立たず、最初の挨拶を影から届け、回線の安寧を陰で支える。', page: 'member-003.html' },
+{ ext: '004', no: 'No.004', name: 'まう', role: '極光爆撃隊長', mission: '極光のごとき笑いを放ち、すべての回線に朝の光を届ける。', page: 'member-004.html' },
+{ ext: '005', no: 'No.005', name: 'ビス', role: '機神創造師', mission: '機神を創り、鉄に魂を宿らせ、回線に新たな形を与える。', page: 'member-005.html' },
+{ ext: '006', no: 'No.006', name: 'Mia', role: '米国局長', mission: '太平洋の彼方の回線を統括し、新大陸の地より結社の声を届ける。', page: 'member-006.html' },
+{ ext: '007', no: 'No.007', name: 'うき', role: '東北支局長', mission: '東北の回線を統括し、北の大地より結社の声を届ける。', page: 'member-007.html' },
+{ ext: '008', no: 'No.008', name: 'ゆりカエル', role: '生命研究所長', mission: '生命の回線を統括し、命の最前線より結社の声を届ける。', page: 'member-008.html' },
+{ ext: '009', no: 'No.009', name: 'コガタペンギン', role: 'モチモチほっぺ管理士', mission: '小さき頬の柔らかさを守り、癒やしの回線より結社の声を届ける。', page: 'member-009.html' },
+{ ext: '010', no: 'No.010', name: 'mop', role: '夜勤伝声官', mission: '夜の回線を統括し、静寂の時間より結社の声を届ける。', page: 'member-010.html' },
+{ ext: '011', no: 'No.011', name: 'Tanaka', role: '冬灯通信官', mission: '冬の回線を統括し、灯りの届かぬ場所へ結社の声を届ける。', page: 'member-011.html' },
+{ ext: '012', no: 'No.012', name: 'YUKA', role: '炎灯通信官', mission: '炎の回線を統括し、冷えた夜に温かな声の灯を届ける。', page: 'member-012.html' }
+];
+var DTMF = { '1':[697,1209], '2':[697,1336], '3':[697,1477], '4':[770,1209], '5':[770,1336], '6':[770,1477], '7':[852,1209], '8':[852,1336], '9':[852,1477], '0':[941,1336] };
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { y: j.getFullYear(), m: j.getMonth() + 1, d: j.getDate() };
+}
+function jstKey(now) { var j = jstParts(now); function p(n){return (n<10?'0':'')+n;} return j.y + '-' + p(j.m) + '-' + p(j.d); }
+function seasonFor(now) {
+var j = jstParts(now);
+if (j.m === 12 && j.d === 31) return 'last';
+if (j.m === 1 && j.d === 1) return 'first';
+if (j.d === 30) return 'monthly';
+return '';
+}
+function memberFor(ext) {
+for (var i = 0; i < MEMBERS.length; i++) if (MEMBERS[i].ext === ext) return MEMBERS[i];
+return null;
+}
+window.__extensionLine = { MEMBERS: MEMBERS, DTMF: DTMF, memberFor: memberFor, seasonFor: seasonFor };
+var app = document.getElementById('exApp');
+if (!app) return;
+var readEl = document.getElementById('exRead');
+var statusEl = document.getElementById('exStatus');
+var fbEl = document.getElementById('exFeedback');
+var cardEl = document.getElementById('exCard');
+var progressEl = document.getElementById('exProgress');
+var soundBtn = document.getElementById('exSound');
+var buf = '';
+var soundOn = true;
+var actx = null;
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+function tone(d) {
+if (!soundOn) return;
+try {
+var AC = window.AudioContext || window.webkitAudioContext;
+if (!AC) return;
+if (!actx) actx = new AC();
+if (actx.state === 'suspended') actx.resume();
+var t = actx.currentTime;
+var g = actx.createGain();
+g.gain.setValueAtTime(0.0001, t);
+g.gain.exponentialRampToValueAtTime(0.12, t + 0.015);
+g.gain.setValueAtTime(0.12, t + 0.13);
+g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+g.connect(actx.destination);
+DTMF[d].forEach(function (f) {
+var o = actx.createOscillator();
+o.type = 'sine'; o.frequency.value = f;
+o.connect(g); o.start(t); o.stop(t + 0.2);
+});
+} catch (e) {}
+}
+function renderProgress() {
+var r = loadLog().extension;
+var n = r && r.called ? r.called.length : 0;
+progressEl.textContent = n >= 13 ? '全内線開通 ― 13名全員へかけ終えた。' : ('かけた内線 ' + n + ' / 13 ― 残り ' + (13 - n) + ' 番号。');
+}
+function renderRead() {
+var shown = (buf + '___').slice(0, 3).split('').join(' ');
+readEl.textContent = shown;
+}
+function connect(ext) {
+var m = memberFor(ext);
+if (!m) {
+cardEl.classList.add('bl-hidden');
+statusEl.textContent = '● NO SIGNAL';
+fbEl.textContent = '内線 ' + ext + ' ― その内線は、まだ開いていない。沈黙を裁くな。未来の構成員のための空き番号だ。';
+return;
+}
+var now = new Date();
+var key = jstKey(now);
+var L = loadLog();
+var r = L.extension && L.extension.called ? L.extension : { first: key, called: [], count: 0 };
+if (r.called.indexOf(ext) < 0) r.called.push(ext);
+r.count += 1; r.last = key; r.lastExt = ext;
+if (r.called.length >= 13 && !r.allOpen) r.allOpen = key;
+L.extension = r; saveLog(L);
+document.getElementById('exNo').textContent = 'EXT ' + m.ext + ' ― ' + m.no;
+document.getElementById('exName').textContent = m.name;
+document.getElementById('exRole').textContent = m.role;
+document.getElementById('exMission').textContent = '任務：' + m.mission;
+document.getElementById('exMember').href = m.page;
+var season = seasonFor(now);
+var seasonEl = document.getElementById('exSeason');
+var monthlyEl = document.getElementById('exMonthly');
+var line = '';
+if (season === 'last') line = '今年最後の内線だ。一年の呼びかけを、ここで閉じよう。';
+else if (season === 'first') line = '今年最初の内線だ。新しい年の呼びかけを、ここから開こう。';
+else if (season === 'monthly' && ext === '000') line = '今日は月例通信の日。始声者の回線は、月例通信へ繋がっている。';
+seasonEl.textContent = line;
+seasonEl.classList.toggle('bl-hidden', !line);
+monthlyEl.classList.toggle('bl-hidden', !(season === 'monthly' && ext === '000'));
+cardEl.classList.remove('bl-hidden');
+statusEl.textContent = '● CONNECTED ― EXT ' + ext;
+fbEl.textContent = 'もしもし。内線 ' + ext + '、' + m.name + '（' + m.role + '）の回線が開いた。';
+renderProgress();
+}
+var keys = app.querySelectorAll('[data-ex-d]');
+for (var i = 0; i < keys.length; i++) {
+keys[i].addEventListener('click', function () {
+var d = this.getAttribute('data-ex-d');
+tone(d);
+if (buf.length >= 3) buf = '';
+buf += d;
+renderRead();
+if (buf.length === 3) connect(buf);
+});
+}
+document.getElementById('exClear').addEventListener('click', function () {
+buf = ''; renderRead();
+statusEl.textContent = '● STANDBY';
+fbEl.textContent = '内線3桁を押すと、その回線が開く。';
+});
+soundBtn.addEventListener('click', function () {
+soundOn = !soundOn;
+soundBtn.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
+soundBtn.innerHTML = (soundOn ? '音 ON' : '音 OFF') + '<small>SOUND</small>';
+});
+renderRead();
+renderProgress();
+})();
+/* === /MO-ADD75 === */
 </script>
 </body></html>
 
