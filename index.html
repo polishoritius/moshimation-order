@@ -647,6 +647,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="#officer-on-duty" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">30</span><span class="sw-name">OFFICER ON DUTY</span><span class="sw-jp">本日の当直通信員</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#voice-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">31</span><span class="sw-name">VOICE LINE</span><span class="sw-jp">声の回線</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#extension-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">32</span><span class="sw-name">EXTENSION LINE</span><span class="sw-jp">内線交換</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#first-call-transcription" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">33</span><span class="sw-name">FIRST CALL TRANSCRIPTION</span><span class="sw-jp">第一声の写経</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中</span></div>
 </div>
@@ -984,6 +985,46 @@ window.__telDay = { isTelDay: isTelDay };
 </div>
 </section>
 <!-- /MO-ADD74 -->
+
+<!-- MO-ADD76 2026-12-23: FIRST CALL TRANSCRIPTION -->
+<section class="section" id="first-call-transcription">
+<div class="sectionhead"><span class="num">FT /</span><h2>FIRST CALL TRANSCRIPTION<small>第一声の写経｜書いて、受け取る</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">声に出す装置の次は、手で写す装置だ。始声者の第一声が薄い金文字で現れる。同じ文を一字ずつ入力すれば、合った文字から順に金色に灯る。間違えても減点も失敗表示もない。途中で閉じても、続きから再開できる。</p>
+<style>
+.ft-stage{border:1px solid #57471f;background:radial-gradient(120% 100% at 50% 0%,#171410,#0a0908 70%);padding:24px 18px}
+.ft-label{color:#c9a227;letter-spacing:.2em;font-size:.85rem;text-align:center;margin-bottom:14px}
+.ft-text{font-size:clamp(17px,2.6vw,23px);line-height:2.2;letter-spacing:.06em;text-align:center;color:rgba(201,162,39,.32)}
+.ft-text .ft-lit{color:#f4cd81;text-shadow:0 0 12px rgba(232,201,106,.55)}
+.ft-text .ft-line{display:block}
+.ft-input{width:100%;box-sizing:border-box;background:#0d0b09;border:1px solid rgba(197,164,94,.5);color:#f3e5c4;padding:14px;font:inherit;font-size:16px;line-height:1.9;margin-top:18px}
+.ft-input:focus{outline:none;border-color:#c9a227}
+.ft-msg{color:#c5bba7;font-size:14px;line-height:2;min-height:2em;margin:12px 0 4px;text-align:center}
+.ft-done{color:#f4cd81;text-align:center;font-size:1.05rem;letter-spacing:.08em}
+.ft-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px;text-align:left}
+</style>
+<div class="bl-shell" id="ftApp">
+<div class="bl-top"><strong>◈ FIRST CALL TRANSCRIPTION / MO-FT</strong><span class="bl-status" id="ftStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="ft-stage">
+<div class="ft-label" id="ftLabel">第一声の写経 ― FIRST CALL</div>
+<div class="ft-text" id="ftText" aria-label="第一声の本文"></div>
+<label for="ftInput" style="display:block;color:#9a8a68;font-size:12px;letter-spacing:.14em;margin-top:18px">ここに写す（改行は不要）</label>
+<textarea class="ft-input" id="ftInput" rows="4" autocomplete="off" placeholder="もしもし、聞こえていますか。"></textarea>
+<p class="ft-msg" id="ftMsg" role="status" aria-live="polite">一字ずつ写せば、その文字が灯る。</p>
+<p class="ft-done bl-hidden" id="ftDone"></p>
+</div>
+<div class="bl-controls">
+<button type="button" id="ftReset" class="secondary">最初から写し直す</button>
+<a class="btn bl-share bl-hidden" id="ftShare" href="#" target="_blank" rel="noopener">写経をXで知らせる</a>
+</div>
+<p class="bl-feedback" id="ftRecord" role="status" aria-live="polite"></p>
+<p class="ft-note">※判定は文字の一致のみで、理解や信仰を測るものではない。誤入力を責めず、完了を競わせない。12月31日は「今年最後の写経」、1月1日は「今年最初の写経」、11月30日（創立記念日）は第一声の送信日として表記が切り替わる（日本時間）。途中経過と完了日はこのブラウザー内にのみ保存され、外部へ送信されない。</p>
+</div>
+<div class="bl-ribbon">[ FIRST CALL TRANSCRIPTION NOTICE ] この演出はブラウザー内で完結します。入力は保存・送信されません。</div>
+</div>
+</section>
+<!-- /MO-ADD76 -->
+
 
 <section class="section" id="morse-transmitter">
 <div class="sectionhead"><span class="num">MT /</span><h2>MORSE TRANSMITTER<small>モールス発信機｜手動送信端末</small></h2><div class="goldline"></div></div>
@@ -1585,6 +1626,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-20</span><span class="e">年末三回線の開局日に、本日の当直通信員（OFFICER ON DUTY）を公開。</span></li>
 <li><span class="d">2026-12-21</span><span class="e">開局後の表示整合を更新（交換台凡例・回線暦・限定通信）。声の回線（VOICE LINE）を公開。本日の当直はSUMIRE。</span></li>
 <li><span class="d">2026-12-22</span><span class="e">内線交換（EXTENSION LINE）を公開。内線000〜012が開通。</span></li>
+<li><span class="d">2026-12-23</span><span class="e">第一声の写経（FIRST CALL TRANSCRIPTION）を公開。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -7209,6 +7251,91 @@ renderRead();
 renderProgress();
 })();
 /* === /MO-ADD75 === */
+</script>
+<script>
+/* === MO-ADD76 2026-12-23: FIRST CALL TRANSCRIPTION — copy the first call, char by char (additions only) === */
+(function () {
+var LINES = ['もしもし、聞こえていますか。','我々は、応答のない世界にも呼びかける。','声が届かなくても、呼びかける自由は誰にも奪えない。','今日、MOSHIMATION ORDERは始まる。','応答は義務ではない。だが、呼びかけは、ここから始まる。'];
+var TARGET = LINES.join('');
+function normalize(s) { return String(s || '').replace(/[\s　]+/g, ''); }
+function litCount(input) {
+var t = normalize(input);
+var n = 0;
+while (n < TARGET.length && n < t.length && t.charAt(n) === TARGET.charAt(n)) n++;
+return n;
+}
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { y: j.getFullYear(), m: j.getMonth() + 1, d: j.getDate() };
+}
+function jstKey(now) { var j = jstParts(now); function p(n){return (n<10?'0':'')+n;} return j.y + '-' + p(j.m) + '-' + p(j.d); }
+function labelFor(now) {
+var j = jstParts(now);
+if (j.m === 12 && j.d === 31) return '今年最後の写経';
+if (j.m === 1 && j.d === 1) return '今年最初の写経';
+if (j.m === 11 && j.d === 30) return '第一声の送信日 ― 創立記念日の写経';
+return '第一声の写経';
+}
+window.__firstCallTranscription = { LINES: LINES, TARGET: TARGET, normalize: normalize, litCount: litCount, labelFor: labelFor };
+var app = document.getElementById('ftApp');
+if (!app) return;
+var textEl = document.getElementById('ftText');
+var inputEl = document.getElementById('ftInput');
+var msgEl = document.getElementById('ftMsg');
+var statusEl = document.getElementById('ftStatus');
+var labelEl = document.getElementById('ftLabel');
+var doneEl = document.getElementById('ftDone');
+var recordEl = document.getElementById('ftRecord');
+var shareEl = document.getElementById('ftShare');
+var spans = [];
+LINES.forEach(function (line) {
+var lineEl = document.createElement('span'); lineEl.className = 'ft-line';
+line.split('').forEach(function (ch) {
+var s = document.createElement('span'); s.textContent = ch;
+lineEl.appendChild(s); spans.push(s);
+});
+textEl.appendChild(lineEl);
+});
+labelEl.textContent = labelFor(new Date()) + ' ― FIRST CALL';
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+var L = loadLog();
+if (L.transcription && L.transcription.input) inputEl.value = L.transcription.input;
+function render() {
+var lit = litCount(inputEl.value);
+spans.forEach(function (s, i) { s.className = i < lit ? 'ft-lit' : ''; });
+var done = lit >= TARGET.length;
+statusEl.textContent = done ? '● RECEIVED' : (lit > 0 ? '● TRANSCRIBING' : '● STANDBY');
+var L2 = loadLog();
+var prev = L2.transcription || {};
+var completedDate = prev.completedDate || '';
+if (done && !completedDate) completedDate = jstKey(new Date());
+L2.transcription = { input: inputEl.value, lit: lit, total: TARGET.length, completedDate: completedDate, lastLabel: labelFor(new Date()) };
+saveLog(L2);
+if (done) {
+msgEl.textContent = '全文が灯った。';
+doneEl.textContent = '受信は、書くことでも成立する。 ― ' + completedDate;
+doneEl.classList.remove('bl-hidden');
+shareEl.href = 'https://x.com/intent/post?text=' + encodeURIComponent('もしもし。第一声を一字ずつ写し終えた。受信は、書くことでも成立する。\n#MOSHIMATION_ORDER') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#first-call-transcription');
+shareEl.classList.remove('bl-hidden');
+} else {
+doneEl.classList.add('bl-hidden');
+shareEl.classList.add('bl-hidden');
+msgEl.textContent = lit > 0 ? ('灯った文字 ' + lit + ' / ' + TARGET.length + '。続きは、いつでも。') : '一字ずつ写せば、その文字が灯る。';
+}
+recordEl.textContent = completedDate ? ('写経の記録 ― 完了 ' + completedDate) : (lit > 0 ? '途中経過はこのブラウザー内に保存されている。' : '');
+}
+inputEl.addEventListener('input', render);
+document.getElementById('ftReset').addEventListener('click', function () {
+inputEl.value = '';
+var L3 = loadLog();
+if (L3.transcription) { L3.transcription.input = ''; L3.transcription.lit = 0; saveLog(L3); }
+render();
+inputEl.focus();
+});
+render();
+})();
+/* === /MO-ADD76 === */
 </script>
 </body></html>
 
