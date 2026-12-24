@@ -648,6 +648,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="#voice-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">31</span><span class="sw-name">VOICE LINE</span><span class="sw-jp">声の回線</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#extension-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">32</span><span class="sw-name">EXTENSION LINE</span><span class="sw-jp">内線交換</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#first-call-transcription" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">33</span><span class="sw-name">FIRST CALL TRANSCRIPTION</span><span class="sw-jp">第一声の写経</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#reading-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">34</span><span class="sw-name">READING LINE</span><span class="sw-jp">読み上げ回線</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中</span></div>
 </div>
@@ -1309,6 +1310,59 @@ window.__telDay = { isTelDay: isTelDay };
 <p class="mo32-lock bl-hidden"></p>
 </article>
 </section>
+<!-- MO-ADD77 2026-12-24: READING LINE -->
+<section class="section" id="reading-line">
+<div class="sectionhead"><span class="num">RL /</span><h2>READING LINE<small>読み上げ回線｜耳で、受け取る</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">月例通信が「届く手紙」なら、これは「その手紙を声で受ける」回線だ。第一声、五大教義、公開済みの月例通信から文を選び、「回線を開く」を押せば、端末の音声合成が一行ずつ読み上げる。読み上げ中の行は金色に灯る。目を閉じて聴くだけでもよい。</p>
+<style>
+.rdn-shell{border:1px solid #57471f;background:radial-gradient(120% 90% at 50% 0%,#241d12 0%,#14110c 55%,#0a0908 100%);padding:20px 16px;box-shadow:inset 0 1px 0 rgba(232,217,160,.22),0 18px 40px rgba(0,0,0,.55)}
+.rdn-label{text-align:center;color:#9a8a68;letter-spacing:.25em;font-size:.72rem;margin-bottom:14px}
+.rdn-opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px}
+.rdn-opt{border:1px solid rgba(197,164,94,.45);background:rgba(0,0,0,.35);color:#e8d9a0;padding:10px 14px;cursor:pointer;font-size:.9rem;transition:border-color .2s,background .2s}
+.rdn-opt:hover{border-color:#c9a227}
+.rdn-opt[aria-pressed="true"]{background:rgba(201,162,39,.18);border-color:#c9a227;color:#fff3c4}
+.rdn-opt[disabled]{opacity:.45;cursor:not-allowed}
+.rdn-text{border:1px solid rgba(197,164,94,.4);background:rgba(0,0,0,.35);padding:18px 20px;min-height:120px}
+.rdn-line{display:block;color:#c5bba7;font-size:1rem;line-height:2.1;padding:2px 8px;border-left:2px solid transparent;transition:color .25s,background .25s,border-color .25s}
+.rdn-line.rdn-active{color:#fff3c4;background:rgba(201,162,39,.14);border-left-color:#c9a227;text-shadow:0 0 12px rgba(232,201,106,.55)}
+.rdn-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.rdn-speed{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:14px;color:#9a8a68;font-size:.82rem;letter-spacing:.1em}
+.rdn-msg{text-align:center;color:#e8d9a0;font-size:.92rem;line-height:1.9;margin-top:14px;min-height:1.9em}
+.rdn-record{text-align:center;color:#9a8a68;font-size:.82rem;line-height:1.9}
+.rdn-note{color:#9a8a68;font-size:.78rem;line-height:1.8;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.rdn-line{transition:none}}
+</style>
+<div class="bl-shell" id="rdnApp">
+<div class="bl-top"><strong>◈ READING LINE / MO-RL</strong><span class="bl-status" id="rdnStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="rdn-shell">
+<div class="rdn-label" id="rdnLabel">読み上げ回線 ― READING LINE</div>
+<div class="rdn-opts" role="group" aria-label="読み上げる文を選ぶ">
+<button type="button" class="rdn-opt" data-rdn-doc="first" aria-pressed="true">第一声</button>
+<button type="button" class="rdn-opt" data-rdn-doc="doctrine" aria-pressed="false">五大教義</button>
+<button type="button" class="rdn-opt" data-rdn-doc="monthly1" aria-pressed="false">月例通信 第1号</button>
+<button type="button" class="rdn-opt" data-rdn-doc="monthly2" aria-pressed="false" id="rdnMonthly2">月例通信 第2号</button>
+</div>
+<div class="rdn-text" id="rdnText" aria-label="読み上げる文の本文"></div>
+<div class="rdn-controls">
+<button type="button" class="btn gold" id="rdnPlay">回線を開く ― 読み上げる</button>
+<button type="button" class="btn" id="rdnStop">停止</button>
+<button type="button" class="btn" id="rdnRestart">最初から</button>
+</div>
+<div class="rdn-speed" role="group" aria-label="読み上げの速さ"><span>速さ</span>
+<button type="button" class="rdn-opt" data-rdn-rate="0.85" aria-pressed="false">ゆっくり</button>
+<button type="button" class="rdn-opt" data-rdn-rate="1" aria-pressed="true">標準</button>
+<button type="button" class="rdn-opt" data-rdn-rate="1.15" aria-pressed="false">少し速く</button>
+</div>
+<p class="rdn-msg" id="rdnMsg" role="status" aria-live="polite"></p>
+<p class="rdn-record" id="rdnRecord"></p>
+<p class="rdn-note">※読み上げる声は端末の音声合成であり、始声者 Police Horitius や構成員本人の声ではない。読み間違い（固有名詞・数字の読み）が起こりうるため、本文を常時表示する。文が正、声は演出である。日本語音声が無い・非対応の端末では読み上げは使えず、本文表示のみになる。音声は外部へ送信・保存されず、記録は聴き終えた文の名前と日付のみ、このブラウザー内に保存される。自動再生はせず、明示操作でのみ声を出す。封緘中の月例通信は読み上げ対象に含めず、公開日（日本時間）以降にだけ選べる。12月31日は「今年最後の読み上げ」、1月1日は「今年最初の読み上げ」、11月30日（創立記念日）は第一声の送信日として表記が切り替わる（日本時間）。</p>
+</div>
+</div>
+<div class="bl-ribbon">[ READING LINE NOTICE ] この演出はブラウザー内で完結します。音声・記録は外部へ送信されません。</div>
+</div>
+</section>
+<!-- /MO-ADD77 -->
 <section class="section" id="line-1130">
 <div class="sectionhead"><span class="num">11:30 /</span><h2>THE 11:30 LINE<small>11時30分の回線｜毎日11分だけ開く受信儀式</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">創立日11月30日、周波数11.30 MHz。その数字を、時刻にも刻む。この回線は毎日11:30から11分間だけ開く。その時刻に居合わせ、「受信する」を押した者だけが、その日の一行を受け取る。来られなかった日の一行は、翌日に「遅れて届く回線」として読める。</p>
@@ -1627,6 +1681,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-21</span><span class="e">開局後の表示整合を更新（交換台凡例・回線暦・限定通信）。声の回線（VOICE LINE）を公開。本日の当直はSUMIRE。</span></li>
 <li><span class="d">2026-12-22</span><span class="e">内線交換（EXTENSION LINE）を公開。内線000〜012が開通。</span></li>
 <li><span class="d">2026-12-23</span><span class="e">第一声の写経（FIRST CALL TRANSCRIPTION）を公開。</span></li>
+<li><span class="d">2026-12-24</span><span class="e">読み上げ回線（READING LINE）を公開。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -7336,6 +7391,208 @@ inputEl.focus();
 render();
 })();
 /* === /MO-ADD76 === */
+</script>
+<script>
+/* === MO-ADD77 2026-12-24: READING LINE — official texts read aloud by device speech synthesis (additions only) === */
+(function () {
+var DOCS = {
+first: { title: '第一声', lines: ['もしもし、聞こえていますか。','我々は、応答のない世界にも呼びかける。','声が届かなくても、呼びかける自由は誰にも奪えない。','今日、MOSHIMATION ORDERは始まる。','応答は義務ではない。だが、呼びかけは、ここから始まる。'] },
+doctrine: { title: '五大教義', lines: ['教義第一条。呼びかけよ。声を届けることから、世界は動き始める。','教義第二条。沈黙を裁くな。応答する自由と、応答しない自由を尊重する。','教義第三条。声を奪うな。異なる声にも、耳を傾ける。','教義第四条。疑うことを恐れるな。教義も始声者も、絶対ではない。','教義第五条。最後は笑え。深刻な世界だからこそ、ユーモアを忘れない。'] },
+monthly1: { title: '月例通信 第1号 ― 創立通信', open: '2026-11-30' },
+monthly2: { title: '月例通信 第2号 ― 年末通信', open: '2026-12-30' }
+};
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { y: j.getFullYear(), m: j.getMonth() + 1, d: j.getDate() };
+}
+function jstKey(now) { var j = jstParts(now); function p(n){return (n<10?'0':'')+n;} return j.y + '-' + p(j.m) + '-' + p(j.d); }
+function labelFor(now) {
+var j = jstParts(now);
+if (j.m === 12 && j.d === 31) return '今年最後の読み上げ';
+if (j.m === 1 && j.d === 1) return '今年最初の読み上げ';
+if (j.m === 11 && j.d === 30) return '第一声の送信日 ― 創立記念日の読み上げ';
+return '読み上げ回線';
+}
+function isOpen(docKey, now) {
+var doc = DOCS[docKey];
+if (!doc) return false;
+if (!doc.open) return true;
+return jstKey(now) >= doc.open;
+}
+function availableDocs(now) {
+return Object.keys(DOCS).filter(function (k) { return isOpen(k, now); });
+}
+window.__readingLine = { DOCS: DOCS, labelFor: labelFor, isOpen: isOpen, availableDocs: availableDocs, jstKey: jstKey };
+var app = document.getElementById('rdnApp');
+if (!app) return;
+var textEl = document.getElementById('rdnText');
+var msgEl = document.getElementById('rdnMsg');
+var statusEl = document.getElementById('rdnStatus');
+var labelEl = document.getElementById('rdnLabel');
+var recordEl = document.getElementById('rdnRecord');
+var playBtn = document.getElementById('rdnPlay');
+var current = 'first';
+var rate = 1;
+var playing = false;
+var generation = 0;
+labelEl.textContent = labelFor(new Date()) + ' ― READING LINE';
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+function monthlyLines(docKey) {
+var open = DOCS[docKey].open;
+var arts = document.querySelectorAll('.mo32-mt');
+for (var i = 0; i < arts.length; i++) {
+if (arts[i].getAttribute('data-open') === open) {
+var ps = arts[i].querySelectorAll('.mo32-mt-body p');
+var lines = [DOCS[docKey].title + '。'];
+for (var k = 0; k < ps.length; k++) lines.push(ps[k].textContent.trim());
+return lines;
+}
+}
+return [DOCS[docKey].title + '。'];
+}
+function linesFor(docKey) {
+if (DOCS[docKey].lines) return DOCS[docKey].lines;
+return monthlyLines(docKey);
+}
+function renderText() {
+textEl.innerHTML = '';
+if (!isOpen(current, new Date())) {
+var sealed = document.createElement('span');
+sealed.className = 'rdn-line';
+sealed.textContent = 'SEALED ― この通信は ' + DOCS[current].open + ' に開封される。封緘中の文は、読み上げ対象に含まれない。';
+textEl.appendChild(sealed);
+return;
+}
+linesFor(current).forEach(function (line) {
+var el = document.createElement('span');
+el.className = 'rdn-line';
+el.textContent = line;
+textEl.appendChild(el);
+});
+}
+function renderRecord() {
+var r = loadLog().reading;
+recordEl.textContent = r && r.count ? ('読み上げの記録 ― ' + r.count + ' 回（最新 ' + (r.lastTitle || '―') + '／' + (r.last || '―') + '）') : 'まだ聴き終えた文はない。';
+}
+function jaVoice() {
+if (!('speechSynthesis' in window)) return null;
+var voices = window.speechSynthesis.getVoices() || [];
+for (var i = 0; i < voices.length; i++) {
+if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('ja') === 0) return voices[i];
+}
+return null;
+}
+function refreshAvailability() {
+var m2 = document.getElementById('rdnMonthly2');
+var open2 = isOpen('monthly2', new Date());
+if (m2) {
+m2.disabled = !open2;
+m2.textContent = open2 ? '月例通信 第2号' : '月例通信 第2号（12月30日開封）';
+}
+if (!('speechSynthesis' in window) || !jaVoice()) {
+msgEl.textContent = 'この端末では読み上げが使えない。文はここで読める。';
+statusEl.textContent = '● TEXT ONLY';
+} else if (!playing) {
+msgEl.textContent = '文を選んで「回線を開く」を押せば、読み上げが始まる。';
+statusEl.textContent = '● STANDBY';
+}
+}
+function setActive(index) {
+var els = textEl.querySelectorAll('.rdn-line');
+for (var i = 0; i < els.length; i++) els[i].classList.toggle('rdn-active', i === index);
+}
+function stopReading(message) {
+generation += 1;
+playing = false;
+if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+setActive(-1);
+statusEl.textContent = '● STANDBY';
+if (message) msgEl.textContent = message;
+}
+function finishReading() {
+playing = false;
+setActive(-1);
+statusEl.textContent = '● RECEIVED';
+var key = jstKey(new Date());
+var L = loadLog();
+var r = L.reading && L.reading.count ? L.reading : { count: 0 };
+r.count += 1; r.last = key; r.lastTitle = DOCS[current].title; r.lastLabel = labelFor(new Date());
+L.reading = r; saveLog(L);
+msgEl.textContent = '聴き終えた。' + DOCS[current].title + ' ― 受信は、耳でも成立する。';
+renderRecord();
+}
+function speakFrom(index, gen) {
+var lines = linesFor(current);
+if (index >= lines.length) { if (gen === generation) finishReading(); return; }
+setActive(index);
+statusEl.textContent = '● READING ― ' + (index + 1) + ' / ' + lines.length;
+var u = new SpeechSynthesisUtterance(lines[index]);
+u.lang = 'ja-JP';
+u.rate = rate;
+var v = jaVoice();
+if (v) u.voice = v;
+u.onend = function () { if (gen === generation && playing) speakFrom(index + 1, gen); };
+u.onerror = function (e) {
+if (gen !== generation || !playing) return;
+if (e && (e.error === 'canceled' || e.error === 'interrupted')) return;
+stopReading('読み上げが途中で止まった。文はここで読める。最初から読み直すこともできる。');
+};
+window.speechSynthesis.speak(u);
+}
+function startReading() {
+if (!isOpen(current, new Date())) {
+msgEl.textContent = 'SEALED ― この通信は ' + DOCS[current].open + ' に開封される。';
+return;
+}
+if (!('speechSynthesis' in window) || !jaVoice()) {
+msgEl.textContent = 'この端末では読み上げが使えない。文はここで読める。';
+statusEl.textContent = '● TEXT ONLY';
+return;
+}
+generation += 1;
+var gen = generation;
+playing = true;
+window.speechSynthesis.cancel();
+msgEl.textContent = DOCS[current].title + 'を読み上げている。';
+speakFrom(0, gen);
+}
+var docBtns = app.querySelectorAll('[data-rdn-doc]');
+for (var i = 0; i < docBtns.length; i++) {
+docBtns[i].addEventListener('click', function () {
+var key = this.getAttribute('data-rdn-doc');
+if (!isOpen(key, new Date())) {
+msgEl.textContent = 'SEALED ― この通信は ' + DOCS[key].open + ' に開封される。封緘中の文は、読み上げ対象に含まれない。';
+return;
+}
+stopReading('');
+current = key;
+for (var k = 0; k < docBtns.length; k++) docBtns[k].setAttribute('aria-pressed', docBtns[k] === this ? 'true' : 'false');
+renderText();
+refreshAvailability();
+});
+}
+var rateBtns = app.querySelectorAll('[data-rdn-rate]');
+for (var j = 0; j < rateBtns.length; j++) {
+rateBtns[j].addEventListener('click', function () {
+rate = parseFloat(this.getAttribute('data-rdn-rate')) || 1;
+for (var k = 0; k < rateBtns.length; k++) rateBtns[k].setAttribute('aria-pressed', rateBtns[k] === this ? 'true' : 'false');
+msgEl.textContent = '速さを変更した。次の読み上げから反映される。';
+});
+}
+playBtn.addEventListener('click', startReading);
+document.getElementById('rdnRestart').addEventListener('click', startReading);
+document.getElementById('rdnStop').addEventListener('click', function () {
+if (playing) stopReading('読み上げを止めた。文はここで読める。');
+});
+if ('speechSynthesis' in window && window.speechSynthesis.addEventListener) {
+window.speechSynthesis.addEventListener('voiceschanged', refreshAvailability);
+}
+renderText();
+renderRecord();
+refreshAvailability();
+})();
+/* === /MO-ADD77 === */
 </script>
 </body></html>
 
