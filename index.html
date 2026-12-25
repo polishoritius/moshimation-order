@@ -649,6 +649,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="#extension-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">32</span><span class="sw-name">EXTENSION LINE</span><span class="sw-jp">内線交換</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#first-call-transcription" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">33</span><span class="sw-name">FIRST CALL TRANSCRIPTION</span><span class="sw-jp">第一声の写経</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#reading-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">34</span><span class="sw-name">READING LINE</span><span class="sw-jp">読み上げ回線</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#one-stroke-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">35</span><span class="sw-name">ONE-STROKE LINE</span><span class="sw-jp">一筆回線</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中</span></div>
 </div>
@@ -1026,6 +1027,43 @@ window.__telDay = { isTelDay: isTelDay };
 </section>
 <!-- /MO-ADD76 -->
 
+<!-- MO-ADD78 2026-12-25: ONE-STROKE LINE -->
+<section class="section" id="one-stroke-line">
+<div class="sectionhead"><span class="num">OS /</span><h2>ONE-STROKE LINE<small>一筆回線｜指一筆で、回線を描く</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">声に出す装置、文字を写す装置の次は、線を描く装置だ。黒い盤面を指かマウスで一筆なぞれば、軌跡が金の線として定着する。正解の形はない。うまい・下手の判定もしない。線の形そのものが、その日の呼びかけになる。</p>
+<style>
+.osl-stage{border:1px solid #57471f;background:radial-gradient(120% 100% at 50% 0%,#171410,#0a0908 70%);padding:22px 14px;text-align:center}
+.osl-label{color:#c9a227;letter-spacing:.2em;font-size:.85rem;margin-bottom:10px}
+.osl-canvas{display:block;width:100%;max-width:880px;height:auto;margin:0 auto;border:1px solid rgba(197,164,94,.4);background:#070605;touch-action:none;cursor:crosshair}
+.osl-msg{color:#c5bba7;font-size:14px;line-height:2;min-height:2em;margin:14px 0 4px}
+.osl-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px;text-align:left}
+.osl-mode[aria-pressed="true"]{background:#c9a227!important;color:#171410!important}
+</style>
+<div class="bl-shell" id="oslApp">
+<div class="bl-top"><strong>◈ ONE-STROKE LINE / MO-OS</strong><span class="bl-status" id="oslStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="osl-stage">
+<div class="osl-label" id="oslLabel">一筆の標本 ― ONE-STROKE SPECIMEN</div>
+<canvas class="osl-canvas" id="oslCanvas" width="1200" height="630" role="img" aria-label="黒い盤面に金の線を一筆描く標本カード"></canvas>
+<p class="osl-msg" id="oslMsg" role="status" aria-live="polite">盤面を一筆なぞれ。途中で離した線も、そのまま受け取る。</p>
+</div>
+<div class="bl-controls">
+<button type="button" id="oslModeStroke" class="secondary osl-mode" aria-pressed="true">一筆でなぞる</button>
+<button type="button" id="oslModeDots" class="secondary osl-mode" aria-pressed="false">代替入力 ― 点を打って結ぶ</button>
+<button type="button" id="oslFinishDots" class="secondary" disabled>点を結んで定着させる</button>
+</div>
+<div class="bl-controls">
+<button type="button" id="oslClear" class="secondary">消して描き直す</button>
+<button type="button" id="oslSave" class="secondary" disabled>標本カードを保存（PNG）</button>
+<a class="btn bl-share bl-hidden" id="oslShare" href="#" target="_blank" rel="noopener">一筆をXで知らせる</a>
+</div>
+<p class="bl-feedback" id="oslRecord" role="status" aria-live="polite"></p>
+<p class="osl-note">※線の形で本人確認や署名の代わりにはならず、そのような判定もしない。軌跡はサーバーへ送信・保存されず、カードを保存しなければその場で消える。記録は回数と日付のみ、このブラウザー内に保存される。描画の巧拙・完成度は競わせない。12月31日は「今年最後の一筆」、1月1日は「今年最初の一筆」、11月30日（創立記念日）は「創立の日への一筆」として表記が切り替わる（日本時間）。</p>
+</div>
+<div class="bl-ribbon">[ ONE-STROKE LINE NOTICE ] この演出はブラウザー内で完結します。軌跡は保存・送信されません。</div>
+</div>
+</section>
+<!-- /MO-ADD78 -->
 
 <section class="section" id="morse-transmitter">
 <div class="sectionhead"><span class="num">MT /</span><h2>MORSE TRANSMITTER<small>モールス発信機｜手動送信端末</small></h2><div class="goldline"></div></div>
@@ -1682,6 +1720,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-22</span><span class="e">内線交換（EXTENSION LINE）を公開。内線000〜012が開通。</span></li>
 <li><span class="d">2026-12-23</span><span class="e">第一声の写経（FIRST CALL TRANSCRIPTION）を公開。</span></li>
 <li><span class="d">2026-12-24</span><span class="e">読み上げ回線（READING LINE）を公開。</span></li>
+<li><span class="d">2026-12-25</span><span class="e">一筆回線（ONE-STROKE LINE）を公開。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -7593,6 +7632,187 @@ renderRecord();
 refreshAvailability();
 })();
 /* === /MO-ADD77 === */
+</script>
+
+<script>
+/* === MO-ADD78 2026-12-25: ONE-STROKE LINE — draw your call in one gold stroke, no judgment (additions only) === */
+(function () {
+var DOCTRINES = [
+'教義第I条「呼びかけよ。声を届けることから、世界は動き始める。」',
+'教義第II条「沈黙を裁くな。応答する自由と、応答しない自由を尊重する。」',
+'教義第III条「声を奪うな。異なる声にも、耳を傾ける。」',
+'教義第IV条「疑うことを恐れるな。教義も始声者も、絶対ではない。」',
+'教義第V条「最後は笑え。深刻な世界だからこそ、ユーモアを忘れない。」'
+];
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { y: j.getFullYear(), m: j.getMonth() + 1, d: j.getDate() };
+}
+function labelFor(now) {
+var j = jstParts(now);
+if (j.m === 12 && j.d === 31) return '今年最後の一筆';
+if (j.m === 1 && j.d === 1) return '今年最初の一筆';
+if (j.m === 11 && j.d === 30) return '創立の日への一筆';
+return '一筆の標本';
+}
+function doctrineFor(now) {
+var j = jstParts(now);
+var n = Math.round(Date.UTC(j.y, j.m - 1, j.d) / 86400000);
+return DOCTRINES[((n % 5) + 5) % 5];
+}
+window.__oneStrokeLine = { labelFor: labelFor, doctrineFor: doctrineFor, DOCTRINES: DOCTRINES };
+var canvas = document.getElementById('oslCanvas');
+if (!canvas) return;
+var statusEl = document.getElementById('oslStatus');
+var labelEl = document.getElementById('oslLabel');
+var msgEl = document.getElementById('oslMsg');
+var saveBtn = document.getElementById('oslSave');
+var shareEl = document.getElementById('oslShare');
+var recordEl = document.getElementById('oslRecord');
+var modeStrokeBtn = document.getElementById('oslModeStroke');
+var modeDotsBtn = document.getElementById('oslModeDots');
+var finishDotsBtn = document.getElementById('oslFinishDots');
+var clearBtn = document.getElementById('oslClear');
+var BOARD = { x0: 110, y0: 268, x1: 1090, y1: 500 };
+var mode = 'stroke', points = [], drawing = false, finished = false;
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+function jstKey(now) { var j = jstParts(now); function p(n){return (n<10?'0':'')+n;} return j.y + '-' + p(j.m) + '-' + p(j.d); }
+function renderRecord() {
+var r = loadLog().onestroke;
+recordEl.textContent = r && r.count ? ('一筆の記録 ' + r.count + ' 回（初回 ' + r.first + '・最新 ' + (r.lastLabel || '一筆の標本') + '）') : 'まだ一筆の記録はない。';
+}
+function drawCard() {
+var ctx = canvas.getContext('2d');
+var W = canvas.width, H = canvas.height;
+var now = new Date(), j = jstParts(now), label = labelFor(now);
+ctx.fillStyle = '#070605'; ctx.fillRect(0, 0, W, H);
+var grad = ctx.createRadialGradient(W/2, 0, 60, W/2, 0, W * 0.75);
+grad.addColorStop(0, 'rgba(201,162,39,0.20)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 3; ctx.strokeRect(28, 28, W - 56, H - 56);
+ctx.strokeStyle = 'rgba(201,162,39,0.45)'; ctx.lineWidth = 1; ctx.strokeRect(44, 44, W - 88, H - 88);
+ctx.textAlign = 'center';
+ctx.fillStyle = '#c9a227'; ctx.font = '30px Georgia, serif';
+ctx.fillText('M O S H I M A T I O N   O R D E R', W/2, 108);
+ctx.fillStyle = '#f1d39c'; ctx.font = '64px "Noto Serif JP", serif';
+ctx.fillText(label, W/2, 196);
+ctx.fillStyle = '#c5bba7'; ctx.font = '26px "Noto Serif JP", serif';
+ctx.fillText('もしもし ― ONE-STROKE LINE / 一筆回線', W/2, 242);
+/* board */
+ctx.fillStyle = 'rgba(0,0,0,0.55)';
+ctx.fillRect(BOARD.x0, BOARD.y0, BOARD.x1 - BOARD.x0, BOARD.y1 - BOARD.y0);
+ctx.strokeStyle = 'rgba(197,164,94,0.35)'; ctx.lineWidth = 1;
+ctx.strokeRect(BOARD.x0, BOARD.y0, BOARD.x1 - BOARD.x0, BOARD.y1 - BOARD.y0);
+if (points.length) {
+ctx.strokeStyle = '#f4cd81'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+ctx.shadowColor = 'rgba(232,201,106,0.65)'; ctx.shadowBlur = 14;
+ctx.beginPath();
+ctx.moveTo(points[0].x, points[0].y);
+if (points.length === 1) ctx.lineTo(points[0].x + 0.1, points[0].y + 0.1);
+for (var i = 1; i < points.length - 1; i++) {
+var mx = (points[i].x + points[i + 1].x) / 2, my = (points[i].y + points[i + 1].y) / 2;
+ctx.quadraticCurveTo(points[i].x, points[i].y, mx, my);
+}
+if (points.length > 1) ctx.lineTo(points[points.length - 1].x, points[points.length - 1].y);
+ctx.stroke();
+ctx.shadowBlur = 0;
+if (mode === 'dots' && !finished) {
+ctx.fillStyle = '#c9a227';
+for (var k = 0; k < points.length; k++) { ctx.beginPath(); ctx.arc(points[k].x, points[k].y, 8, 0, Math.PI * 2); ctx.fill(); }
+}
+} else {
+ctx.fillStyle = '#9a8a68'; ctx.font = '24px "Noto Serif JP", serif';
+ctx.fillText('―― 線は、まだ定着していない ――', W/2, (BOARD.y0 + BOARD.y1) / 2 + 8);
+}
+ctx.fillStyle = '#e8d9a0'; ctx.font = '25px "Noto Serif JP", serif';
+ctx.fillText(doctrineFor(now), W/2, 548);
+ctx.fillStyle = '#9a8a68'; ctx.font = '22px Georgia, serif';
+ctx.fillText(j.y + '-' + (j.m<10?'0':'') + j.m + '-' + (j.d<10?'0':'') + j.d + '  /  11.30 MHz  /  ONE-STROKE SPECIMEN', W/2, 588);
+labelEl.textContent = label + ' ― ONE-STROKE SPECIMEN';
+return label;
+}
+function posOf(ev) {
+var r = canvas.getBoundingClientRect();
+var x = (ev.clientX - r.left) * (canvas.width / r.width);
+var y = (ev.clientY - r.top) * (canvas.height / r.height);
+x = Math.max(BOARD.x0, Math.min(BOARD.x1, x));
+y = Math.max(BOARD.y0, Math.min(BOARD.y1, y));
+return { x: x, y: y };
+}
+function finish() {
+if (!points.length || finished) return;
+finished = true; drawing = false;
+var label = drawCard();
+statusEl.textContent = '● RECEIVED ― 定着';
+msgEl.textContent = '金の線が定着した。判定はしない。その形が、今日の呼びかけだ。';
+saveBtn.disabled = false; finishDotsBtn.disabled = true;
+var L = loadLog(), key = jstKey(new Date());
+var r = L.onestroke && L.onestroke.count ? L.onestroke : { first: key, count: 0 };
+r.count += 1; r.last = key; r.lastLabel = label; r.lastMode = mode; L.onestroke = r; saveLog(L);
+shareEl.href = 'https://x.com/intent/post?text=' + encodeURIComponent('もしもし。一筆回線で「' + label + '」を描いた。\n#MOSHIMATION_ORDER') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#one-stroke-line');
+shareEl.classList.remove('bl-hidden');
+renderRecord();
+}
+function reset(msg) {
+points = []; drawing = false; finished = false;
+saveBtn.disabled = true; finishDotsBtn.disabled = true;
+shareEl.classList.add('bl-hidden');
+statusEl.textContent = '● STANDBY';
+msgEl.textContent = msg;
+drawCard();
+}
+function setMode(next) {
+mode = next;
+modeStrokeBtn.setAttribute('aria-pressed', next === 'stroke' ? 'true' : 'false');
+modeDotsBtn.setAttribute('aria-pressed', next === 'dots' ? 'true' : 'false');
+reset(next === 'dots' ? '盤面を数点タップせよ。点は金の線で結ばれる。' : '盤面を一筆なぞれ。途中で離した線も、そのまま受け取る。');
+}
+canvas.addEventListener('pointerdown', function (ev) {
+ev.preventDefault();
+if (finished) reset(mode === 'dots' ? '盤面を数点タップせよ。' : '盤面を一筆なぞれ。');
+var p = posOf(ev);
+if (mode === 'dots') {
+points.push(p); drawCard();
+finishDotsBtn.disabled = false;
+statusEl.textContent = '● ON AIR ― 点を打っている';
+msgEl.textContent = '点を ' + points.length + ' つ打った。よければ「点を結んで定着させる」を押せ。';
+return;
+}
+drawing = true; points = [p];
+try { canvas.setPointerCapture(ev.pointerId); } catch (e) {}
+statusEl.textContent = '● ON AIR ― 描いている';
+drawCard();
+});
+canvas.addEventListener('pointermove', function (ev) {
+if (!drawing || mode !== 'stroke') return;
+ev.preventDefault();
+var p = posOf(ev), last = points[points.length - 1];
+if (Math.hypot(p.x - last.x, p.y - last.y) < 4) return;
+points.push(p); drawCard();
+});
+function endStroke(ev) {
+if (!drawing || mode !== 'stroke') return;
+if (ev) ev.preventDefault();
+finish();
+}
+canvas.addEventListener('pointerup', endStroke);
+canvas.addEventListener('pointercancel', endStroke);
+modeStrokeBtn.addEventListener('click', function () { setMode('stroke'); });
+modeDotsBtn.addEventListener('click', function () { setMode('dots'); });
+finishDotsBtn.addEventListener('click', finish);
+clearBtn.addEventListener('click', function () { reset('盤面を空けた。もう一度、一筆を。'); });
+saveBtn.addEventListener('click', function () {
+var a = document.createElement('a');
+a.download = 'moshimation-one-stroke-line-' + jstKey(new Date()) + '.png';
+a.href = canvas.toDataURL('image/png');
+document.body.appendChild(a); a.click(); a.remove();
+msgEl.textContent = '標本カードを持ち帰った。';
+});
+drawCard();
+renderRecord();
+})();
+/* === /MO-ADD78 === */
 </script>
 </body></html>
 

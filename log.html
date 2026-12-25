@@ -680,6 +680,20 @@ r.appendChild(a); r.appendChild(b); slList.appendChild(r);
 </script>
 
 <script>
+/* === MO-ADD78 2026-12-25: ONE-STROKE LINE row (display only; scoring unchanged) === */
+(function () {
+var slList = document.getElementById('slList'); if (!slList) return;
+var L = {}; try { L = JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) {}
+var r = document.createElement('div'); r.className = 'sl-row';
+var a = document.createElement('span'); a.className = 'sl-k'; a.textContent = '一筆回線 ONE-STROKE LINE';
+var b = document.createElement('span'); b.className = 'sl-v';
+var os = L.onestroke;
+b.textContent = os && os.count ? ('描いた一筆 ' + os.count + ' 回（最新 ' + (os.lastLabel || '一筆の標本') + '／' + (os.last || '―') + '）') : 'まだ描いていない';
+r.appendChild(a); r.appendChild(b); slList.appendChild(r);
+})();
+</script>
+
+<script>
 /* === MO-ADD35 2026-12-05 : YEAR-END SIGNAL REPORT — 2026 reception totals from local records (additions only) === */
 (function () {
   'use strict';
