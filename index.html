@@ -650,6 +650,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="#first-call-transcription" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">33</span><span class="sw-name">FIRST CALL TRANSCRIPTION</span><span class="sw-jp">第一声の写経</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#reading-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">34</span><span class="sw-name">READING LINE</span><span class="sw-jp">読み上げ回線</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#one-stroke-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">35</span><span class="sw-name">ONE-STROKE LINE</span><span class="sw-jp">一筆回線</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#haptic-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">36</span><span class="sw-name">HAPTIC LINE</span><span class="sw-jp">触覚回線</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中</span></div>
 </div>
@@ -1104,6 +1105,62 @@ window.__telDay = { isTelDay: isTelDay };
 </div>
 </section>
 
+
+<!-- MO-ADD79 2026-12-26: HAPTIC LINE -->
+<section class="section" id="haptic-line">
+<div class="sectionhead"><span class="num">HL /</span><h2>HAPTIC LINE<small>触覚回線｜震えで受け取る認証語</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">着信音は「持ち帰る」装置。触覚回線は「その場で受ける」装置だ。認証語を音でも文字でもなく、手のひらの震えで受け取る。信号を選んで回線を開けば、端末が和文モールスの短点・長点どおりに震え、金の信号灯が同じリズムで明滅する。音を出せない場でも、呼びかけは届く。</p>
+<style>
+.hl-stage{border:1px solid #57471f;background:radial-gradient(120% 100% at 50% 0%,#171410,#0a0908 70%);padding:30px 14px;text-align:center}
+.hl-lamp{width:74px;height:74px;margin:6px auto 14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#4a3d28,#241c10 65%,#120e08);box-shadow:inset 0 2px 8px rgba(0,0,0,.85);transition:background .06s,box-shadow .06s}
+.hl-lamp.on{background:radial-gradient(circle at 35% 35%,#fff3c4,#c9a227 60%,#7a5f14);box-shadow:0 0 34px rgba(232,201,106,.9),0 0 80px rgba(201,162,39,.45)}
+.hl-label{color:#c9a227;letter-spacing:.2em;font-size:.85rem}
+.hl-code{color:#e8d9a0;font-size:1.35rem;letter-spacing:.3em;min-height:1.6em;margin:8px 0 2px}
+.hl-msg{color:#c5bba7;font-size:14px;line-height:2;min-height:2em;margin:12px 0 4px}
+.hl-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px;text-align:left}
+.hl-opt[aria-pressed="true"]{background:#c9a227!important;color:#171410!important}
+</style>
+<div class="bl-shell" id="hlApp">
+<div class="bl-top"><strong>◈ HAPTIC LINE / MO-HL</strong><span class="bl-status" id="hlStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="hl-stage">
+<div class="hl-label" id="hlLabel">震えの受信 ― HAPTIC RECEPTION</div>
+<div class="hl-lamp" id="hlLamp" aria-hidden="true"></div>
+<div class="hl-code" id="hlCode" aria-live="polite">— — —</div>
+<p class="hl-msg" id="hlMsg" role="status" aria-live="polite">信号を選んで、回線を開け。震えは明示操作でのみ始まる。</p>
+</div>
+<div class="bl-controls" role="group" aria-label="信号の選択">
+<button type="button" class="secondary hl-opt" data-hl-signal="moshi" aria-pressed="true">認証語「モシモシ」</button>
+<button type="button" class="secondary hl-opt" data-hl-signal="1130" aria-pressed="false">創立番号「1130」</button>
+<button type="button" class="secondary hl-opt" data-hl-signal="doctrine" aria-pressed="false">五大教義の一条</button>
+</div>
+<div class="bl-controls" id="hlDoctrineRow" hidden>
+<button type="button" class="secondary hl-doc" data-hl-doc="1" aria-pressed="true">第I条</button>
+<button type="button" class="secondary hl-doc" data-hl-doc="2" aria-pressed="false">第II条</button>
+<button type="button" class="secondary hl-doc" data-hl-doc="3" aria-pressed="false">第III条</button>
+<button type="button" class="secondary hl-doc" data-hl-doc="4" aria-pressed="false">第IV条</button>
+<button type="button" class="secondary hl-doc" data-hl-doc="5" aria-pressed="false">第V条</button>
+</div>
+<div class="bl-controls">
+<button type="button" id="hlOpen">回線を開く ― 震えで受ける</button>
+<button type="button" id="hlStop" class="secondary" disabled>停止</button>
+</div>
+<div class="bl-controls">
+<button type="button" id="hlBlind" class="secondary">伏せ受信 ― 目を閉じて当てる</button>
+</div>
+<div class="bl-controls" id="hlGuessRow" hidden>
+<button type="button" class="secondary hl-guess" data-hl-guess="moshi">モシモシだった</button>
+<button type="button" class="secondary hl-guess" data-hl-guess="1130">1130だった</button>
+<button type="button" class="secondary hl-guess" data-hl-guess="doctrine">教義の番号だった</button>
+<button type="button" class="secondary" id="hlAgain">もう一度震わせる</button>
+</div>
+<p class="bl-feedback" id="hlRecord" role="status" aria-live="polite"></p>
+<p class="hl-note" id="hlNote">※震えはこの端末の中だけで起き、外部へ送信されない。記録は回数と日付のみ、このブラウザー内に保存される。伏せ受信は当てっこであり、外れても減点・失敗表示はない。12月31日は「今年最後の震え」、1月1日は「今年最初の震え」、11月30日（創立記念日）は「創立の日の震え」として表記が切り替わる（日本時間）。</p>
+</div>
+<div class="bl-ribbon">[ HAPTIC LINE NOTICE ] この演出はブラウザー内で完結します。震え・信号は保存・送信されません。</div>
+</div>
+</section>
+<!-- /MO-ADD79 -->
 
 <section class="section" id="black-line">
 <div class="sectionhead"><span class="num">BL /</span><h2>BLACK LINE<small>黒回線｜五つのステージ</small></h2><div class="goldline"></div></div>
@@ -1721,6 +1778,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-23</span><span class="e">第一声の写経（FIRST CALL TRANSCRIPTION）を公開。</span></li>
 <li><span class="d">2026-12-24</span><span class="e">読み上げ回線（READING LINE）を公開。</span></li>
 <li><span class="d">2026-12-25</span><span class="e">一筆回線（ONE-STROKE LINE）を公開。</span></li>
+<li><span class="d">2026-12-26</span><span class="e">触覚回線（HAPTIC LINE）を公開。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -7813,6 +7871,155 @@ drawCard();
 renderRecord();
 })();
 /* === /MO-ADD78 === */
+</script>
+<script>
+/* === MO-ADD79 2026-12-26: HAPTIC LINE — receive the call word as vibration, no judgment (additions only) === */
+(function () {
+var MORSE = { 'モ':'-..-.', 'シ':'--.-.', '1':'.----', '2':'..---', '3':'...--', '4':'....-', '5':'.....', '0':'-----' };
+var UNIT = 130;
+function patternFor(text) {
+var pat = [], chars = text.split('');
+for (var i = 0; i < chars.length; i++) {
+var code = MORSE[chars[i]]; if (!code) continue;
+for (var j = 0; j < code.length; j++) {
+pat.push(code[j] === '-' ? UNIT * 3 : UNIT);
+pat.push(UNIT);
+}
+pat[pat.length - 1] = UNIT * 3;
+}
+if (pat.length) pat.pop();
+return pat;
+}
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { y: j.getFullYear(), m: j.getMonth() + 1, d: j.getDate() };
+}
+function labelFor(now) {
+var j = jstParts(now);
+if (j.m === 12 && j.d === 31) return '今年最後の震え';
+if (j.m === 1 && j.d === 1) return '今年最初の震え';
+if (j.m === 11 && j.d === 30) return '創立の日の震え';
+return '震えの受信';
+}
+window.__hapticLine = { patternFor: patternFor, labelFor: labelFor, MORSE: MORSE, UNIT: UNIT };
+var lamp = document.getElementById('hlLamp');
+if (!lamp) return;
+var statusEl = document.getElementById('hlStatus');
+var labelEl = document.getElementById('hlLabel');
+var codeEl = document.getElementById('hlCode');
+var msgEl = document.getElementById('hlMsg');
+var recordEl = document.getElementById('hlRecord');
+var openBtn = document.getElementById('hlOpen');
+var stopBtn = document.getElementById('hlStop');
+var blindBtn = document.getElementById('hlBlind');
+var guessRow = document.getElementById('hlGuessRow');
+var againBtn = document.getElementById('hlAgain');
+var docRow = document.getElementById('hlDoctrineRow');
+var canVibrate = typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function';
+var signal = 'moshi', docNo = 1, timers = [], playing = false, blindAnswer = null;
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+function jstKey(now) { var j = jstParts(now); function p(n){return (n<10?'0':'')+n;} return j.y + '-' + p(j.m) + '-' + p(j.d); }
+function renderRecord() {
+var r = loadLog().haptic;
+recordEl.textContent = r && r.count ? ('震えの受信記録 ' + r.count + ' 回（初回 ' + r.first + '・最新 ' + (r.lastLabel || '震えの受信') + '）') : 'まだ震えの受信記録はない。';
+}
+function textFor(kind) {
+if (kind === 'moshi') return 'モシモシ';
+if (kind === '1130') return '1130';
+return String(docNo);
+}
+function nameFor(kind) {
+if (kind === 'moshi') return '認証語「モシモシ」';
+if (kind === '1130') return '創立番号「1130」';
+return '五大教義 第' + ['','I','II','III','IV','V'][docNo] + '条の番号';
+}
+function codeText(text) {
+return text.split('').map(function (c) { return (MORSE[c] || '').replace(/-/g, '－').replace(/\./g, '・'); }).join(' ');
+}
+function stopAll(msg) {
+timers.forEach(clearTimeout); timers = [];
+if (canVibrate) { try { navigator.vibrate(0); } catch (e) {} }
+lamp.classList.remove('on');
+playing = false; stopBtn.disabled = true; openBtn.disabled = false; blindBtn.disabled = false;
+statusEl.textContent = '● STANDBY';
+if (msg) msgEl.textContent = msg;
+}
+function play(kind, blind) {
+stopAll();
+var text = textFor(kind), pat = patternFor(text);
+playing = true; stopBtn.disabled = false; openBtn.disabled = true; blindBtn.disabled = true;
+statusEl.textContent = '● ON AIR ― 受信中';
+labelEl.textContent = labelFor(new Date()) + ' ― HAPTIC RECEPTION';
+codeEl.textContent = blind ? '？ ？ ？' : codeText(text);
+msgEl.textContent = blind ? '目を閉じて、手のひらで受け取れ。' : (nameFor(kind) + 'を送っている。手のひらで受け取れ。');
+if (canVibrate) { try { navigator.vibrate(pat); } catch (e) {} }
+var t = 0;
+pat.forEach(function (dur, i) {
+if (i % 2 === 0) {
+timers.push(setTimeout(function () { lamp.classList.add('on'); }, t));
+timers.push(setTimeout(function () { lamp.classList.remove('on'); }, t + dur));
+}
+t += dur;
+});
+timers.push(setTimeout(function () {
+playing = false; stopBtn.disabled = true; openBtn.disabled = false; blindBtn.disabled = false;
+lamp.classList.remove('on');
+statusEl.textContent = '● RECEIVED ― 受信完了';
+var label = labelFor(new Date());
+msgEl.textContent = blind ? '届いた。どれだったか、下から選んで確かめよ。外れても何も失わない。' : ('受信完了。' + label + 'として、記録に残した。');
+var L = loadLog(), key = jstKey(new Date());
+var r = L.haptic && L.haptic.count ? L.haptic : { first: key, count: 0 };
+r.count += 1; r.last = key; r.lastLabel = label; L.haptic = r; saveLog(L);
+renderRecord();
+if (blind) guessRow.hidden = false;
+}, t + 60));
+}
+document.querySelectorAll('.hl-opt').forEach(function (b) {
+b.addEventListener('click', function () {
+signal = b.getAttribute('data-hl-signal');
+document.querySelectorAll('.hl-opt').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+docRow.hidden = signal !== 'doctrine';
+codeEl.textContent = codeText(textFor(signal));
+msgEl.textContent = nameFor(signal) + 'を選んだ。回線を開け。';
+});
+});
+document.querySelectorAll('.hl-doc').forEach(function (b) {
+b.addEventListener('click', function () {
+docNo = Number(b.getAttribute('data-hl-doc'));
+document.querySelectorAll('.hl-doc').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+codeEl.textContent = codeText(textFor('doctrine'));
+msgEl.textContent = nameFor('doctrine') + 'を選んだ。回線を開け。';
+});
+});
+openBtn.addEventListener('click', function () { guessRow.hidden = true; blindAnswer = null; play(signal, false); });
+stopBtn.addEventListener('click', function () { stopAll('回線を閉じた。震えは止まった。'); });
+blindBtn.addEventListener('click', function () {
+var kinds = ['moshi', '1130', 'doctrine'];
+blindAnswer = kinds[Math.floor(Math.random() * kinds.length)];
+guessRow.hidden = true;
+play(blindAnswer, true);
+});
+againBtn.addEventListener('click', function () { if (blindAnswer) play(blindAnswer, true); });
+document.querySelectorAll('.hl-guess').forEach(function (b) {
+b.addEventListener('click', function () {
+if (!blindAnswer) return;
+var g = b.getAttribute('data-hl-guess');
+codeEl.textContent = codeText(textFor(blindAnswer));
+msgEl.textContent = g === blindAnswer
+? ('その通り。届いたのは' + nameFor(blindAnswer) + 'だ。手のひらが、耳の代わりをした。')
+: ('届いたのは' + nameFor(blindAnswer) + 'だった。外れても減点はない。もう一度、伏せて受けてみよ。');
+statusEl.textContent = '● RECEIVED ― 答え合わせ';
+});
+});
+labelEl.textContent = labelFor(new Date()) + ' ― HAPTIC RECEPTION';
+codeEl.textContent = codeText(textFor(signal));
+if (!canVibrate) {
+msgEl.textContent = 'この端末では震えが使えない。灯りで受け取れる。';
+}
+renderRecord();
+})();
+/* === /MO-ADD79 === */
 </script>
 </body></html>
 
