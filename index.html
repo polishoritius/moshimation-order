@@ -651,6 +651,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="#reading-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">34</span><span class="sw-name">READING LINE</span><span class="sw-jp">読み上げ回線</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#one-stroke-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">35</span><span class="sw-name">ONE-STROKE LINE</span><span class="sw-jp">一筆回線</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#haptic-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">36</span><span class="sw-name">HAPTIC LINE</span><span class="sw-jp">触覚回線</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#breathing-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">37</span><span class="sw-name">BREATHING LINE</span><span class="sw-jp">呼吸回線</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中</span></div>
 </div>
@@ -1161,6 +1162,57 @@ window.__telDay = { isTelDay: isTelDay };
 </div>
 </section>
 <!-- /MO-ADD79 -->
+
+<!-- MO-ADD80 2026-12-27: BREATHING LINE -->
+<section class="section" id="breathing-line">
+<div class="sectionhead"><span class="num">BR /</span><h2>BREATHING LINE<small>呼吸回線｜もしもしの前の、ひと呼吸</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">「もしもし」は、息を吸ってから発せられる。呼吸回線は、声を出す直前の「間」を受け取る装置だ。黒地に金の輪がゆっくり満ちて、ゆっくり戻る。その動きに合わせて、3回または11回だけ呼吸する。終われば、次は声の回線へ。</p>
+<style>
+.br-stage{border:1px solid #57471f;background:radial-gradient(120% 100% at 50% 0%,#171410,#0a0908 70%);padding:30px 14px;text-align:center;overflow:hidden}
+.br-label{color:#c9a227;letter-spacing:.2em;font-size:.85rem}
+.br-ringwrap{height:190px;display:flex;align-items:center;justify-content:center}
+.br-ring{width:110px;height:110px;border-radius:50%;border:2px solid #c9a227;box-shadow:0 0 24px rgba(201,162,39,.35),inset 0 0 24px rgba(201,162,39,.18);transform:scale(.72);transition-property:transform;transition-timing-function:ease-in-out}
+.br-ring.full{transform:scale(1.18)}
+.br-phase{color:#e8d9a0;font-size:1.5rem;letter-spacing:.35em;min-height:1.7em}
+.br-count{color:#c5bba7;font-size:.9rem;letter-spacing:.15em;min-height:1.5em}
+.br-msg{color:#c5bba7;font-size:14px;line-height:2;min-height:2em;margin:12px 0 4px}
+.br-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px;text-align:left}
+.br-opt[aria-pressed="true"]{background:#c9a227!important;color:#171410!important}
+@media (prefers-reduced-motion: reduce){.br-ring{transition:none!important;transform:scale(.95)}}
+</style>
+<div class="bl-shell" id="brApp">
+<div class="bl-top"><strong>◈ BREATHING LINE / MO-BR</strong><span class="bl-status" id="brStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="br-stage">
+<div class="br-label" id="brLabel">ひと呼吸 ― BREATHING</div>
+<div class="br-ringwrap"><div class="br-ring" id="brRing" aria-hidden="true"></div></div>
+<div class="br-phase" id="brPhase" role="status" aria-live="polite">―</div>
+<div class="br-count" id="brCount"></div>
+<p class="br-msg" id="brMsg" role="status" aria-live="polite">回数と速さを選んで、回線を開け。音は出ない。</p>
+</div>
+<div class="bl-controls" role="group" aria-label="呼吸の回数">
+<button type="button" class="secondary br-opt br-times" data-br-times="3" aria-pressed="true">3回</button>
+<button type="button" class="secondary br-opt br-times" data-br-times="11" aria-pressed="false">11回</button>
+</div>
+<div class="bl-controls" role="group" aria-label="呼吸の速さ">
+<button type="button" class="secondary br-opt br-speed" data-br-speed="slow" aria-pressed="true">ゆっくり</button>
+<button type="button" class="secondary br-opt br-speed" data-br-speed="normal" aria-pressed="false">ふつう</button>
+</div>
+<div class="bl-controls">
+<button type="button" id="brOpen">回線を開く ― 呼吸を始める</button>
+<button type="button" id="brStop" class="secondary">停止</button>
+</div>
+<div class="bl-controls" id="brNextRow" hidden>
+<a class="btn" href="#voice-line">声の回線へ ― もしもし</a>
+<a class="btn secondary" id="brShare" href="#" target="_blank" rel="noopener">Xでシェア</a>
+</div>
+<p class="bl-feedback" id="brRecord" role="status" aria-live="polite"></p>
+<p class="br-note">※この装置は呼吸を測定しないし、できない。マイクもセンサーも使わず、輪に合っていたかの判定もしない。健康効果をうたう医療・療法の装置ではなく、創作上の儀式である。息苦しさを感じたら、いつでも停止できる。記録は回数と日付と表記のみ、このブラウザー内に保存され、外部へ送信されない。判定・採点・失敗表示はない。12月31日は「今年最後のひと呼吸」、1月1日は「今年最初のひと呼吸」、11月30日（創立記念日）は「第一声の前のひと呼吸」として表記が切り替わる（日本時間）。</p>
+</div>
+<div class="bl-ribbon">[ BREATHING LINE NOTICE ] この演出はブラウザー内で完結します。呼吸は測定・保存・送信されません。</div>
+</div>
+</section>
+<!-- /MO-ADD80 -->
 
 <section class="section" id="black-line">
 <div class="sectionhead"><span class="num">BL /</span><h2>BLACK LINE<small>黒回線｜五つのステージ</small></h2><div class="goldline"></div></div>
@@ -1779,6 +1831,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-24</span><span class="e">読み上げ回線（READING LINE）を公開。</span></li>
 <li><span class="d">2026-12-25</span><span class="e">一筆回線（ONE-STROKE LINE）を公開。</span></li>
 <li><span class="d">2026-12-26</span><span class="e">触覚回線（HAPTIC LINE）を公開。</span></li>
+<li><span class="d">2026-12-27</span><span class="e">呼吸回線（BREATHING LINE）を公開。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -8020,6 +8073,117 @@ msgEl.textContent = 'この端末では震えが使えない。灯りで受け�
 renderRecord();
 })();
 /* === /MO-ADD79 === */
+</script>
+<script>
+/* === MO-ADD80 2026-12-27: BREATHING LINE — a breath before moshi moshi, no measurement, no judgment (additions only) === */
+(function () {
+var SPEEDS = { slow: { inhale: 4000, exhale: 6000 }, normal: { inhale: 3000, exhale: 4000 } };
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { y: j.getFullYear(), m: j.getMonth() + 1, d: j.getDate() };
+}
+function labelFor(now) {
+var j = jstParts(now);
+if (j.m === 12 && j.d === 31) return '今年最後のひと呼吸';
+if (j.m === 1 && j.d === 1) return '今年最初のひと呼吸';
+if (j.m === 11 && j.d === 30) return '第一声の前のひと呼吸';
+return 'ひと呼吸';
+}
+function planFor(times, speed) {
+var s = SPEEDS[speed] || SPEEDS.slow, plan = [];
+for (var i = 1; i <= times; i++) {
+plan.push({ phase: '吸う', ms: s.inhale, round: i, total: times });
+plan.push({ phase: '吐く', ms: s.exhale, round: i, total: times });
+}
+return plan;
+}
+window.__breathingLine = { labelFor: labelFor, planFor: planFor, SPEEDS: SPEEDS };
+var ring = document.getElementById('brRing');
+if (!ring) return;
+var statusEl = document.getElementById('brStatus');
+var labelEl = document.getElementById('brLabel');
+var phaseEl = document.getElementById('brPhase');
+var countEl = document.getElementById('brCount');
+var msgEl = document.getElementById('brMsg');
+var recordEl = document.getElementById('brRecord');
+var openBtn = document.getElementById('brOpen');
+var stopBtn = document.getElementById('brStop');
+var nextRow = document.getElementById('brNextRow');
+var shareEl = document.getElementById('brShare');
+var reduced = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var times = 3, speed = 'slow', timers = [], running = false;
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+function jstKey(now) { var j = jstParts(now); function p(n){return (n<10?'0':'')+n;} return j.y + '-' + p(j.m) + '-' + p(j.d); }
+function renderRecord() {
+var r = loadLog().breathing;
+recordEl.textContent = r && r.count ? ('ひと呼吸の記録 ' + r.count + ' 回（初回 ' + r.first + '・最新 ' + (r.lastLabel || 'ひと呼吸') + '）') : 'まだひと呼吸の記録はない。';
+}
+function stopAll(msg) {
+timers.forEach(clearTimeout); timers = [];
+running = false; openBtn.disabled = false;
+ring.classList.remove('full');
+statusEl.textContent = '● STANDBY';
+phaseEl.textContent = '―'; countEl.textContent = '';
+if (msg) msgEl.textContent = msg;
+}
+function finish() {
+running = false; openBtn.disabled = false;
+ring.classList.remove('full');
+statusEl.textContent = '● RECEIVED ― 呼吸完了';
+phaseEl.textContent = '―'; countEl.textContent = '';
+var label = labelFor(new Date());
+msgEl.textContent = '息は整った。次は、もしもし。';
+nextRow.hidden = false;
+shareEl.href = 'https://x.com/intent/post?text=' + encodeURIComponent('もしもしの前に、ひと呼吸。呼吸回線で「' + label + '」を受け取った。\n#MOSHIMATION_ORDER') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#breathing-line');
+var L = loadLog(), key = jstKey(new Date());
+var r = L.breathing && L.breathing.count ? L.breathing : { first: key, count: 0 };
+r.count += 1; r.last = key; r.lastLabel = label; L.breathing = r; saveLog(L);
+renderRecord();
+}
+function start() {
+stopAll();
+nextRow.hidden = true;
+running = true; openBtn.disabled = true;
+statusEl.textContent = '● ON AIR ― 呼吸中';
+labelEl.textContent = labelFor(new Date()) + ' ― BREATHING';
+msgEl.textContent = reduced ? '輪は静止している。文字の切り替えに合わせて、無理のない範囲で呼吸せよ。' : '金の輪に合わせて呼吸せよ。合っていなくても、何も失わない。';
+var plan = planFor(times, speed), t = 0;
+plan.forEach(function (step) {
+timers.push(setTimeout(function () {
+phaseEl.textContent = step.phase;
+countEl.textContent = step.round + ' / ' + step.total + ' 回目';
+if (!reduced) {
+ring.style.transitionDuration = step.ms + 'ms';
+if (step.phase === '吸う') ring.classList.add('full'); else ring.classList.remove('full');
+}
+}, t));
+t += step.ms;
+});
+timers.push(setTimeout(finish, t + 80));
+}
+document.querySelectorAll('.br-times').forEach(function (b) {
+b.addEventListener('click', function () {
+if (running) return;
+times = Number(b.getAttribute('data-br-times'));
+document.querySelectorAll('.br-times').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+msgEl.textContent = times + '回のひと呼吸を選んだ。回線を開け。';
+});
+});
+document.querySelectorAll('.br-speed').forEach(function (b) {
+b.addEventListener('click', function () {
+if (running) return;
+speed = b.getAttribute('data-br-speed');
+document.querySelectorAll('.br-speed').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+msgEl.textContent = (speed === 'slow' ? 'ゆっくり' : 'ふつう') + 'の速さを選んだ。回線を開け。';
+});
+});
+openBtn.addEventListener('click', start);
+stopBtn.addEventListener('click', function () { stopAll('回線を閉じた。息は、あなたのものだ。'); });
+labelEl.textContent = labelFor(new Date()) + ' ― BREATHING';
+renderRecord();
+})();
+/* === /MO-ADD80 === */
 </script>
 </body></html>
 
