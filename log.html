@@ -722,6 +722,20 @@ r.appendChild(a); r.appendChild(b); slList.appendChild(r);
 </script>
 
 <script>
+/* === MO-ADD81 2026-12-28: HOLD LINE row (display only; scoring unchanged) === */
+(function () {
+var slList = document.getElementById('slList'); if (!slList) return;
+var L = {}; try { L = JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) {}
+var r = document.createElement('div'); r.className = 'sl-row';
+var a = document.createElement('span'); a.className = 'sl-k'; a.textContent = '保持回線 HOLD LINE';
+var b = document.createElement('span'); b.className = 'sl-v';
+var hd = L.hold;
+b.textContent = hd && hd.count ? ('開き続けた回線 ' + hd.count + ' 回（最新 ' + (hd.lastLabel || '保持回線') + '／' + (hd.last || '―') + '）') : 'まだ開いていない';
+r.appendChild(a); r.appendChild(b); slList.appendChild(r);
+})();
+</script>
+
+<script>
 /* === MO-ADD35 2026-12-05 : YEAR-END SIGNAL REPORT — 2026 reception totals from local records (additions only) === */
 (function () {
   'use strict';

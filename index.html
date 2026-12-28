@@ -652,6 +652,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="#one-stroke-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">35</span><span class="sw-name">ONE-STROKE LINE</span><span class="sw-jp">一筆回線</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#haptic-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">36</span><span class="sw-name">HAPTIC LINE</span><span class="sw-jp">触覚回線</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#breathing-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">37</span><span class="sw-name">BREATHING LINE</span><span class="sw-jp">呼吸回線</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#hold-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">38</span><span class="sw-name">HOLD LINE</span><span class="sw-jp">保持回線</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中</span></div>
 </div>
@@ -1213,6 +1214,61 @@ window.__telDay = { isTelDay: isTelDay };
 </div>
 </section>
 <!-- /MO-ADD80 -->
+
+<!-- MO-ADD81 2026-12-28: HOLD LINE -->
+<section class="section" id="hold-line">
+<div class="sectionhead"><span class="num">HL /</span><h2>HOLD LINE<small>保持回線｜離さずに、開き続ける</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">受話器を耳に当て続けるように、押し続ける間だけ開く回線だ。黒地の金の円を押し続けると、11.3秒かけて第一声の一行が一語ずつ金色に灯る。途中で離しても失敗ではない。灯りはその場で止まり、再び押せば続きから開く。</p>
+<style>
+.hd-stage{border:1px solid #57471f;background:radial-gradient(120% 100% at 50% 0%,#171410,#0a0908 70%);padding:30px 14px;text-align:center;overflow:hidden}
+.hd-label{color:#c9a227;letter-spacing:.2em;font-size:.85rem}
+.hd-line{color:#5c5138;font-size:1.35rem;letter-spacing:.12em;line-height:2;min-height:2em;margin:18px 0 6px}
+.hd-line .hd-word{transition:color .6s}
+.hd-line .hd-word.lit{color:#e8c85a;text-shadow:0 0 14px rgba(201,162,39,.55)}
+.hd-circlewrap{height:210px;display:flex;align-items:center;justify-content:center}
+.hd-circle{position:relative;width:168px;height:168px;border-radius:50%;border:2px solid #57471f;background:radial-gradient(circle at 50% 42%,#221c11,#0d0b08 72%);color:#e8d9a0;font-size:.95rem;letter-spacing:.25em;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.hd-circle:focus-visible{outline:2px solid #c9a227;outline-offset:4px}
+.hd-circle.holding{border-color:#c9a227;box-shadow:0 0 30px rgba(201,162,39,.4),inset 0 0 26px rgba(201,162,39,.22)}
+.hd-arc{position:absolute;inset:-9px;width:calc(100% + 18px);height:calc(100% + 18px);transform:rotate(-90deg);pointer-events:none}
+.hd-arc circle{fill:none;stroke:#c9a227;stroke-width:3;stroke-linecap:round}
+.hd-count{color:#c5bba7;font-size:.9rem;letter-spacing:.15em;min-height:1.5em}
+.hd-msg{color:#c5bba7;font-size:14px;line-height:2;min-height:2em;margin:12px 0 4px}
+.hd-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px;text-align:left}
+.hd-opt[aria-pressed="true"]{background:#c9a227!important;color:#171410!important}
+@media (prefers-reduced-motion: reduce){.hd-line .hd-word{transition:none}.hd-circle.holding{box-shadow:none}}
+</style>
+<div class="bl-shell" id="hdApp">
+<div class="bl-top"><strong>◈ HOLD LINE / MO-HD</strong><span class="bl-status" id="hdStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="hd-stage">
+<div class="hd-label" id="hdLabel">保持回線 ― HOLD</div>
+<p class="hd-line" id="hdLine" aria-label="第一声の一行"><span class="hd-word">もしもし、</span><span class="hd-word">聞こえていますか。</span><span class="hd-word">我々は、</span><span class="hd-word">応答のない</span><span class="hd-word">世界にも</span><span class="hd-word">呼びかける。</span></p>
+<div class="hd-circlewrap">
+<button type="button" class="hd-circle" id="hdCircle" aria-label="金の円。押し続けると回線が開く">
+<svg class="hd-arc" viewBox="0 0 100 100" aria-hidden="true"><circle id="hdArc" cx="50" cy="50" r="48"></circle></svg>
+<span id="hdCircleText">押し続ける</span>
+</button>
+</div>
+<div class="hd-count" id="hdCount">0.0 / 11.3 秒</div>
+<p class="hd-msg" id="hdMsg" role="status" aria-live="polite">金の円を押し続けよ。離しても、何も失わない。</p>
+</div>
+<div class="bl-controls" role="group" aria-label="開き方">
+<button type="button" class="secondary hd-opt" id="hdModeHold" aria-pressed="true">押し続ける</button>
+<button type="button" class="secondary hd-opt" id="hdModeToggle" aria-pressed="false">切替モード</button>
+<button type="button" class="secondary" id="hdReset">最初から</button>
+</div>
+<div class="bl-controls" id="hdNextRow" hidden>
+<a class="btn" href="#voice-line">声の回線へ ― もしもし</a>
+<a class="btn secondary" href="#silent-line">沈黙の回線へ</a>
+<a class="btn secondary" id="hdShare" href="#" target="_blank" rel="noopener">Xでシェア</a>
+</div>
+<p class="bl-feedback" id="hdRecord" role="status" aria-live="polite"></p>
+<p class="hd-note">※保持の判定はこの端末内のタイマーのみで、回線が本当に開いているわけではない創作上の儀式である。途中で離すことを失敗・中断として責めず、連続日数や順位も付けない。押し続けが難しい場合は切替モード（1回押すと自動で進み、もう1回押すと止まる）で開いても記録は同格である。キーボードでは円に焦点を合わせてSpace／Enterでも開ける。記録は回数と日付と表記のみ、このブラウザー内に保存され、外部へ送信されない。12月31日は「今年最後に開く回線」、1月1日は「今年最初に開く回線」、11月30日（創立記念日）は「第一声の回線を、離さずに」として表記が切り替わる（日本時間）。</p>
+</div>
+<div class="bl-ribbon">[ HOLD LINE NOTICE ] この演出はブラウザー内で完結します。保持の記録は外部へ送信されません。</div>
+</div>
+</section>
+<!-- /MO-ADD81 -->
 
 <section class="section" id="black-line">
 <div class="sectionhead"><span class="num">BL /</span><h2>BLACK LINE<small>黒回線｜五つのステージ</small></h2><div class="goldline"></div></div>
@@ -1832,6 +1888,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-25</span><span class="e">一筆回線（ONE-STROKE LINE）を公開。</span></li>
 <li><span class="d">2026-12-26</span><span class="e">触覚回線（HAPTIC LINE）を公開。</span></li>
 <li><span class="d">2026-12-27</span><span class="e">呼吸回線（BREATHING LINE）を公開。</span></li>
+<li><span class="d">2026-12-28</span><span class="e">保持回線（HOLD LINE）を公開。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -8184,6 +8241,140 @@ labelEl.textContent = labelFor(new Date()) + ' ― BREATHING';
 renderRecord();
 })();
 /* === /MO-ADD80 === */
+</script>
+<script>
+/* === MO-ADD81 2026-12-28: HOLD LINE — hold to keep the line open, no failure (additions only) === */
+(function () {
+var TOTAL = 11300;
+var TOKENS = ['もしもし、', '聞こえていますか。', '我々は、', '応答のない', '世界にも', '呼びかける。'];
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { y: j.getFullYear(), m: j.getMonth() + 1, d: j.getDate() };
+}
+function labelFor(now) {
+var j = jstParts(now);
+if (j.m === 12 && j.d === 31) return '今年最後に開く回線';
+if (j.m === 1 && j.d === 1) return '今年最初に開く回線';
+if (j.m === 11 && j.d === 30) return '第一声の回線を、離さずに';
+return '保持回線';
+}
+function litCount(elapsed) {
+if (elapsed <= 0) return 0;
+return Math.min(TOKENS.length, Math.floor(elapsed / TOTAL * TOKENS.length) + (elapsed >= TOTAL ? 0 : 0) + (elapsed > 0 ? 1 : 0) - (elapsed >= TOTAL ? 1 : 0));
+}
+window.__holdLine = { labelFor: labelFor, litCount: litCount, TOTAL: TOTAL, TOKENS: TOKENS };
+var circle = document.getElementById('hdCircle');
+if (!circle) return;
+var statusEl = document.getElementById('hdStatus');
+var labelEl = document.getElementById('hdLabel');
+var msgEl = document.getElementById('hdMsg');
+var countEl = document.getElementById('hdCount');
+var recordEl = document.getElementById('hdRecord');
+var nextRow = document.getElementById('hdNextRow');
+var shareEl = document.getElementById('hdShare');
+var arc = document.getElementById('hdArc');
+var circleText = document.getElementById('hdCircleText');
+var words = document.querySelectorAll('#hdLine .hd-word');
+var modeHoldBtn = document.getElementById('hdModeHold');
+var modeToggleBtn = document.getElementById('hdModeToggle');
+var resetBtn = document.getElementById('hdReset');
+var CIRC = 2 * Math.PI * 48;
+arc.style.strokeDasharray = CIRC;
+var mode = 'hold', elapsed = 0, holding = false, done = false, raf = 0, lastTs = null;
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+function jstKey(now) { var j = jstParts(now); function p(n){return (n<10?'0':'')+n;} return j.y + '-' + p(j.m) + '-' + p(j.d); }
+function renderRecord() {
+var r = loadLog().hold;
+recordEl.textContent = r && r.count ? ('開き続けた記録 ' + r.count + ' 回（初回 ' + r.first + '・最新 ' + (r.lastLabel || '保持回線') + '）') : 'まだ開き続けた記録はない。';
+}
+function render() {
+var lit = litCount(elapsed);
+words.forEach(function (w, i) { w.classList.toggle('lit', i < lit); });
+arc.style.strokeDashoffset = CIRC * (1 - Math.min(1, elapsed / TOTAL));
+countEl.textContent = (Math.min(elapsed, TOTAL) / 1000).toFixed(1) + ' / 11.3 秒';
+circle.classList.toggle('holding', holding);
+circleText.textContent = done ? '開いていた' : (holding ? '開いている' : (mode === 'toggle' ? '押して開く' : '押し続ける'));
+}
+function finish() {
+holding = false; done = true; elapsed = TOTAL;
+statusEl.textContent = '● RECEIVED ― 回線保持完了';
+var label = labelFor(new Date());
+msgEl.textContent = '回線は、あなたの手で開いていた。';
+nextRow.hidden = false;
+shareEl.href = 'https://x.com/intent/post?text=' + encodeURIComponent('もしもし。保持回線で11.3秒、回線を開き続けた。「' + label + '」\n#MOSHIMATION_ORDER') + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#hold-line');
+var L = loadLog(), key = jstKey(new Date());
+var r = L.hold && L.hold.count ? L.hold : { first: key, count: 0 };
+r.count += 1; r.last = key; r.lastLabel = label; L.hold = r; saveLog(L);
+renderRecord(); render();
+}
+function tick(ts) {
+if (!holding) return;
+if (lastTs !== null) elapsed += ts - lastTs;
+lastTs = ts;
+if (elapsed >= TOTAL) { render(); finish(); return; }
+render();
+raf = requestAnimationFrame(tick);
+}
+function startHold() {
+if (done) { elapsed = 0; done = false; nextRow.hidden = true; }
+if (holding) return;
+holding = true; lastTs = null;
+statusEl.textContent = '● ON AIR ― 回線保持中';
+labelEl.textContent = labelFor(new Date()) + ' ― HOLD';
+msgEl.textContent = mode === 'toggle' ? '回線は開いている。もう1回押せば、静かになる。' : '回線は開いている。離せば、静かになる。';
+render();
+raf = requestAnimationFrame(tick);
+}
+function endHold() {
+if (!holding) return;
+holding = false; cancelAnimationFrame(raf);
+if (done) return;
+statusEl.textContent = '● STANDBY';
+msgEl.textContent = elapsed > 0 ? '回線は、ここで静かになった。続きはいつでも。' : '金の円を押し続けよ。離しても、何も失わない。';
+render();
+}
+function setMode(m) {
+endHold(); mode = m;
+modeHoldBtn.setAttribute('aria-pressed', m === 'hold' ? 'true' : 'false');
+modeToggleBtn.setAttribute('aria-pressed', m === 'toggle' ? 'true' : 'false');
+msgEl.textContent = m === 'toggle' ? '切替モード。1回押すと自動で進み、もう1回押すと止まる。' : '押し続ける間だけ、回線が開く。';
+render();
+}
+circle.addEventListener('pointerdown', function (e) {
+e.preventDefault();
+if (mode === 'toggle') { if (holding) endHold(); else startHold(); }
+else startHold();
+});
+circle.addEventListener('pointerup', function () { if (mode === 'hold') endHold(); });
+circle.addEventListener('pointercancel', function () { if (mode === 'hold') endHold(); });
+circle.addEventListener('pointerleave', function () { if (mode === 'hold') endHold(); });
+circle.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+circle.addEventListener('keydown', function (e) {
+if (e.key !== ' ' && e.key !== 'Enter') return;
+e.preventDefault();
+if (e.repeat) return;
+if (mode === 'toggle') { if (holding) endHold(); else startHold(); }
+else startHold();
+});
+circle.addEventListener('keyup', function (e) {
+if (e.key !== ' ' && e.key !== 'Enter') return;
+e.preventDefault();
+if (mode === 'hold') endHold();
+});
+document.addEventListener('visibilitychange', function () { if (document.hidden) endHold(); });
+modeHoldBtn.addEventListener('click', function () { setMode('hold'); });
+modeToggleBtn.addEventListener('click', function () { setMode('toggle'); });
+resetBtn.addEventListener('click', function () {
+endHold(); elapsed = 0; done = false; nextRow.hidden = true;
+statusEl.textContent = '● STANDBY';
+msgEl.textContent = '金の円を押し続けよ。離しても、何も失わない。';
+render();
+});
+labelEl.textContent = labelFor(new Date()) + ' ― HOLD';
+render(); renderRecord();
+})();
+/* === /MO-ADD81 === */
 </script>
 </body></html>
 
