@@ -653,6 +653,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="#haptic-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">36</span><span class="sw-name">HAPTIC LINE</span><span class="sw-jp">触覚回線</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#breathing-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">37</span><span class="sw-name">BREATHING LINE</span><span class="sw-jp">呼吸回線</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#hold-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">38</span><span class="sw-name">HOLD LINE</span><span class="sw-jp">保持回線</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#signal-dictionary" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">39</span><span class="sw-name">SIGNAL DICTIONARY</span><span class="sw-jp">回線辞典</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中</span></div>
 </div>
@@ -730,6 +731,104 @@ window.__telDay = { isTelDay: isTelDay };
 </div>
 </section>
 <!-- /MO-ADD68 -->
+
+<!-- MO-ADD83 2026-12-29: SIGNAL DICTIONARY -->
+<section class="section" id="signal-dictionary">
+<div class="sectionhead"><span class="num">SD /</span><h2>SIGNAL DICTIONARY<small>回線辞典｜結社の言葉を引く</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">交換手が「どこへ行くか」を勧めるなら、こちらは「その言葉は何か」に答える辞典だ。見出し語を検索し、分類で絞り込む。一文の定義を読んだら、詳しく読む先へ跳べる。</p>
+<style>
+.sd-book{border:1px solid #57471f;background:linear-gradient(180deg,#14110c,#0a0908 70%);padding:22px 18px 14px;box-shadow:inset 0 1px 0 rgba(232,217,160,.22),0 18px 40px rgba(0,0,0,.55)}
+.sd-label{color:#c9a227;letter-spacing:.2em;font-size:.85rem;text-align:center;margin:0 0 16px}
+.sd-searchrow{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:12px}
+.sd-search{flex:1 1 260px;max-width:460px;background:#0d0b09;border:1px solid rgba(197,164,94,.5);color:#e8d9a0;padding:11px 14px;font-size:1rem}
+.sd-search:focus{outline:2px solid #c9a227;outline-offset:2px}
+.sd-search::placeholder{color:#9a8a68}
+.sd-cats{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
+.sd-catbtn{border:1px solid rgba(197,164,94,.45);background:rgba(0,0,0,.35);color:#e8d9a0;padding:8px 18px;cursor:pointer;font-size:.92rem;letter-spacing:.12em}
+.sd-catbtn:hover{border-color:#c9a227}
+.sd-catbtn[aria-pressed="true"]{background:#c9a227;color:#171410;border-color:#c9a227}
+.sd-count{color:#9a8a68;font-size:.8rem;letter-spacing:.18em;text-align:center;margin:10px 0 4px}
+.sd-list{margin-top:8px}
+.sd-entry{border-top:1px solid rgba(197,164,94,.28);padding:14px 4px 12px}
+.sd-entry:last-child{border-bottom:1px solid rgba(197,164,94,.28)}
+.sd-head{color:#e8c85a;font-size:1.08rem;letter-spacing:.06em;margin:0 0 4px;font-weight:600}
+.sd-read{color:#9a8a68;font-size:.78rem;letter-spacing:.14em;margin-left:12px;font-weight:400}
+.sd-cat{float:right;color:#c9a227;border:1px solid rgba(197,164,94,.45);font-size:.7rem;letter-spacing:.2em;padding:2px 9px;font-weight:400}
+.sd-def{color:#c5bba7;font-size:.94rem;line-height:1.85;margin:0 0 4px}
+.sd-more{color:#c9a227;font-size:.85rem;letter-spacing:.1em;text-decoration:none}
+.sd-more:hover{text-decoration:underline}
+.sd-empty{text-align:center;color:#c5bba7;padding:26px 10px;line-height:2}
+.sd-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px;text-align:left}
+@media(max-width:560px){.sd-cat{float:none;margin-left:10px}}
+</style>
+<div class="bl-shell" id="sdApp">
+<div class="bl-top"><strong>◈ SIGNAL DICTIONARY / MO-SD</strong><span class="bl-status" id="sdStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="sd-book">
+<p class="sd-label" id="sdLabel">回線辞典 ― DICTIONARY</p>
+<div class="sd-searchrow">
+<input type="search" class="sd-search" id="sdSearch" placeholder="言葉を引く ― 例：もしもし、当直、保持" aria-label="見出し語を検索">
+</div>
+<div class="sd-cats" role="group" aria-label="分類で絞り込む">
+<button type="button" class="sd-catbtn" data-sd-cat="all" aria-pressed="true">全て</button>
+<button type="button" class="sd-catbtn" data-sd-cat="理念" aria-pressed="false">理念</button>
+<button type="button" class="sd-catbtn" data-sd-cat="人" aria-pressed="false">人</button>
+<button type="button" class="sd-catbtn" data-sd-cat="装置" aria-pressed="false">装置</button>
+<button type="button" class="sd-catbtn" data-sd-cat="記録" aria-pressed="false">記録</button>
+<button type="button" class="sd-catbtn" data-sd-cat="節目" aria-pressed="false">節目</button>
+</div>
+<p class="sd-count" id="sdCount" role="status" aria-live="polite">34 件</p>
+<div class="sd-list" id="sdList">
+<div class="sd-entry" data-sd-cat="理念" data-sd-pin="0" data-sd-search="MOSHIMATION ORDER モシメーション・オーダー 理念 通信という行為を考える架空の結社で、2026年11月30日に創立された。"><h3 class="sd-head">MOSHIMATION ORDER<span class="sd-read">モシメーション・オーダー</span><span class="sd-cat">理念</span></h3><p class="sd-def">通信という行為を考える架空の結社で、2026年11月30日に創立された。</p><a class="sd-more" href="#story">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="理念" data-sd-pin="0" data-sd-search="もしもし もしもし 理念 呼びかけも応答も同じ「もしもし」を使う、本結社の認証語である。"><h3 class="sd-head">もしもし<span class="sd-read">もしもし</span><span class="sd-cat">理念</span></h3><p class="sd-def">呼びかけも応答も同じ「もしもし」を使う、本結社の認証語である。</p><a class="sd-more" href="#principles">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="理念" data-sd-pin="1" data-sd-search="第一声 だいいっせい 理念 2026年11月30日に送信された、結社創立の最初の呼びかけである。"><h3 class="sd-head">第一声<span class="sd-read">だいいっせい</span><span class="sd-cat">理念</span></h3><p class="sd-def">2026年11月30日に送信された、結社創立の最初の呼びかけである。</p><a class="sd-more" href="#story">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="理念" data-sd-pin="0" data-sd-search="五大教義 ごだいきょうぎ 理念 「呼びかけよ」から「最後は笑え」まで、結社の理念を示す五つの条文である。"><h3 class="sd-head">五大教義<span class="sd-read">ごだいきょうぎ</span><span class="sd-cat">理念</span></h3><p class="sd-def">「呼びかけよ」から「最後は笑え」まで、結社の理念を示す五つの条文である。</p><a class="sd-more" href="#principles">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="Police Horitius ポリス・ホリティウス 人 始声者（Founder, First Caller）。"><h3 class="sd-head">Police Horitius<span class="sd-read">ポリス・ホリティウス</span><span class="sd-cat">人</span></h3><p class="sd-def">始声者（Founder, First Caller）。</p><a class="sd-more" href="member-000.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="SUMIRE すみれ 人 No.001 ― 親善広報大使。"><h3 class="sd-head">SUMIRE<span class="sd-read">すみれ</span><span class="sd-cat">人</span></h3><p class="sd-def">No.001 ― 親善広報大使。</p><a class="sd-more" href="member-001.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="NABEKO なべこ 人 No.002 ― 広報統括官。"><h3 class="sd-head">NABEKO<span class="sd-read">なべこ</span><span class="sd-cat">人</span></h3><p class="sd-def">No.002 ― 広報統括官。</p><a class="sd-more" href="member-002.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="仮面しい かめんしい 人 No.003 ― 暗躍挨拶卿。"><h3 class="sd-head">仮面しい<span class="sd-read">かめんしい</span><span class="sd-cat">人</span></h3><p class="sd-def">No.003 ― 暗躍挨拶卿。</p><a class="sd-more" href="member-003.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="まう（MAU） まう 人 No.004 ― 極光爆撃隊長。"><h3 class="sd-head">まう（MAU）<span class="sd-read">まう</span><span class="sd-cat">人</span></h3><p class="sd-def">No.004 ― 極光爆撃隊長。</p><a class="sd-more" href="member-004.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="ビス（BIS） びす 人 No.005 ― 機神創造師。"><h3 class="sd-head">ビス（BIS）<span class="sd-read">びす</span><span class="sd-cat">人</span></h3><p class="sd-def">No.005 ― 機神創造師。</p><a class="sd-more" href="member-005.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="Mia みあ 人 No.006 ― 米国局長。"><h3 class="sd-head">Mia<span class="sd-read">みあ</span><span class="sd-cat">人</span></h3><p class="sd-def">No.006 ― 米国局長。</p><a class="sd-more" href="member-006.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="うき うき 人 No.007 ― 東北支局長。"><h3 class="sd-head">うき<span class="sd-read">うき</span><span class="sd-cat">人</span></h3><p class="sd-def">No.007 ― 東北支局長。</p><a class="sd-more" href="member-007.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="ゆりカエル ゆりかえる 人 No.008 ― 生命研究所長。"><h3 class="sd-head">ゆりカエル<span class="sd-read">ゆりかえる</span><span class="sd-cat">人</span></h3><p class="sd-def">No.008 ― 生命研究所長。</p><a class="sd-more" href="member-008.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="コガタペンギン こがたぺんぎん 人 No.009 ― モチモチほっぺ管理士。"><h3 class="sd-head">コガタペンギン<span class="sd-read">こがたぺんぎん</span><span class="sd-cat">人</span></h3><p class="sd-def">No.009 ― モチモチほっぺ管理士。</p><a class="sd-more" href="member-009.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="mop もっぷ 人 No.010 ― 夜勤伝声官。"><h3 class="sd-head">mop<span class="sd-read">もっぷ</span><span class="sd-cat">人</span></h3><p class="sd-def">No.010 ― 夜勤伝声官。</p><a class="sd-more" href="member-010.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="Tanaka たなか 人 No.011 ― 冬灯通信官。"><h3 class="sd-head">Tanaka<span class="sd-read">たなか</span><span class="sd-cat">人</span></h3><p class="sd-def">No.011 ― 冬灯通信官。</p><a class="sd-more" href="member-011.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="YUKA ゆか 人 No.012 ― 炎灯通信官。"><h3 class="sd-head">YUKA<span class="sd-read">ゆか</span><span class="sd-cat">人</span></h3><p class="sd-def">No.012 ― 炎灯通信官。</p><a class="sd-more" href="member-012.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="JIN じん 人 No.013 ― 街道通信官。"><h3 class="sd-head">JIN<span class="sd-read">じん</span><span class="sd-cat">人</span></h3><p class="sd-def">No.013 ― 街道通信官。</p><a class="sd-more" href="member-013.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="人" data-sd-pin="0" data-sd-search="当直通信員 とうちょくつうしんいん 人 始声者と構成員13名が番号順に日替わりで立つ、その日の一人である。"><h3 class="sd-head">当直通信員<span class="sd-read">とうちょくつうしんいん</span><span class="sd-cat">人</span></h3><p class="sd-def">始声者と構成員13名が番号順に日替わりで立つ、その日の一人である。</p><a class="sd-more" href="#officer-on-duty">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="装置" data-sd-pin="0" data-sd-search="中央交換台 ちゅうおうこうかんだい 装置 全装置のランプが一面に並び、開通状態を見て各装置へ跳べる盤面である。"><h3 class="sd-head">中央交換台<span class="sd-read">ちゅうおうこうかんだい</span><span class="sd-cat">装置</span></h3><p class="sd-def">全装置のランプが一面に並び、開通状態を見て各装置へ跳べる盤面である。</p><a class="sd-more" href="#switchboard">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="装置" data-sd-pin="0" data-sd-search="交換手の案内 こうかんしゅのあんない 装置 目的・時間・音の三つの問いから、今に合う回線を勧める案内である。"><h3 class="sd-head">交換手の案内<span class="sd-read">こうかんしゅのあんない</span><span class="sd-cat">装置</span></h3><p class="sd-def">目的・時間・音の三つの問いから、今に合う回線を勧める案内である。</p><a class="sd-more" href="#operator-guide">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="装置" data-sd-pin="0" data-sd-search="創立回線 そうりつかいせん 装置 結社が生まれた日の番号「11-30」を回転ダイヤルで回してかける装置である。"><h3 class="sd-head">創立回線<span class="sd-read">そうりつかいせん</span><span class="sd-cat">装置</span></h3><p class="sd-def">結社が生まれた日の番号「11-30」を回転ダイヤルで回してかける装置である。</p><a class="sd-more" href="#rotary-dial">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="装置" data-sd-pin="0" data-sd-search="内線交換 ないせんこうかん 装置 内線3桁を押すと始声者と構成員13名の回線が開く交換機である。"><h3 class="sd-head">内線交換<span class="sd-read">ないせんこうかん</span><span class="sd-cat">装置</span></h3><p class="sd-def">内線3桁を押すと始声者と構成員13名の回線が開く交換機である。</p><a class="sd-more" href="#extension-line">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="装置" data-sd-pin="0" data-sd-search="中継回線 ちゅうけいかいせん 装置 一行30字までの言葉をリンクで次の誰かへ継ぎ、14行で完成する回線である。"><h3 class="sd-head">中継回線<span class="sd-read">ちゅうけいかいせん</span><span class="sd-cat">装置</span></h3><p class="sd-def">一行30字までの言葉をリンクで次の誰かへ継ぎ、14行で完成する回線である。</p><a class="sd-more" href="#relay-line">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="装置" data-sd-pin="0" data-sd-search="沈黙の回線 ちんもくのかいせん 装置 決めた時間、何も送らずに黙ることを選ぶ装置である。"><h3 class="sd-head">沈黙の回線<span class="sd-read">ちんもくのかいせん</span><span class="sd-cat">装置</span></h3><p class="sd-def">決めた時間、何も送らずに黙ることを選ぶ装置である。</p><a class="sd-more" href="#silent-line">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="装置" data-sd-pin="0" data-sd-search="保持回線 ほじかいせん 装置 金の円を11.3秒押し続け、第一声の一行を灯らせる装置である。"><h3 class="sd-head">保持回線<span class="sd-read">ほじかいせん</span><span class="sd-cat">装置</span></h3><p class="sd-def">金の円を11.3秒押し続け、第一声の一行を灯らせる装置である。</p><a class="sd-more" href="#hold-line">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="記録" data-sd-pin="0" data-sd-search="通信年代記 つうしんねんだいき 記録 結社の出来事と、まだ届いていない未来の節目を刻む年表である。"><h3 class="sd-head">通信年代記<span class="sd-read">つうしんねんだいき</span><span class="sd-cat">記録</span></h3><p class="sd-def">結社の出来事と、まだ届いていない未来の節目を刻む年表である。</p><a class="sd-more" href="#chronicle">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="記録" data-sd-pin="0" data-sd-search="月例通信 げつれいつうしん 記録 創立の日が30日であることにちなみ、毎月30日に公開される始声者からの通信である。"><h3 class="sd-head">月例通信<span class="sd-read">げつれいつうしん</span><span class="sd-cat">記録</span></h3><p class="sd-def">創立の日が30日であることにちなみ、毎月30日に公開される始声者からの通信である。</p><a class="sd-more" href="#monthly-transmission">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="記録" data-sd-pin="0" data-sd-search="受信記録（MY SIGNAL LOG） じゅしんきろく 記録 このブラウザー内にのみ残る、あなたの通信の足跡である。"><h3 class="sd-head">受信記録（MY SIGNAL LOG）<span class="sd-read">じゅしんきろく</span><span class="sd-cat">記録</span></h3><p class="sd-def">このブラウザー内にのみ残る、あなたの通信の足跡である。</p><a class="sd-more" href="log.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="記録" data-sd-pin="0" data-sd-search="CODEX（通信聖典） こーでっくす 記録 始声記から永続通信録まで、結社の聖典全八書を収録する文書である。"><h3 class="sd-head">CODEX（通信聖典）<span class="sd-read">こーでっくす</span><span class="sd-cat">記録</span></h3><p class="sd-def">始声記から永続通信録まで、結社の聖典全八書を収録する文書である。</p><a class="sd-more" href="codex.html">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="節目" data-sd-pin="0" data-sd-search="創立記念日 そうりつきねんび 節目 第一声が送信され結社が創立された11月30日である。"><h3 class="sd-head">創立記念日<span class="sd-read">そうりつきねんび</span><span class="sd-cat">節目</span></h3><p class="sd-def">第一声が送信され結社が創立された11月30日である。</p><a class="sd-more" href="#chronicle">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="節目" data-sd-pin="1" data-sd-search="創立記念受信証 そうりつきねんじゅしんしょう 節目 第一声を受信した証として、名とシリアル番号入りの受信証を発行する装置である。"><h3 class="sd-head">創立記念受信証<span class="sd-read">そうりつきねんじゅしんしょう</span><span class="sd-cat">節目</span></h3><p class="sd-def">第一声を受信した証として、名とシリアル番号入りの受信証を発行する装置である。</p><a class="sd-more" href="#founding-cert">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="節目" data-sd-pin="0" data-sd-search="11時30分の回線 じゅういちじさんじっぷんのかいせん 節目 毎日11:30から11分間だけ開き、その日の一行を受け取る回線である。"><h3 class="sd-head">11時30分の回線<span class="sd-read">じゅういちじさんじっぷんのかいせん</span><span class="sd-cat">節目</span></h3><p class="sd-def">毎日11:30から11分間だけ開き、その日の一行を受け取る回線である。</p><a class="sd-more" href="#line-1130">詳しく読む →</a></div>
+<div class="sd-entry" data-sd-cat="節目" data-sd-pin="0" data-sd-search="回線暦 かいせんれき 節目 月例通信や創立記念日などの節目を、自分のカレンダーへ持ち帰る装置である。"><h3 class="sd-head">回線暦<span class="sd-read">かいせんれき</span><span class="sd-cat">節目</span></h3><p class="sd-def">月例通信や創立記念日などの節目を、自分のカレンダーへ持ち帰る装置である。</p><a class="sd-more" href="#signal-calendar">詳しく読む →</a></div>
+</div>
+<div class="sd-empty" id="sdEmpty" hidden>
+<p>その言葉は、まだこの辞典にない。</p>
+<button type="button" class="secondary" id="sdReset">全項目へ戻る</button>
+</div>
+<div class="bl-controls">
+<a class="btn secondary" id="sdShare" href="https://x.com/intent/post?text=%E3%82%82%E3%81%97%E3%82%82%E3%81%97%E3%80%82%E7%B5%90%E7%A4%BE%E3%81%AE%E8%A8%80%E8%91%89%E3%82%92%E5%BC%95%E3%81%8F%E3%80%8C%E5%9B%9E%E7%B7%9A%E8%BE%9E%E5%85%B8%EF%BC%88SIGNAL%20DICTIONARY%EF%BC%89%E3%80%8D%E3%82%92%E9%96%8B%E3%81%84%E3%81%9F%E3%80%82%0A%23MOSHIMATION_ORDER&amp;url=https%3A%2F%2Fpolishoritius.github.io%2Fmoshimation-order%2F%23signal-dictionary" target="_blank" rel="noopener">Xでシェア</a>
+</div>
+<p class="bl-feedback" id="sdRecord" role="status" aria-live="polite"></p>
+<p class="sd-note">※この辞典は創作コミュニティの用語集であり、実在の組織の規程ではない。定義は公開情報の範囲に限り、構成員の項目は表示名・役職・番号のみを示す。検索語はこの端末内でのみ使い、保存も送信もしない。記録は引いた回数と日付のみ、このブラウザー内に保存される。毎年11月30日（創立記念日、日本時間）は「第一声」と「創立記念受信証」を先頭に置く。</p>
+</div>
+</div>
+<div class="bl-ribbon">[ SIGNAL DICTIONARY NOTICE ] この辞典はブラウザー内で完結します。検索語は保存・送信されません。</div>
+</div>
+</section>
+<!-- /MO-ADD83 -->
 
 <section class="section" id="rotary-dial">
 <div class="sectionhead"><span class="num">RD /</span><h2>ROTARY DIAL<small>創立回線｜ダイヤルを回して、かける</small></h2><div class="goldline"></div></div>
@@ -1890,6 +1989,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-27</span><span class="e">呼吸回線（BREATHING LINE）を公開。</span></li>
 <li><span class="d">2026-12-28</span><span class="e">保持回線（HOLD LINE）を公開。</span></li>
 <li><span class="d">2026-12-28</span><span class="e">JIN（No.013）加入、構成員13名に。中継回線は14人完成に、星図回線は14星に、内線013が開通。</span></li>
+<li><span class="d">2026-12-29</span><span class="e">回線辞典（SIGNAL DICTIONARY）を公開。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -8402,6 +8502,93 @@ labelEl.textContent = labelFor(new Date()) + ' ― HOLD';
 render(); renderRecord();
 })();
 /* === /MO-ADD81 === */
+</script>
+<script>
+/* === MO-ADD83 2026-12-29: SIGNAL DICTIONARY — look up the words of the Order (additions only) === */
+(function () {
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { y: j.getFullYear(), m: j.getMonth() + 1, d: j.getDate() };
+}
+function isFoundingDay(now) { var j = jstParts(now); return j.m === 11 && j.d === 30; }
+function normalize(s) {
+return String(s == null ? '' : s).toLowerCase()
+.replace(/[\u30a1-\u30f6]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); })
+.replace(/[\s\u30fb\u30fc\-\u2010-\u2015]/g, '');
+}
+function matches(searchText, cat, query, wantCat) {
+if (wantCat && wantCat !== 'all' && cat !== wantCat) return false;
+var q = normalize(query);
+if (!q) return true;
+return normalize(searchText).indexOf(q) !== -1;
+}
+function orderEntries(list, founding) {
+if (!founding) return list.slice();
+var pinned = [], rest = [];
+list.forEach(function (e) { (e.pin ? pinned : rest).push(e); });
+return pinned.concat(rest);
+}
+window.__signalDictionary = { isFoundingDay: isFoundingDay, normalize: normalize, matches: matches, orderEntries: orderEntries, jstParts: jstParts };
+var listEl = document.getElementById('sdList');
+if (!listEl) return;
+var searchEl = document.getElementById('sdSearch');
+var countEl = document.getElementById('sdCount');
+var emptyEl = document.getElementById('sdEmpty');
+var recordEl = document.getElementById('sdRecord');
+var statusEl = document.getElementById('sdStatus');
+var labelEl = document.getElementById('sdLabel');
+var resetBtn = document.getElementById('sdReset');
+var catBtns = Array.prototype.slice.call(document.querySelectorAll('.sd-catbtn'));
+var entries = Array.prototype.slice.call(listEl.children).map(function (el) {
+return { el: el, cat: el.dataset.sdCat, search: el.dataset.sdSearch, pin: el.dataset.sdPin === '1' };
+});
+var wantCat = 'all', counted = false;
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+function jstKey(now) { var j = jstParts(now); function p(n){return (n<10?'0':'')+n;} return j.y + '-' + p(j.m) + '-' + p(j.d); }
+function renderRecord() {
+var r = loadLog().dictionary;
+recordEl.textContent = r && r.count ? ('引いた記録 ' + r.count + ' 回（初回 ' + r.first + '・最新 ' + r.last + '）') : 'まだ引いた記録はない。';
+}
+function recordOnce() {
+if (counted) return;
+counted = true;
+var L = loadLog(), key = jstKey(new Date());
+var r = L.dictionary && L.dictionary.count ? L.dictionary : { first: key, count: 0 };
+r.count += 1; r.last = key; L.dictionary = r; saveLog(L);
+renderRecord();
+}
+function apply() {
+var q = searchEl.value;
+var founding = isFoundingDay(new Date());
+var visible = entries.filter(function (e) { return matches(e.search, e.cat, q, wantCat); });
+var ordered = orderEntries(visible, founding);
+entries.forEach(function (e) { e.el.hidden = visible.indexOf(e) === -1; });
+ordered.forEach(function (e) { listEl.appendChild(e.el); });
+countEl.textContent = visible.length + ' 件';
+emptyEl.hidden = visible.length !== 0;
+statusEl.textContent = visible.length ? '● OPEN ― ' + visible.length + ' 件' : '● STANDBY';
+if (normalize(q) || wantCat !== 'all') recordOnce();
+}
+searchEl.addEventListener('input', apply);
+catBtns.forEach(function (btn) {
+btn.addEventListener('click', function () {
+wantCat = btn.dataset.sdCat;
+catBtns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+apply();
+});
+});
+resetBtn.addEventListener('click', function () {
+searchEl.value = '';
+wantCat = 'all';
+catBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.sdCat === 'all' ? 'true' : 'false'); });
+apply();
+});
+if (isFoundingDay(new Date())) labelEl.textContent = '創立記念日 ― 第一声と創立記念受信証を先頭に';
+apply();
+renderRecord();
+})();
+/* === /MO-ADD83 === */
 </script>
 </body></html>
 
