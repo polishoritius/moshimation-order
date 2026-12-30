@@ -654,6 +654,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="#breathing-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">37</span><span class="sw-name">BREATHING LINE</span><span class="sw-jp">呼吸回線</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#hold-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">38</span><span class="sw-name">HOLD LINE</span><span class="sw-jp">保持回線</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#signal-dictionary" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">39</span><span class="sw-name">SIGNAL DICTIONARY</span><span class="sw-jp">回線辞典</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#eleven-thirty-world" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">40</span><span class="sw-name">ELEVEN-THIRTY AROUND THE WORLD</span><span class="sw-jp">世界の11時30分</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中</span></div>
 </div>
@@ -1701,6 +1702,51 @@ window.__telDay = { isTelDay: isTelDay };
 <div class="bl-ribbon">[ THE 11:30 LINE NOTICE ] この演出はブラウザー内で完結します。受信記録はこのブラウザー内にのみ保存され、外部へ送信・投稿されることはありません。</div>
 </div>
 </section>
+<!-- MO-ADD84 2026-12-30: ELEVEN-THIRTY AROUND THE WORLD -->
+<section class="section" id="eleven-thirty-world">
+<div class="sectionhead"><span class="num">EW /</span><h2>ELEVEN-THIRTY AROUND THE WORLD<small>世界の11時30分｜いま、どこかで開いている回線</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">11時30分の回線は、日本時間の11分間だけ開く。だが地球の上では、時差によりほぼ毎時間、どこかの都市が11:30を迎える。ここは世界の代表都市の時刻を並べる黒金の盤面。いま11:30〜11:41の窓にある都市には、金のランプが灯る。</p>
+<style>
+.ew-board{border:1px solid #57471f;background:radial-gradient(120% 90% at 50% 0%,#241d12 0%,#14110c 55%,#0a0908 100%);padding:20px 16px 14px;box-shadow:inset 0 1px 0 rgba(232,217,160,.22),0 18px 40px rgba(0,0,0,.55)}
+.ew-next{text-align:center;color:#e8d9a0;font-size:1rem;letter-spacing:.08em;line-height:2;margin:0 0 6px}
+.ew-next strong{color:#e8c85a;font-size:1.12rem}
+.ew-founding{text-align:center;color:#f1d39c;border:1px dashed #c9a227;padding:10px 14px;line-height:1.9;margin:10px 0 4px}
+.ew-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:10px;margin-top:14px}
+.ew-city{border:1px solid rgba(197,164,94,.35);background:rgba(0,0,0,.35);padding:12px 12px 10px;color:#c5bba7}
+.ew-city.ew-open{border-color:#c9a227;background:rgba(201,162,39,.12);color:#e8d9a0;box-shadow:0 0 18px rgba(201,162,39,.35)}
+.ew-lamp{display:inline-block;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5a4a3a,#33291d 65%,#1c1610);box-shadow:inset 0 1px 2px rgba(0,0,0,.8);vertical-align:-1px;margin-right:8px}
+.ew-open .ew-lamp{background:radial-gradient(circle at 35% 35%,#fff3c4,#c9a227 60%,#7a5f14);box-shadow:0 0 10px rgba(232,201,106,.9),0 0 22px rgba(201,162,39,.5)}
+.ew-name{font-size:1rem;letter-spacing:.06em;color:#e8d9a0}
+.ew-en{display:block;font-family:Georgia,serif;font-size:.68rem;letter-spacing:.22em;color:#9a8a68;margin-top:2px}
+.ew-time{display:block;font-family:Georgia,serif;font-size:1.7rem;letter-spacing:.08em;color:#e8c85a;margin:8px 0 2px}
+.ew-date{display:block;font-size:.78rem;color:#9a8a68;letter-spacing:.1em}
+.ew-call{display:block;margin-top:8px;font-size:.92rem;color:#d8c9a3}
+.ew-state{display:block;margin-top:6px;font-size:.72rem;letter-spacing:.14em;color:#8fd07a}
+.ew-city:not(.ew-open) .ew-state{color:#9a8a68}
+.ew-badge{display:inline-block;margin-top:8px;border:1px solid #c9a227;color:#e8c85a;font-size:.7rem;letter-spacing:.18em;padding:2px 9px}
+.ew-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px;text-align:left}
+@media(max-width:560px){.ew-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
+</style>
+<div class="bl-shell" id="ewApp">
+<div class="bl-top"><strong>◈ ELEVEN-THIRTY AROUND THE WORLD / MO-EW</strong><span class="bl-status" id="ewStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="ew-board">
+<p class="ew-next" id="ewNext" role="status" aria-live="polite">世界の時刻を確認中 ―</p>
+<p class="ew-founding" id="ewFounding" hidden></p>
+<div class="ew-grid" id="ewGrid"></div>
+<div class="bl-controls">
+<a class="btn secondary" href="#line-1130">11時30分の回線へ</a>
+<a class="btn secondary" href="#world-transmission">世界の呼びかけへ</a>
+<a class="btn secondary" id="ewShare" href="https://x.com/intent/post?text=%E3%82%82%E3%81%97%E3%82%82%E3%81%97%E3%80%82%E4%B8%96%E7%95%8C%E3%81%AE%E3%81%A9%E3%81%93%E3%81%8B%E3%81%A7%E3%81%AF%E3%80%81%E3%81%84%E3%81%BE11%E6%99%8230%E5%88%86%E3%80%82%E3%80%8C%E4%B8%96%E7%95%8C%E3%81%AE11%E6%99%8230%E5%88%86%EF%BC%88ELEVEN-THIRTY%20AROUND%20THE%20WORLD%EF%BC%89%E3%80%8D%E3%82%92%E9%96%8B%E3%81%84%E3%81%9F%E3%80%82%0A%23MOSHIMATION_ORDER&amp;url=https%3A%2F%2Fpolishoritius.github.io%2Fmoshimation-order%2F%23eleven-thirty-world" target="_blank" rel="noopener">Xでシェア</a>
+</div>
+<p class="bl-feedback" id="ewRecord" role="status" aria-live="polite"></p>
+<p class="ew-note">※表示時刻は、あなたの端末の時計とブラウザーのタイムゾーン情報に基づくもので、公式な時刻認証ではない。夏時間もブラウザーの情報に任せる。都市は代表例であり、構成員の居住地や在席を示すものではない。呼びかけはWORLD TRANSMISSIONに掲載済みの範囲のみを使い、新しい翻訳は足していない。位置情報は取得しない。記録は眺めた回数と日付のみ、このブラウザー内に保存され、外部へ送信されない。盤面は1分ごとに更新される。毎年11月30日は、創立の日が時差で世界を巡る様子を金の印で示す。</p>
+</div>
+</div>
+<div class="bl-ribbon">[ ELEVEN-THIRTY AROUND THE WORLD NOTICE ] この盤面はブラウザー内で完結します。位置情報は取得しません。</div>
+</div>
+</section>
+<!-- /MO-ADD84 -->
 <section class="section" id="signal-calendar">
 <div class="sectionhead"><span class="num">SC /</span><h2>SIGNAL CALENDAR<small>回線暦｜節目を、自分の暦へ持ち帰る</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">このサイトに通知の仕組みはない。だから節目は、自分のカレンダーへ持ち帰る。入れたい節目を選んで「暦を持ち帰る」を押すと、カレンダーファイル（.ics）が生まれる。取り込めば、節目の前に端末が知らせてくれる。</p>
@@ -1990,6 +2036,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-28</span><span class="e">保持回線（HOLD LINE）を公開。</span></li>
 <li><span class="d">2026-12-28</span><span class="e">JIN（No.013）加入、構成員13名に。中継回線は14人完成に、星図回線は14星に、内線013が開通。</span></li>
 <li><span class="d">2026-12-29</span><span class="e">回線辞典（SIGNAL DICTIONARY）を公開。</span></li>
+<li><span class="d">2026-12-30</span><span class="e">世界の11時30分（ELEVEN-THIRTY AROUND THE WORLD）を公開。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -8589,6 +8636,155 @@ apply();
 renderRecord();
 })();
 /* === /MO-ADD83 === */
+</script>
+<script>
+/* === MO-ADD84 2026-12-30: ELEVEN-THIRTY AROUND THE WORLD — where 11:30 is open now (additions only) === */
+(function () {
+/* 呼びかけは WORLD TRANSMISSION（MO-ADD11）掲載分のみ再利用。新規翻訳なし。 */
+var CITIES = [
+{ city: '東京', en: 'TOKYO', country: '日本', tz: 'Asia/Tokyo', call: 'もしもし' },
+{ city: 'ソウル', en: 'SEOUL', country: '韓国', tz: 'Asia/Seoul', call: '여보세요?' },
+{ city: '北京', en: 'BEIJING', country: '中国', tz: 'Asia/Shanghai', call: '喂？' },
+{ city: 'モスクワ', en: 'MOSCOW', country: 'ロシア', tz: 'Europe/Moscow', call: 'Алло?' },
+{ city: 'イスタンブール', en: 'ISTANBUL', country: 'トルコ', tz: 'Europe/Istanbul', call: 'Alo?' },
+{ city: 'ブダペスト', en: 'BUDAPEST', country: 'ハンガリー', tz: 'Europe/Budapest', call: 'Halló?' },
+{ city: 'ベルリン', en: 'BERLIN', country: 'ドイツ', tz: 'Europe/Berlin', call: 'Hallo?' },
+{ city: 'パリ', en: 'PARIS', country: 'フランス', tz: 'Europe/Paris', call: 'Allô ?' },
+{ city: 'ローマ', en: 'ROME', country: 'イタリア', tz: 'Europe/Rome', call: 'Pronto?' },
+{ city: 'マドリード', en: 'MADRID', country: 'スペイン', tz: 'Europe/Madrid', call: '¿Diga?' },
+{ city: 'サンパウロ', en: 'SAO PAULO', country: 'ブラジル', tz: 'America/Sao_Paulo', call: 'Alô?' },
+{ city: 'ニューヨーク', en: 'NEW YORK', country: 'アメリカ', tz: 'America/New_York', call: 'Hello?' }
+];
+var OPEN_MIN = 11 * 60 + 30, CLOSE_MIN = 11 * 60 + 41;
+var fmtCache = {};
+function formatter(tz) {
+if (!fmtCache[tz]) fmtCache[tz] = new Intl.DateTimeFormat('en-GB', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+return fmtCache[tz];
+}
+function parts(now, tz) {
+var out = {};
+formatter(tz).formatToParts(now).forEach(function (p) { if (p.type !== 'literal') out[p.type] = parseInt(p.value, 10); });
+out.hour = out.hour % 24;
+return out;
+}
+function minutesOfDay(p) { return p.hour * 60 + p.minute; }
+function inWindow(p) { var m = minutesOfDay(p); return m >= OPEN_MIN && m < CLOSE_MIN; }
+function isFounding(p) { return p.month === 11 && p.day === 30; }
+/* その土地の壁時計 y-m-d hh:mm が指す実時刻（夏時間込み）を求める */
+function zonedToUtc(y, mo, d, hh, mi, tz) {
+var target = Date.UTC(y, mo - 1, d, hh, mi, 0);
+var guess = target;
+for (var i = 0; i < 3; i++) {
+var p = parts(new Date(guess), tz);
+var asUtc = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second);
+var next = target - (asUtc - guess);
+if (next === guess) break;
+guess = next;
+}
+return guess;
+}
+function nextOpening(now, tz) {
+var p = parts(now, tz);
+var cand = zonedToUtc(p.year, p.month, p.day, 11, 30, tz);
+if (cand <= now.getTime()) {
+var t = new Date(Date.UTC(p.year, p.month - 1, p.day + 1));
+cand = zonedToUtc(t.getUTCFullYear(), t.getUTCMonth() + 1, t.getUTCDate(), 11, 30, tz);
+}
+return cand;
+}
+function snapshot(now) {
+var rows = CITIES.map(function (c) {
+var p = parts(now, c.tz);
+return { city: c.city, en: c.en, country: c.country, tz: c.tz, call: c.call, p: p,
+open: inWindow(p), founding: isFounding(p), nextAt: nextOpening(now, c.tz) };
+});
+var next = rows.slice().sort(function (a, b) { return a.nextAt - b.nextAt; })[0];
+return { rows: rows, open: rows.filter(function (r) { return r.open; }),
+founding: rows.filter(function (r) { return r.founding; }),
+next: next, nextInMs: next.nextAt - now.getTime() };
+}
+function remainText(ms) {
+var mins = Math.ceil(ms / 60000);
+if (mins < 60) return 'あと約' + mins + '分';
+var h = Math.floor(mins / 60), m = mins % 60;
+return 'あと約' + h + '時間' + (m ? m + '分' : '');
+}
+window.__elevenThirtyWorld = { CITIES: CITIES, parts: parts, inWindow: inWindow,
+isFounding: isFounding, zonedToUtc: zonedToUtc, nextOpening: nextOpening,
+snapshot: snapshot, remainText: remainText, OPEN_MIN: OPEN_MIN, CLOSE_MIN: CLOSE_MIN };
+var gridEl = document.getElementById('ewGrid');
+if (!gridEl) return;
+var nextEl = document.getElementById('ewNext');
+var foundingEl = document.getElementById('ewFounding');
+var statusEl = document.getElementById('ewStatus');
+var recordEl = document.getElementById('ewRecord');
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+function jstKey(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return j.getFullYear() + '-' + pad(j.getMonth() + 1) + '-' + pad(j.getDate());
+}
+function renderRecord() {
+var r = loadLog().world1130;
+recordEl.textContent = r && r.count ? ('眺めた記録 ' + r.count + ' 回（初回 ' + r.first + '・最新 ' + r.last + '）') : 'まだ眺めた記録はない。';
+}
+function recordOnce() {
+var L = loadLog(), key = jstKey(new Date());
+var r = L.world1130 && L.world1130.count ? L.world1130 : { first: key, count: 0 };
+r.count += 1; r.last = key; L.world1130 = r; saveLog(L);
+}
+function render() {
+var now = new Date();
+var s = snapshot(now);
+gridEl.textContent = '';
+s.rows.forEach(function (r) {
+var card = document.createElement('div');
+card.className = 'ew-city' + (r.open ? ' ew-open' : '');
+var lamp = document.createElement('span'); lamp.className = 'ew-lamp'; lamp.setAttribute('aria-hidden', 'true');
+var name = document.createElement('span'); name.className = 'ew-name'; name.textContent = r.city;
+var en = document.createElement('span'); en.className = 'ew-en'; en.textContent = r.en + ' / ' + r.country;
+var time = document.createElement('span'); time.className = 'ew-time'; time.textContent = pad(r.p.hour) + ':' + pad(r.p.minute);
+var date = document.createElement('span'); date.className = 'ew-date'; date.textContent = r.p.month + '月' + r.p.day + '日';
+var call = document.createElement('span'); call.className = 'ew-call'; call.textContent = '「' + r.call + '」';
+var state = document.createElement('span'); state.className = 'ew-state';
+state.textContent = r.open ? '● 11:30の窓 ― 開いている' : '次の11:30まで ' + remainText(r.nextAt - now.getTime()).replace('あと約', '約');
+card.appendChild(lamp); card.appendChild(name); card.appendChild(en);
+card.appendChild(time); card.appendChild(date); card.appendChild(call); card.appendChild(state);
+if (r.founding) {
+var badge = document.createElement('span'); badge.className = 'ew-badge'; badge.textContent = '創立の日 ― 11月30日';
+card.appendChild(document.createElement('br')); card.appendChild(badge);
+}
+gridEl.appendChild(card);
+});
+if (s.open.length) {
+nextEl.textContent = '';
+var strong = document.createElement('strong');
+strong.textContent = s.open.map(function (r) { return r.city; }).join('・');
+nextEl.appendChild(strong);
+nextEl.appendChild(document.createTextNode(' では、いま11:30の窓が開いている。次は' + s.next.city + '、' + remainText(s.nextInMs) + '。'));
+statusEl.textContent = '● ' + s.open.length + ' LINE' + (s.open.length > 1 ? 'S' : '') + ' IN WINDOW';
+} else {
+nextEl.textContent = 'いま窓にある都市はない。次に11:30を迎えるのは' + s.next.city + '、' + remainText(s.nextInMs) + '。';
+statusEl.textContent = '● NEXT ' + s.next.en;
+}
+if (s.founding.length) {
+foundingEl.hidden = false;
+foundingEl.textContent = '創立の日は、時差で世界を巡る。いま' + s.founding.map(function (r) { return r.city; }).join('・') + 'では11月30日――第一声の日を迎えている。';
+} else {
+foundingEl.hidden = true;
+foundingEl.textContent = '';
+}
+}
+function tick() {
+render();
+setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
+}
+recordOnce();
+tick();
+renderRecord();
+})();
+/* === /MO-ADD84 === */
 </script>
 </body></html>
 
