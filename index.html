@@ -655,6 +655,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="#hold-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">38</span><span class="sw-name">HOLD LINE</span><span class="sw-jp">保持回線</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#signal-dictionary" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">39</span><span class="sw-name">SIGNAL DICTIONARY</span><span class="sw-jp">回線辞典</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#eleven-thirty-world" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">40</span><span class="sw-name">ELEVEN-THIRTY AROUND THE WORLD</span><span class="sw-jp">世界の11時30分</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#my-three-lines" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">41</span><span class="sw-name">MY THREE LINES</span><span class="sw-jp">私の三回線</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中</span></div>
 </div>
@@ -664,6 +665,58 @@ window.__telDay = { isTelDay: isTelDay };
 </div>
 </section>
 <!-- /MO-ADD63 -->
+
+<!-- MO-ADD85 2026-12-31: MY THREE LINES -->
+<section class="section" id="my-three-lines">
+<div class="sectionhead"><span class="num">MT /</span><h2>MY THREE LINES<small>私の三回線｜自分で選んで、結ぶ</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">中央交換台は全回線を並べ、交換手は行き先を勧める。だが今年、どの三つと付き合うかは自分で決めるものだ。全40装置から最大3件を選べば、黒金の盤面に金のランプで結ばれる。選び直しはいつでも自由で、選ばなかった回線を責めることはない。</p>
+<style>
+.mtl-board{border:1px solid #57471f;background:radial-gradient(120% 90% at 50% 0%,#241d12 0%,#14110c 55%,#0a0908 100%);padding:20px 16px 14px;box-shadow:inset 0 1px 0 rgba(232,217,160,.22),0 18px 40px rgba(0,0,0,.55)}
+.mtl-year{text-align:center;color:#e8c85a;font-size:1.15rem;letter-spacing:.14em;margin:2px 0 4px}
+.mtl-sub{text-align:center;color:#c5bba7;font-size:.88rem;line-height:1.9;margin:0 0 14px}
+.mtl-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:640px){.mtl-slots{grid-template-columns:1fr}}
+.mtl-slot{display:flex;flex-direction:column;gap:4px;border:1px dashed rgba(197,164,94,.45);background:rgba(0,0,0,.35);padding:14px;text-decoration:none;color:#9a8a68;min-height:86px}
+.mtl-slot.mtl-filled{border:1px solid #c9a227;color:#e8d9a0;background:rgba(201,162,39,.10);box-shadow:0 0 16px rgba(201,162,39,.28)}
+.mtl-slot .mtl-lamp{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5a4a3a,#33291d 65%,#1c1610);box-shadow:inset 0 1px 2px rgba(0,0,0,.8)}
+.mtl-slot.mtl-filled .mtl-lamp{background:radial-gradient(circle at 35% 35%,#fff3c4,#c9a227 60%,#7a5f14);box-shadow:0 0 10px rgba(232,201,106,.9),0 0 22px rgba(201,162,39,.45)}
+.mtl-slot .mtl-en{font-family:Georgia,serif;font-size:.86rem;letter-spacing:.06em;line-height:1.4}
+.mtl-slot .mtl-jp{font-size:.85rem;color:#c5bba7}
+.mtl-slot .mtl-go{font-size:.72rem;letter-spacing:.14em;color:#c9a227}
+.mtl-picker-label{color:#c9a227;letter-spacing:.14em;font-size:.82rem;margin:20px 0 8px}
+.mtl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px}
+@media(max-width:560px){.mtl-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
+.mtl-pick{text-align:left;border:1px solid rgba(197,164,94,.4);background:rgba(0,0,0,.35);color:#c5bba7;padding:10px 12px;cursor:pointer;font-size:.85rem;line-height:1.5;transition:border-color .2s,background .2s}
+.mtl-pick:hover{border-color:#c9a227}
+.mtl-pick[aria-pressed="true"]{background:rgba(201,162,39,.18);border-color:#c9a227;color:#fff3c4}
+.mtl-pick .mtl-pen{display:block;font-family:Georgia,serif;font-size:.72rem;letter-spacing:.05em;color:#9a8a68}
+.mtl-pick[aria-pressed="true"] .mtl-pen{color:#e8c85a}
+.mtl-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px;text-align:left}
+.mtl-founding{text-align:center;color:#f1d39c;border:1px dashed #c9a227;padding:10px 14px;line-height:1.9;margin:10px 0 4px}
+.mtl-founding a{color:#e8c85a}
+</style>
+<div class="bl-shell" id="mtlApp">
+<div class="bl-top"><strong>◈ MY THREE LINES / MO-MTL</strong><span class="bl-status" id="mtlStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="mtl-board">
+<p class="mtl-year" id="mtlYear">私の三回線</p>
+<p class="mtl-sub">選んだ回線はこの盤面に残り、次に訪れたときもここから跳べる。三つ揃えば、日付入りの標本カードを持ち帰れる。</p>
+<p class="mtl-founding" id="mtlFounding" hidden>創立の日。第一声の日から、今年の三回線を選ぼう。<br><a href="#story">第一声へ →</a></p>
+<div class="mtl-slots" id="mtlSlots"></div>
+<div class="mtl-picker-label">全40装置から選ぶ ― 押すと結び、もう一度押すと外れる。三つ結ばれた状態で別の回線を押すと、最初に結んだ回線と入れ替わる</div>
+<div class="mtl-grid" id="mtlGrid"></div>
+<div class="bl-controls">
+<button type="button" class="btn secondary" id="mtlCard" disabled>標本カードを保存（PNG）</button>
+<a class="btn secondary" id="mtlShare" href="#" target="_blank" rel="noopener" aria-disabled="true">Xでシェア</a>
+</div>
+<p class="bl-feedback" id="mtlFeedback" role="status" aria-live="polite"></p>
+<p class="mtl-note">※選択はこのブラウザー内にのみ保存され、外部へ送信されない。端末を変えたり、ブラウザーのデータを消したりすると失われる。順位・達成率・連続記録は付けず、選び直しを失敗として扱わない。標本カードの保存とXシェアはあなたの操作でのみ行われ、自動投稿はしない。これは架空の秘密通信結社を演出する創作の装置である。毎年11月30日（創立記念日、日本時間）は「創立の日の三回線」として第一声への導線を添える。</p>
+</div>
+</div>
+<div class="bl-ribbon">[ MY THREE LINES NOTICE ] 選ぶのは、あなただ。回線は、ここで待っている。</div>
+</div>
+</section>
+<!-- /MO-ADD85 -->
 
 <!-- MO-ADD68 2026-12-18: OPERATOR'S GUIDE -->
 <section class="section" id="operator-guide">
@@ -2037,6 +2090,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-28</span><span class="e">JIN（No.013）加入、構成員13名に。中継回線は14人完成に、星図回線は14星に、内線013が開通。</span></li>
 <li><span class="d">2026-12-29</span><span class="e">回線辞典（SIGNAL DICTIONARY）を公開。</span></li>
 <li><span class="d">2026-12-30</span><span class="e">世界の11時30分（ELEVEN-THIRTY AROUND THE WORLD）を公開。</span></li>
+<li><span class="d">2026-12-31</span><span class="e">私の三回線（MY THREE LINES）を公開。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -8785,6 +8839,170 @@ tick();
 renderRecord();
 })();
 /* === /MO-ADD84 === */
+</script>
+
+<script>
+/* === MO-ADD85 2026-12-31: MY THREE LINES — choose your own three lines (additions only) === */
+(function () {
+'use strict';
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { year: j.getFullYear(), month: j.getMonth() + 1, day: j.getDate() };
+}
+function jstKey(now) { var p = jstParts(now); return p.year + '-' + pad(p.month) + '-' + pad(p.day); }
+function labelFor(now) {
+var p = jstParts(now);
+if (p.month === 11 && p.day === 30) return '創立の日の三回線';
+return p.year + '年の私の三回線';
+}
+function toggle(list, href) {
+var out = list.slice(), i = out.indexOf(href), replaced = null;
+if (i >= 0) { out.splice(i, 1); }
+else if (out.length < 3) { out.push(href); }
+else { replaced = out[0]; out.shift(); out.push(href); }
+return { list: out, replaced: replaced };
+}
+window.__threeLines = { toggle: toggle, labelFor: labelFor, jstKey: jstKey, jstParts: jstParts };
+var gridEl = document.getElementById('mtlGrid');
+if (!gridEl) return;
+var slotsEl = document.getElementById('mtlSlots');
+var yearEl = document.getElementById('mtlYear');
+var foundingEl = document.getElementById('mtlFounding');
+var statusEl = document.getElementById('mtlStatus');
+var feedbackEl = document.getElementById('mtlFeedback');
+var cardBtn = document.getElementById('mtlCard');
+var shareEl = document.getElementById('mtlShare');
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+/* device list reuses the switchboard jacks, excluding this device itself */
+var devices = [];
+var jacks = document.querySelectorAll('.sw-jack');
+for (var k = 0; k < jacks.length; k++) {
+var href = jacks[k].getAttribute('href');
+if (href === '#my-three-lines') continue;
+var nameEl = jacks[k].querySelector('.sw-name');
+var jpEl = jacks[k].querySelector('.sw-jp');
+devices.push({ href: href, en: nameEl ? nameEl.textContent : href, jp: jpEl ? jpEl.textContent : '' });
+}
+function byHref(href) { for (var i = 0; i < devices.length; i++) if (devices[i].href === href) return devices[i]; return null; }
+var saved = loadLog().threeLines;
+var selected = [];
+if (saved && saved.selected) {
+for (var s = 0; s < saved.selected.length && selected.length < 3; s++) {
+if (byHref(saved.selected[s]) && selected.indexOf(saved.selected[s]) < 0) selected.push(saved.selected[s]);
+}
+}
+function persist(completed) {
+var L = loadLog(), key = jstKey(new Date());
+var r = L.threeLines && typeof L.threeLines === 'object' ? L.threeLines : { first: key, count: 0 };
+if (!r.first) r.first = key;
+if (typeof r.count !== 'number') r.count = 0;
+r.selected = selected.slice();
+r.last = key;
+r.lastLabel = labelFor(new Date());
+if (completed) r.count += 1;
+L.threeLines = r; saveLog(L);
+}
+function shareHref() {
+var names = selected.map(function (h) { var d = byHref(h); return d ? d.jp : h; }).join('・');
+var text = 'もしもし。' + labelFor(new Date()) + 'は、' + names + '。\n#MOSHIMATION_ORDER';
+return 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#my-three-lines');
+}
+function render() {
+var now = new Date(), p = jstParts(now);
+yearEl.textContent = labelFor(now);
+foundingEl.hidden = !(p.month === 11 && p.day === 30);
+slotsEl.textContent = '';
+for (var i = 0; i < 3; i++) {
+var d = selected[i] ? byHref(selected[i]) : null;
+var slot = document.createElement(d ? 'a' : 'div');
+slot.className = 'mtl-slot' + (d ? ' mtl-filled' : '');
+if (d) slot.setAttribute('href', d.href);
+var lamp = document.createElement('span'); lamp.className = 'mtl-lamp'; lamp.setAttribute('aria-hidden', 'true');
+var en = document.createElement('span'); en.className = 'mtl-en'; en.textContent = d ? d.en : '― 空き回線 ―';
+var jp = document.createElement('span'); jp.className = 'mtl-jp'; jp.textContent = d ? d.jp : '下の一覧から選んで結ぶ';
+slot.appendChild(lamp); slot.appendChild(en); slot.appendChild(jp);
+if (d) { var go = document.createElement('span'); go.className = 'mtl-go'; go.textContent = 'この回線へ跳ぶ →'; slot.appendChild(go); }
+slotsEl.appendChild(slot);
+}
+var picks = gridEl.children;
+for (var q = 0; q < picks.length; q++) {
+picks[q].setAttribute('aria-pressed', selected.indexOf(picks[q].getAttribute('data-mtl-href')) >= 0 ? 'true' : 'false');
+}
+var full = selected.length === 3;
+cardBtn.disabled = !full;
+if (full) { shareEl.setAttribute('href', shareHref()); shareEl.removeAttribute('aria-disabled'); }
+else { shareEl.setAttribute('href', '#my-three-lines'); shareEl.setAttribute('aria-disabled', 'true'); }
+statusEl.textContent = full ? '● THREE LINES CONNECTED' : '● ' + selected.length + ' / 3 CONNECTED';
+}
+devices.forEach(function (d) {
+var b = document.createElement('button');
+b.type = 'button'; b.className = 'mtl-pick'; b.setAttribute('data-mtl-href', d.href); b.setAttribute('aria-pressed', 'false');
+var en = document.createElement('span'); en.className = 'mtl-pen'; en.textContent = d.en;
+b.appendChild(en);
+b.appendChild(document.createTextNode(d.jp));
+b.addEventListener('click', function () {
+var wasFull = selected.length === 3;
+var res = toggle(selected, d.href);
+selected = res.list;
+var nowFull = selected.length === 3;
+persist(nowFull && !wasFull);
+render();
+if (res.replaced) {
+var old = byHref(res.replaced);
+feedbackEl.textContent = '「' + (old ? old.jp : res.replaced) + '」を外し、「' + d.jp + '」と入れ替えた。';
+} else if (selected.indexOf(d.href) >= 0) {
+feedbackEl.textContent = nowFull ? '三回線が結ばれた。標本カードを持ち帰れる。' : '「' + d.jp + '」を結んだ（' + selected.length + ' / 3）。';
+} else {
+feedbackEl.textContent = '「' + d.jp + '」を外した。選び直しはいつでも自由だ。';
+}
+});
+gridEl.appendChild(b);
+});
+function drawCard() {
+var canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 630;
+var ctx = canvas.getContext('2d');
+ctx.fillStyle = '#0a0908'; ctx.fillRect(0, 0, 1200, 630);
+var grad = ctx.createRadialGradient(600, 0, 60, 600, 0, 900);
+grad.addColorStop(0, 'rgba(201,162,39,0.28)'); grad.addColorStop(1, 'rgba(201,162,39,0)');
+ctx.fillStyle = grad; ctx.fillRect(0, 0, 1200, 630);
+ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 3; ctx.strokeRect(36, 36, 1128, 558);
+ctx.strokeStyle = 'rgba(197,164,94,0.45)'; ctx.lineWidth = 1; ctx.strokeRect(52, 52, 1096, 526);
+ctx.textAlign = 'center';
+ctx.fillStyle = '#9a8a68'; ctx.font = '26px Georgia, serif';
+ctx.fillText('M O S H I M A T I O N   O R D E R', 600, 122);
+ctx.fillStyle = '#e8c85a'; ctx.font = 'bold 54px sans-serif';
+ctx.fillText(labelFor(new Date()), 600, 196);
+ctx.fillStyle = '#c5bba7'; ctx.font = '24px sans-serif';
+ctx.fillText(jstKey(new Date()) + ' ― 11.30 MHz', 600, 240);
+selected.forEach(function (h, i) {
+var d = byHref(h), y = 322 + i * 78;
+ctx.beginPath(); ctx.arc(300, y - 10, 11, 0, Math.PI * 2);
+ctx.fillStyle = '#e8c85a'; ctx.fill();
+ctx.textAlign = 'left';
+ctx.fillStyle = '#e8d9a0'; ctx.font = 'bold 34px sans-serif';
+ctx.fillText(d ? d.jp : h, 340, y);
+ctx.fillStyle = '#9a8a68'; ctx.font = '20px Georgia, serif';
+ctx.fillText(d ? d.en : '', 340, y + 30);
+ctx.textAlign = 'center';
+});
+ctx.fillStyle = '#9a8a68'; ctx.font = '22px sans-serif';
+ctx.fillText('もしもし。回線は、ここで待っている。', 600, 566);
+return canvas;
+}
+cardBtn.addEventListener('click', function () {
+if (selected.length !== 3) return;
+var canvas = drawCard();
+var a = document.createElement('a');
+a.download = 'my-three-lines-' + jstKey(new Date()) + '.png';
+a.href = canvas.toDataURL('image/png');
+document.body.appendChild(a); a.click(); document.body.removeChild(a);
+feedbackEl.textContent = '標本カードを保存した。';
+});
+render();
+if (selected.length) feedbackEl.textContent = '前回結んだ' + selected.length + '回線が、この盤面に残っている。';
+})();
 </script>
 </body></html>
 
