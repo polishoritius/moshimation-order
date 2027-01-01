@@ -656,6 +656,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="#signal-dictionary" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">39</span><span class="sw-name">SIGNAL DICTIONARY</span><span class="sw-jp">回線辞典</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#eleven-thirty-world" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">40</span><span class="sw-name">ELEVEN-THIRTY AROUND THE WORLD</span><span class="sw-jp">世界の11時30分</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#my-three-lines" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">41</span><span class="sw-name">MY THREE LINES</span><span class="sw-jp">私の三回線</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#road-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">42</span><span class="sw-name">ROAD LINE</span><span class="sw-jp">街道回線</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中</span></div>
 </div>
@@ -669,7 +670,7 @@ window.__telDay = { isTelDay: isTelDay };
 <!-- MO-ADD85 2026-12-31: MY THREE LINES -->
 <section class="section" id="my-three-lines">
 <div class="sectionhead"><span class="num">MT /</span><h2>MY THREE LINES<small>私の三回線｜自分で選んで、結ぶ</small></h2><div class="goldline"></div></div>
-<p class="chapter-intro">中央交換台は全回線を並べ、交換手は行き先を勧める。だが今年、どの三つと付き合うかは自分で決めるものだ。全40装置から最大3件を選べば、黒金の盤面に金のランプで結ばれる。選び直しはいつでも自由で、選ばなかった回線を責めることはない。</p>
+<p class="chapter-intro">中央交換台は全回線を並べ、交換手は行き先を勧める。だが今年、どの三つと付き合うかは自分で決めるものだ。全41装置から最大3件を選べば、黒金の盤面に金のランプで結ばれる。選び直しはいつでも自由で、選ばなかった回線を責めることはない。</p>
 <style>
 .mtl-board{border:1px solid #57471f;background:radial-gradient(120% 90% at 50% 0%,#241d12 0%,#14110c 55%,#0a0908 100%);padding:20px 16px 14px;box-shadow:inset 0 1px 0 rgba(232,217,160,.22),0 18px 40px rgba(0,0,0,.55)}
 .mtl-year{text-align:center;color:#e8c85a;font-size:1.15rem;letter-spacing:.14em;margin:2px 0 4px}
@@ -703,7 +704,7 @@ window.__telDay = { isTelDay: isTelDay };
 <p class="mtl-sub">選んだ回線はこの盤面に残り、次に訪れたときもここから跳べる。三つ揃えば、日付入りの標本カードを持ち帰れる。</p>
 <p class="mtl-founding" id="mtlFounding" hidden>創立の日。第一声の日から、今年の三回線を選ぼう。<br><a href="#story">第一声へ →</a></p>
 <div class="mtl-slots" id="mtlSlots"></div>
-<div class="mtl-picker-label">全40装置から選ぶ ― 押すと結び、もう一度押すと外れる。三つ結ばれた状態で別の回線を押すと、最初に結んだ回線と入れ替わる</div>
+<div class="mtl-picker-label">全41装置から選ぶ ― 押すと結び、もう一度押すと外れる。三つ結ばれた状態で別の回線を押すと、最初に結んだ回線と入れ替わる</div>
 <div class="mtl-grid" id="mtlGrid"></div>
 <div class="bl-controls">
 <button type="button" class="btn secondary" id="mtlCard" disabled>標本カードを保存（PNG）</button>
@@ -1999,6 +2000,70 @@ window.__telDay = { isTelDay: isTelDay };
 <div class="bl-ribbon">[ CONSTELLATION LINE NOTICE ] この装置はブラウザー内で完結します。星図も記録も、この端末の中だけにあります。</div>
 </div>
 </section>
+<!-- MO-ADD86 2027-01-01: ROAD LINE -->
+<section class="section" id="road-line">
+<div class="sectionhead"><span class="num">RD /</span><h2>ROAD LINE<small>街道回線｜行き止まりの先へ</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">星図が空の星を結ぶなら、こちらは地の道を選ぶ。黒いアスファルトに金の中央線が一本。3つの分岐で左・まっすぐ・右、好きな道を選べ。どの道も間違いではない。3つ目の先は必ず行き止まりに着く。そこが、声の届く場所だ。街道通信官JINの任務「行き止まりの先へ結社の声を届ける」を、そのまま歩く回線である。</p>
+<style>
+.rdl-board{border:1px solid #57471f;background:radial-gradient(120% 90% at 50% 0%,#241d12 0%,#14110c 55%,#0a0908 100%);padding:20px 16px 14px;box-shadow:inset 0 1px 0 rgba(232,217,160,.22),0 18px 40px rgba(0,0,0,.55)}
+.rdl-label{text-align:center;color:#e8c85a;font-size:1.12rem;letter-spacing:.14em;margin:2px 0 4px}
+.rdl-sub{text-align:center;color:#c5bba7;font-size:.88rem;line-height:1.9;margin:0 0 12px}
+.rdl-svg{width:min(640px,94vw);height:auto;display:block;margin:0 auto;background:#0d0d0f;border:1px solid rgba(197,164,94,.35)}
+.rdl-line{fill:none;stroke:#e8c85a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(232,201,106,.65))}
+.rdl-road{fill:none;stroke:#26262b;stroke-width:44;stroke-linecap:round;stroke-linejoin:round}
+.rdl-fork{fill:none;stroke:rgba(197,164,94,.35);stroke-width:2;stroke-dasharray:5 7;stroke-linecap:round}
+.rdl-node{fill:#0a0908;stroke:#c9a227;stroke-width:2.5}
+.rdl-node-on{fill:#e8c85a;stroke:#fff3c4;stroke-width:2}
+.rdl-sign{fill:#100e0a;stroke:#c9a227;stroke-width:1.6}
+.rdl-signtext{fill:#e8c85a;font-size:17px;letter-spacing:.18em;text-anchor:middle}
+.rdl-guide{text-align:center;color:#e8d9a0;line-height:2;min-height:2em;margin:14px 0 4px}
+.rdl-opts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:10px 0 4px}
+.rdl-opt{border:1px solid rgba(197,164,94,.55);background:rgba(0,0,0,.35);color:#e8d9a0;padding:13px 26px;cursor:pointer;font-size:1rem;letter-spacing:.1em;transition:border-color .2s,background .2s}
+.rdl-opt:hover:not([disabled]){border-color:#c9a227;background:rgba(201,162,39,.14)}
+.rdl-opt[disabled]{opacity:.4;cursor:default}
+.rdl-route{text-align:center;color:#9a8a68;font-size:.86rem;letter-spacing:.12em;min-height:1.6em}
+.rdl-done{text-align:center;color:#fff3c4;font-size:1.05rem;line-height:2;border:1px dashed #c9a227;padding:14px 16px;margin:14px auto 4px;max-width:560px}
+.rdl-done a{color:#e8c85a}
+.rdl-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px;text-align:left}
+.rdl-founding{text-align:center;color:#f1d39c;border:1px dashed #c9a227;padding:10px 14px;line-height:1.9;margin:10px 0 4px}
+.rdl-founding a{color:#e8c85a}
+@media(prefers-reduced-motion:reduce){.rdl-opt{transition:none}}
+</style>
+<div class="bl-shell" id="rdlApp">
+<div class="bl-top"><strong>◈ ROAD LINE / MO-RDL</strong><span class="bl-status" id="rdlStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="rdl-board">
+<p class="rdl-label" id="rdlLabel">街道回線</p>
+<p class="rdl-sub">分岐は3つ。選ぶたび、金の中央線が曲がって伸び、一行が灯る。</p>
+<p class="rdl-founding" id="rdlFounding" hidden>創立の日の街道。第一声の日から、道は続いている。<br><a href="#story">第一声へ →</a></p>
+<svg class="rdl-svg" id="rdlSvg" viewBox="0 0 640 420" role="img" aria-label="黒いアスファルト盤面に金の中央線が伸びる街道の図">
+<path class="rdl-road" id="rdlRoad" d="M320 392 L320 392"></path>
+<g id="rdlForks"></g>
+<polyline class="rdl-line" id="rdlPath" points="320,392"></polyline>
+<g id="rdlNodes"></g>
+<g id="rdlDead" hidden><rect class="rdl-sign" x="-58" y="-46" width="116" height="34" rx="3"></rect><text class="rdl-signtext" x="0" y="-23">行き止まり</text></g>
+</svg>
+<p class="rdl-guide" id="rdlGuide" role="status" aria-live="polite">最初の分岐だ。どの道も、間違いではない。</p>
+<div class="rdl-opts" role="group" aria-label="道を選ぶ">
+<button type="button" class="rdl-opt" data-rdl="-1">← 左</button>
+<button type="button" class="rdl-opt" data-rdl="0">↑ まっすぐ</button>
+<button type="button" class="rdl-opt" data-rdl="1">右 →</button>
+</div>
+<p class="rdl-route" id="rdlRoute"></p>
+<div class="rdl-done" id="rdlDone" hidden>行き止まりは、終わりではない。ここから、もしもし。<br><a href="#voice-line">声の回線へ →</a></div>
+<div class="bl-controls">
+<button type="button" class="btn secondary" id="rdlCard" disabled>標本カードを保存（PNG）</button>
+<a class="btn secondary" id="rdlShare" href="#" target="_blank" rel="noopener" aria-disabled="true">Xでシェア</a>
+<button type="button" class="btn secondary" id="rdlReset">最初から選び直す</button>
+</div>
+<p class="bl-feedback" id="rdlFeedback" role="status" aria-live="polite"></p>
+<p class="rdl-note">※これは実在の道路・地図・経路案内ではなく、架空の秘密通信結社を演出する創作の装置である。位置情報は取得しない。運転中・歩行中に操作するものではない。道の選択で性格・適性・将来を判定することはなく、判定・採点・順位も付けない。記録（回数・日付・道順）はこのブラウザー内にのみ保存され、外部へ送信されない。端末を変えたりデータを消したりすると失われる。標本カードの保存とXシェアはあなたの操作でのみ行われ、自動投稿はしない。</p>
+</div>
+</div>
+<div class="bl-ribbon">[ ROAD LINE NOTICE ] 行き止まりの先へ、声は届く。</div>
+</div>
+</section>
+<!-- /MO-ADD86 -->
 <section class="section" id="worldos-game">
 <div class="sectionhead"><span class="num">WG /</span><h2>THE 11:30 LINE<small>結社のゲーム｜WorldOSワールド</small></h2><div class="goldline"></div></div>
 <p class="chapter-intro">結社の物語は、サイトの外にも回線を持っている。深夜11時30分、知らない番号から「もしもし、聞こえていますか」。あなたは新任の受信者として迎えられ、幹部たちと途切れた回線を一本ずつ繋ぎ直していく。</p>
@@ -2091,6 +2156,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-29</span><span class="e">回線辞典（SIGNAL DICTIONARY）を公開。</span></li>
 <li><span class="d">2026-12-30</span><span class="e">世界の11時30分（ELEVEN-THIRTY AROUND THE WORLD）を公開。</span></li>
 <li><span class="d">2026-12-31</span><span class="e">私の三回線（MY THREE LINES）を公開。</span></li>
+<li><span class="d">2027-01-01</span><span class="e">街道回線（ROAD LINE）を公開。TIME CAPSULEの開封日選択肢を未来の日付のみに修正。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -4361,10 +4427,21 @@ if(status)status.textContent='● LINE SEALED';
     }
   }
 
+  /* MO-ADD86 2027-01-01: drop past opening-date options; guard on submit.
+     Existing saved capsules are untouched (render/open logic unchanged). */
+  (function prunePastOptions() {
+    var today = todayKey();
+    for (var i = openSel.options.length - 1; i >= 0; i--) {
+      if (openSel.options[i].value <= today) openSel.remove(i);
+    }
+    if (openSel.options.length && openSel.selectedIndex < 0) openSel.selectedIndex = 0;
+  })();
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var msg = (msgEl.value || '').trim();
     if (!msg) { feedback.textContent = '言葉がまだ書かれていない。'; return; }
+    if (!openSel.value || openSel.value <= todayKey()) { feedback.textContent = '開封日は未来の日付を選べ。過去の日付では封じられない。'; return; }
     var rec = { msg: msg, open: openSel.value, sealed: todayKey(), serial: '' };
     rec.serial = serialFor(rec.msg, rec.sealed);
     save(rec);
@@ -9002,6 +9079,187 @@ feedbackEl.textContent = '標本カードを保存した。';
 });
 render();
 if (selected.length) feedbackEl.textContent = '前回結んだ' + selected.length + '回線が、この盤面に残っている。';
+})();
+</script>
+<script>
+/* === MO-ADD86 2027-01-01: ROAD LINE — choose three forks to the dead end (additions only) === */
+(function () {
+'use strict';
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { year: j.getFullYear(), month: j.getMonth() + 1, day: j.getDate() };
+}
+function jstKey(now) { var p = jstParts(now); return p.year + '-' + pad(p.month) + '-' + pad(p.day); }
+function labelFor(now) {
+var key = jstKey(now), p = jstParts(now);
+if (key === '2027-01-01') return '今年最初の街道';
+if (key === '2027-01-02') return 'JIN初当直の街道';
+if (p.month === 11 && p.day === 30) return '創立の日の街道';
+return '街道回線';
+}
+var NAMES = { '-1': '左', '0': 'まっすぐ', '1': '右' };
+var LINES = [
+{ '-1': '静かな道だ。沈黙を裁くな。静かな道にも、聞く耳はある。', '0': 'まっすぐな道だ。呼びかけよ。声を届けることから、世界は動き始める。', '1': '明るい道だ。異なる声にも、耳を傾けよ。' },
+{ '-1': '細い道だ。疑うことを恐れるな。教義も始声者も、絶対ではない。', '0': '広い道だ。応答する自由と、応答しない自由を尊重する。', '1': '曲がり道だ。声を奪うな。曲がった先にも、誰かがいる。' },
+{ '-1': '最後の左だ。深刻な世界だからこそ、ユーモアを忘れない。', '0': '最後のまっすぐだ。まっすぐ行っても、行き止まりは来る。', '1': '最後の右だ。どの道を選んでも、ここに着く。' }
+];
+var DOCTRINES = ['I 呼びかけよ。声を届けることから、世界は動き始める。', 'II 沈黙を裁くな。応答する自由と、応答しない自由を尊重する。', 'III 声を奪うな。異なる声にも、耳を傾ける。', 'IV 疑うことを恐れるな。教義も始声者も、絶対ではない。', 'V 最後は笑え。深刻な世界だからこそ、ユーモアを忘れない。'];
+function pointsFor(route) {
+var pts = [{ x: 320, y: 392 }], x = 320;
+for (var i = 0; i < route.length; i++) {
+x += route[i] * 82;
+if (x < 74) x = 74;
+if (x > 566) x = 566;
+pts.push({ x: x, y: 392 - (i + 1) * 96 });
+}
+return pts;
+}
+function doctrineFor(route) {
+var s = 0;
+for (var i = 0; i < route.length; i++) s += route[i] + 1;
+return DOCTRINES[s % DOCTRINES.length];
+}
+window.__roadLine = { labelFor: labelFor, jstKey: jstKey, pointsFor: pointsFor, doctrineFor: doctrineFor };
+var app = document.getElementById('rdlApp');
+if (!app) return;
+var labelEl = document.getElementById('rdlLabel');
+var foundingEl = document.getElementById('rdlFounding');
+var statusEl = document.getElementById('rdlStatus');
+var guideEl = document.getElementById('rdlGuide');
+var routeEl = document.getElementById('rdlRoute');
+var doneEl = document.getElementById('rdlDone');
+var pathEl = document.getElementById('rdlPath');
+var roadEl = document.getElementById('rdlRoad');
+var forksEl = document.getElementById('rdlForks');
+var nodesEl = document.getElementById('rdlNodes');
+var deadEl = document.getElementById('rdlDead');
+var cardBtn = document.getElementById('rdlCard');
+var shareEl = document.getElementById('rdlShare');
+var resetBtn = document.getElementById('rdlReset');
+var feedbackEl = document.getElementById('rdlFeedback');
+var optBtns = app.querySelectorAll('.rdl-opt');
+var SVGNS = 'http://www.w3.org/2000/svg';
+var route = [];
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+function routeText() { return route.map(function (v) { return NAMES[String(v)]; }).join('・'); }
+function persist() {
+var L = loadLog(), key = jstKey(new Date());
+var r = L.road && typeof L.road === 'object' ? L.road : { first: key, count: 0 };
+if (!r.first) r.first = key;
+if (typeof r.count !== 'number') r.count = 0;
+r.count += 1; r.last = key; r.lastLabel = labelFor(new Date()); r.lastRoute = routeText();
+L.road = r; saveLog(L);
+}
+function shareHref() {
+var text = 'もしもし。' + labelFor(new Date()) + '、道順は「' + routeText() + '」。行き止まりは、終わりではない。ここから、もしもし。\n#MOSHIMATION_ORDER';
+return 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#road-line');
+}
+function render() {
+var now = new Date(), p = jstParts(now);
+labelEl.textContent = labelFor(now);
+foundingEl.hidden = !(p.month === 11 && p.day === 30);
+var pts = pointsFor(route);
+pathEl.setAttribute('points', pts.map(function (q) { return q.x + ',' + q.y; }).join(' '));
+roadEl.setAttribute('d', 'M' + pts.map(function (q) { return q.x + ' ' + q.y; }).join(' L'));
+forksEl.textContent = ''; nodesEl.textContent = '';
+if (route.length < 3) {
+var cur = pts[pts.length - 1];
+[-1, 0, 1].forEach(function (v) {
+var nx = cur.x + v * 82; if (nx < 74) nx = 74; if (nx > 566) nx = 566;
+var f = document.createElementNS(SVGNS, 'path');
+f.setAttribute('class', 'rdl-fork');
+f.setAttribute('d', 'M' + cur.x + ' ' + cur.y + ' L' + nx + ' ' + (cur.y - 96));
+forksEl.appendChild(f);
+});
+}
+pts.forEach(function (q, i) {
+var c = document.createElementNS(SVGNS, 'circle');
+c.setAttribute('cx', q.x); c.setAttribute('cy', q.y); c.setAttribute('r', i === pts.length - 1 ? 8 : 6);
+c.setAttribute('class', i === pts.length - 1 ? 'rdl-node-on' : 'rdl-node');
+nodesEl.appendChild(c);
+});
+var done = route.length === 3;
+if (done) {
+var end = pts[pts.length - 1];
+deadEl.removeAttribute('hidden');
+deadEl.setAttribute('transform', 'translate(' + end.x + ',' + end.y + ')');
+} else { deadEl.setAttribute('hidden', ''); }
+for (var i = 0; i < optBtns.length; i++) optBtns[i].disabled = done;
+doneEl.hidden = !done;
+cardBtn.disabled = !done;
+if (done) { shareEl.setAttribute('href', shareHref()); shareEl.removeAttribute('aria-disabled'); }
+else { shareEl.setAttribute('href', '#road-line'); shareEl.setAttribute('aria-disabled', 'true'); }
+routeEl.textContent = route.length ? '道順：' + routeText() + '（' + route.length + ' / 3）' : '';
+statusEl.textContent = done ? '● DEAD END — MOSHI MOSHI' : '● ' + route.length + ' / 3 FORKS';
+}
+for (var b = 0; b < optBtns.length; b++) {
+optBtns[b].addEventListener('click', function () {
+if (route.length >= 3) return;
+var v = parseInt(this.getAttribute('data-rdl'), 10);
+var stage = route.length;
+route.push(v);
+guideEl.textContent = LINES[stage][String(v)];
+if (route.length === 3) {
+persist();
+feedbackEl.textContent = '行き止まりに着いた。標本カードを持ち帰れる。選び直しはいつでも自由だ。';
+} else {
+feedbackEl.textContent = '';
+}
+render();
+});
+}
+resetBtn.addEventListener('click', function () {
+route = [];
+guideEl.textContent = '最初の分岐だ。どの道も、間違いではない。';
+feedbackEl.textContent = '選び直す。前の道は、失敗ではない。';
+render();
+});
+function drawCard() {
+var canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 630;
+var ctx = canvas.getContext('2d');
+ctx.fillStyle = '#0a0908'; ctx.fillRect(0, 0, 1200, 630);
+var grad = ctx.createRadialGradient(600, 0, 60, 600, 0, 900);
+grad.addColorStop(0, 'rgba(201,162,39,0.28)'); grad.addColorStop(1, 'rgba(201,162,39,0)');
+ctx.fillStyle = grad; ctx.fillRect(0, 0, 1200, 630);
+ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 3; ctx.strokeRect(36, 36, 1128, 558);
+ctx.strokeStyle = 'rgba(197,164,94,0.45)'; ctx.lineWidth = 1; ctx.strokeRect(52, 52, 1096, 526);
+ctx.textAlign = 'center';
+ctx.fillStyle = '#9a8a68'; ctx.font = '26px Georgia, serif';
+ctx.fillText('M O S H I M A T I O N   O R D E R', 600, 104);
+ctx.fillStyle = '#e8c85a'; ctx.font = 'bold 50px sans-serif';
+ctx.fillText(labelFor(new Date()), 600, 168);
+ctx.fillStyle = '#c5bba7'; ctx.font = '24px sans-serif';
+ctx.fillText(jstKey(new Date()) + ' ― 11.30 MHz', 600, 210);
+var pts = pointsFor(route).map(function (q) { return { x: 600 + (q.x - 320) * 1.05, y: 500 - (392 - q.y) * 0.72 }; });
+ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+ctx.strokeStyle = '#26262b'; ctx.lineWidth = 40;
+ctx.beginPath(); pts.forEach(function (q, i) { if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); }); ctx.stroke();
+ctx.strokeStyle = '#e8c85a'; ctx.lineWidth = 5;
+ctx.beginPath(); pts.forEach(function (q, i) { if (i) ctx.lineTo(q.x, q.y); else ctx.moveTo(q.x, q.y); }); ctx.stroke();
+pts.forEach(function (q) { ctx.beginPath(); ctx.arc(q.x, q.y, 8, 0, Math.PI * 2); ctx.fillStyle = '#e8c85a'; ctx.fill(); });
+var end = pts[pts.length - 1];
+ctx.fillStyle = '#100e0a'; ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 2;
+ctx.fillRect(end.x - 72, end.y - 58, 144, 40); ctx.strokeRect(end.x - 72, end.y - 58, 144, 40);
+ctx.fillStyle = '#e8c85a'; ctx.font = 'bold 24px sans-serif';
+ctx.fillText('行き止まり', end.x, end.y - 30);
+ctx.fillStyle = '#e8d9a0'; ctx.font = 'bold 30px sans-serif';
+ctx.fillText('道順：' + routeText(), 600, 536);
+ctx.fillStyle = '#9a8a68'; ctx.font = '21px sans-serif';
+ctx.fillText(doctrineFor(route), 600, 574);
+return canvas;
+}
+cardBtn.addEventListener('click', function () {
+if (route.length !== 3) return;
+var canvas = drawCard();
+var a = document.createElement('a');
+a.download = 'road-line-' + jstKey(new Date()) + '.png';
+a.href = canvas.toDataURL('image/png');
+document.body.appendChild(a); a.click(); document.body.removeChild(a);
+feedbackEl.textContent = '標本カードを保存した。';
+});
+render();
 })();
 </script>
 </body></html>
