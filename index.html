@@ -657,6 +657,7 @@ window.__telDay = { isTelDay: isTelDay };
 <a class="sw-jack" href="#eleven-thirty-world" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">40</span><span class="sw-name">ELEVEN-THIRTY AROUND THE WORLD</span><span class="sw-jp">世界の11時30分</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#my-three-lines" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">41</span><span class="sw-name">MY THREE LINES</span><span class="sw-jp">私の三回線</span><span class="sw-state">OPEN ― 開通</span></a>
 <a class="sw-jack" href="#road-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">42</span><span class="sw-name">ROAD LINE</span><span class="sw-jp">街道回線</span><span class="sw-state">OPEN ― 開通</span></a>
+<a class="sw-jack" href="#two-person-line" data-sw-sealed="0"><span class="sw-lamp" aria-hidden="true"></span><span class="sw-no">43</span><span class="sw-name">TWO-PERSON LINE</span><span class="sw-jp">二人回線</span><span class="sw-state">OPEN ― 開通</span></a>
 </div>
 <div class="sw-legend"><span><span class="sw-lamp"></span>OPEN ― 開通</span><span><span class="sw-lamp sw-dim"></span>SEALED ― 封印中</span></div>
 </div>
@@ -670,7 +671,7 @@ window.__telDay = { isTelDay: isTelDay };
 <!-- MO-ADD85 2026-12-31: MY THREE LINES -->
 <section class="section" id="my-three-lines">
 <div class="sectionhead"><span class="num">MT /</span><h2>MY THREE LINES<small>私の三回線｜自分で選んで、結ぶ</small></h2><div class="goldline"></div></div>
-<p class="chapter-intro">中央交換台は全回線を並べ、交換手は行き先を勧める。だが今年、どの三つと付き合うかは自分で決めるものだ。全41装置から最大3件を選べば、黒金の盤面に金のランプで結ばれる。選び直しはいつでも自由で、選ばなかった回線を責めることはない。</p>
+<p class="chapter-intro">中央交換台は全回線を並べ、交換手は行き先を勧める。だが今年、どの三つと付き合うかは自分で決めるものだ。全42装置から最大3件を選べば、黒金の盤面に金のランプで結ばれる。選び直しはいつでも自由で、選ばなかった回線を責めることはない。</p>
 <style>
 .mtl-board{border:1px solid #57471f;background:radial-gradient(120% 90% at 50% 0%,#241d12 0%,#14110c 55%,#0a0908 100%);padding:20px 16px 14px;box-shadow:inset 0 1px 0 rgba(232,217,160,.22),0 18px 40px rgba(0,0,0,.55)}
 .mtl-year{text-align:center;color:#e8c85a;font-size:1.15rem;letter-spacing:.14em;margin:2px 0 4px}
@@ -704,7 +705,7 @@ window.__telDay = { isTelDay: isTelDay };
 <p class="mtl-sub">選んだ回線はこの盤面に残り、次に訪れたときもここから跳べる。三つ揃えば、日付入りの標本カードを持ち帰れる。</p>
 <p class="mtl-founding" id="mtlFounding" hidden>創立の日。第一声の日から、今年の三回線を選ぼう。<br><a href="#story">第一声へ →</a></p>
 <div class="mtl-slots" id="mtlSlots"></div>
-<div class="mtl-picker-label">全41装置から選ぶ ― 押すと結び、もう一度押すと外れる。三つ結ばれた状態で別の回線を押すと、最初に結んだ回線と入れ替わる</div>
+<div class="mtl-picker-label">全42装置から選ぶ ― 押すと結び、もう一度押すと外れる。三つ結ばれた状態で別の回線を押すと、最初に結んだ回線と入れ替わる</div>
 <div class="mtl-grid" id="mtlGrid"></div>
 <div class="bl-controls">
 <button type="button" class="btn secondary" id="mtlCard" disabled>標本カードを保存（PNG）</button>
@@ -1423,6 +1424,65 @@ window.__telDay = { isTelDay: isTelDay };
 </div>
 </section>
 <!-- /MO-ADD81 -->
+
+<!-- MO-ADD87 2027-01-02: TWO-PERSON LINE -->
+<section class="section" id="two-person-line">
+<div class="sectionhead"><span class="num">TP /</span><h2>TWO-PERSON LINE<small>二人回線｜合わせて、開く</small></h2><div class="goldline"></div></div>
+<p class="chapter-intro">保持回線が一人で離さずに開く回線なら、こちらは二人で合わせて開く回線だ。同じ端末を挟み、左右の金の円をそれぞれ同時に押し続けよ。中央の線が金に満ち、3秒で回線が開く。片方だけでは開かない。途中で離しても失敗ではない。合わせ直せば、続きから満ちる。</p>
+<style>
+.tpl-board{border:1px solid #57471f;background:radial-gradient(120% 90% at 50% 0%,#241d12 0%,#14110c 55%,#0a0908 100%);padding:20px 16px 14px;box-shadow:inset 0 1px 0 rgba(232,217,160,.22),0 18px 40px rgba(0,0,0,.55)}
+.tpl-label{text-align:center;color:#e8c85a;font-size:1.12rem;letter-spacing:.14em;margin:2px 0 4px}
+.tpl-sub{text-align:center;color:#c5bba7;font-size:.88rem;line-height:1.9;margin:0 0 8px}
+.tpl-founding{text-align:center;color:#f1d39c;border:1px dashed #c9a227;padding:10px 14px;line-height:1.9;margin:10px 0 4px}
+.tpl-founding a{color:#e8c85a}
+.tpl-stage{display:flex;align-items:center;justify-content:center;gap:14px;padding:22px 4px 8px}
+.tpl-circle{flex:0 0 auto;width:150px;height:150px;border-radius:50%;border:2px solid #57471f;background:radial-gradient(circle at 50% 42%,#221c11,#0d0b08 72%);color:#e8d9a0;font-size:1rem;letter-spacing:.14em;line-height:1.8;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;transition:border-color .25s,box-shadow .25s}
+.tpl-circle small{display:block;font-size:.72rem;color:#9a8a68;letter-spacing:.2em}
+.tpl-circle:focus-visible{outline:2px solid #c9a227;outline-offset:4px}
+.tpl-circle.held,.tpl-circle.auto{border-color:#c9a227;box-shadow:0 0 30px rgba(201,162,39,.45),inset 0 0 26px rgba(201,162,39,.25);color:#fff3c4}
+.tpl-track{flex:1 1 90px;height:6px;background:#2a2317;border:1px solid rgba(197,164,94,.35);position:relative;overflow:hidden}
+.tpl-fill{position:absolute;left:0;top:0;height:100%;width:0%;background:linear-gradient(90deg,#7a5f14,#e8c85a,#fff3c4);box-shadow:0 0 12px rgba(232,201,106,.8)}
+.tpl-count{text-align:center;color:#c5bba7;font-size:.9rem;letter-spacing:.15em;min-height:1.5em}
+.tpl-msg{text-align:center;color:#c5bba7;font-size:14px;line-height:2;min-height:2em;margin:8px 0 4px}
+.tpl-done{text-align:center;color:#fff3c4;font-size:1.05rem;line-height:2;border:1px dashed #c9a227;padding:14px 16px;margin:14px auto 4px;max-width:560px}
+.tpl-done .tpl-doctrine{display:block;color:#e8c85a;font-size:.92rem}
+.tpl-done a{color:#e8c85a}
+.tpl-opt[aria-pressed="true"]{background:#c9a227!important;color:#171410!important}
+.tpl-note{color:#9a8a68;font-size:12px;line-height:1.9;margin-top:14px;text-align:left}
+@media(max-width:640px){.tpl-stage{flex-direction:column}.tpl-circle{width:132px;height:132px}.tpl-track{flex:0 0 90px;width:6px;height:90px}.tpl-fill{width:100%;height:0%}}
+@media(prefers-reduced-motion:reduce){.tpl-circle{transition:none}.tpl-circle.held,.tpl-circle.auto{box-shadow:none}}
+</style>
+<div class="bl-shell" id="tplApp">
+<div class="bl-top"><strong>◈ TWO-PERSON LINE / MO-TPL</strong><span class="bl-status" id="tplStatus">● STANDBY</span></div>
+<div class="bl-body">
+<div class="tpl-board">
+<p class="tpl-label" id="tplLabel">二人回線</p>
+<p class="tpl-sub">二つの円を同時に押し続けると、中央の線が3秒で金に満ちる。</p>
+<p class="tpl-founding" id="tplFounding" hidden>創立の日の二人回線。第一声は、一人から始まった。今日は、二人で開こう。<br><a href="#story">第一声へ →</a></p>
+<div class="tpl-stage">
+<button type="button" class="tpl-circle" id="tplLeft" aria-label="左の金の円。一人目が押し続ける">一人目<small>左 ― Aキー</small></button>
+<div class="tpl-track" aria-hidden="true"><div class="tpl-fill" id="tplFill"></div></div>
+<button type="button" class="tpl-circle" id="tplRight" aria-label="右の金の円。二人目が押し続ける">二人目<small>右 ― Lキー</small></button>
+</div>
+<div class="tpl-count" id="tplCount">0.0 / 3.0 秒</div>
+<p class="tpl-msg" id="tplMsg" role="status" aria-live="polite">端末を挟んで、二つの円に手を置け。</p>
+<div class="tpl-done" id="tplDone" hidden>もしもし。届いたのは、声だけではない。<span class="tpl-doctrine" id="tplDoctrine"></span><a href="#voice-line">声の回線へ →</a></div>
+<div class="bl-controls" role="group" aria-label="開き方">
+<button type="button" class="btn secondary tpl-opt" id="tplSolo" aria-pressed="false">相手役を結社に任せる</button>
+<button type="button" class="btn secondary" id="tplReset">最初から</button>
+</div>
+<div class="bl-controls">
+<button type="button" class="btn secondary" id="tplCard" disabled>標本カードを保存（PNG）</button>
+<a class="btn secondary" id="tplShare" href="#" target="_blank" rel="noopener" aria-disabled="true">Xでシェア</a>
+</div>
+<p class="bl-feedback" id="tplFeedback" role="status" aria-live="polite"></p>
+<p class="tpl-note">※実際に二人いるかどうかは判定しないし、判定できない。一人で両手を使って開いても咎めない。一人で訪れた場合は「相手役を結社に任せる」を選べば片側が自動で灯り、記録は同格である。応答しない自由と、一人でいる自由も、この装置の仕様である。キーボードではAキーとLキーの同時押しでも開ける。名前・音声・位置情報は集めず、サーバーも使わない。記録（回数・日付・表記・開き方）はこのブラウザー内にのみ保存され、外部へ送信されない。判定・採点・順位は付けない。標本カードの保存とXシェアはあなたの操作でのみ行われ、自動投稿はしない。これは架空の秘密通信結社を演出する創作の装置である。1月1日は「今年最初の二人回線」、12月31日は「今年最後の二人回線」、11月30日（創立記念日）は「創立の日の二人回線」として表記が切り替わる（日本時間）。</p>
+</div>
+</div>
+<div class="bl-ribbon">[ TWO-PERSON LINE NOTICE ] 一人でも、二人でも。回線は、合わせた手で開く。</div>
+</div>
+</section>
+<!-- /MO-ADD87 -->
 
 <section class="section" id="black-line">
 <div class="sectionhead"><span class="num">BL /</span><h2>BLACK LINE<small>黒回線｜五つのステージ</small></h2><div class="goldline"></div></div>
@@ -2157,6 +2217,7 @@ window.__telDay = { isTelDay: isTelDay };
 <li><span class="d">2026-12-30</span><span class="e">世界の11時30分（ELEVEN-THIRTY AROUND THE WORLD）を公開。</span></li>
 <li><span class="d">2026-12-31</span><span class="e">私の三回線（MY THREE LINES）を公開。</span></li>
 <li><span class="d">2027-01-01</span><span class="e">街道回線（ROAD LINE）を公開。TIME CAPSULEの開封日選択肢を未来の日付のみに修正。</span></li>
+<li><span class="d">2027-01-02</span><span class="e">二人回線（TWO-PERSON LINE）を公開。JIN（No.013）初当直。</span></li>
 <li class="locked" id="chrFuture"><span class="d">2027-11-30</span><span class="e"><span class="lk">SIGNAL NOT YET RECEIVED</span> — 創立1周年。TIME CAPSULE の開封日。この記録は、まだ届いていない。</span></li>
 </ul>
 <div class="mo33-markwrap"><button type="button" class="mo33-mark" data-t="1" data-k="モ" aria-label="横断指令の印：年代記の印">✦</button></div>
@@ -9260,6 +9321,219 @@ document.body.appendChild(a); a.click(); document.body.removeChild(a);
 feedbackEl.textContent = '標本カードを保存した。';
 });
 render();
+})();
+</script>
+<script>
+/* === MO-ADD87 2027-01-02: TWO-PERSON LINE — open together (additions only) === */
+(function () {
+'use strict';
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function jstParts(now) {
+var j = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
+return { year: j.getFullYear(), month: j.getMonth() + 1, day: j.getDate() };
+}
+function jstKey(now) { var p = jstParts(now); return p.year + '-' + pad(p.month) + '-' + pad(p.day); }
+function labelFor(now) {
+var p = jstParts(now);
+if (p.month === 1 && p.day === 1) return '今年最初の二人回線';
+if (p.month === 12 && p.day === 31) return '今年最後の二人回線';
+if (p.month === 11 && p.day === 30) return '創立の日の二人回線';
+return '二人回線';
+}
+var DOCTRINES = ['I 呼びかけよ。声を届けることから、世界は動き始める。', 'II 沈黙を裁くな。応答する自由と、応答しない自由を尊重する。', 'III 声を奪うな。異なる声にも、耳を傾ける。', 'IV 疑うことを恐れるな。教義も始声者も、絶対ではない。', 'V 最後は笑え。深刻な世界だからこそ、ユーモアを忘れない。'];
+function doctrineFor(now) {
+var key = jstKey(now), s = 0, i;
+for (i = 0; i < key.length; i++) { var c = key.charCodeAt(i); if (c >= 48 && c <= 57) s += c - 48; }
+return DOCTRINES[s % DOCTRINES.length];
+}
+var NEED = 3000;
+window.__twoPersonLine = { labelFor: labelFor, jstKey: jstKey, doctrineFor: doctrineFor, NEED: NEED };
+var app = document.getElementById('tplApp');
+if (!app) return;
+var labelEl = document.getElementById('tplLabel');
+var foundingEl = document.getElementById('tplFounding');
+var statusEl = document.getElementById('tplStatus');
+var leftEl = document.getElementById('tplLeft');
+var rightEl = document.getElementById('tplRight');
+var fillEl = document.getElementById('tplFill');
+var countEl = document.getElementById('tplCount');
+var msgEl = document.getElementById('tplMsg');
+var doneEl = document.getElementById('tplDone');
+var doctrineEl = document.getElementById('tplDoctrine');
+var soloBtn = document.getElementById('tplSolo');
+var resetBtn = document.getElementById('tplReset');
+var cardBtn = document.getElementById('tplCard');
+var shareEl = document.getElementById('tplShare');
+var feedbackEl = document.getElementById('tplFeedback');
+var pointers = { left: {}, right: {} };
+var keys = { left: false, right: false };
+var solo = false;
+var progress = 0;
+var done = false;
+var lastTs = null;
+function countKeys(o) { var n = 0; for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) n++; return n; }
+function heldLeft() { return countKeys(pointers.left) > 0 || keys.left; }
+function heldRight() { return countKeys(pointers.right) > 0 || keys.right; }
+function effectiveRight() { return heldRight() || solo; }
+function loadLog() { try { return JSON.parse(localStorage.getItem('mo-log-v1') || '{}') || {}; } catch (e) { return {}; } }
+function saveLog(L) { try { localStorage.setItem('mo-log-v1', JSON.stringify(L)); } catch (e) {} }
+function persist() {
+var L = loadLog(), key = jstKey(new Date());
+var r = L.twoPerson && typeof L.twoPerson === 'object' ? L.twoPerson : { first: key, count: 0 };
+if (!r.first) r.first = key;
+if (typeof r.count !== 'number') r.count = 0;
+r.count += 1; r.last = key; r.lastLabel = labelFor(new Date()); r.lastMode = solo ? '相手役は結社' : '二人で';
+L.twoPerson = r; saveLog(L);
+}
+function shareHref() {
+var text = 'もしもし。' + labelFor(new Date()) + '、二人で回線を開いた。届いたのは、声だけではない。\n#MOSHIMATION_ORDER';
+return 'https://x.com/intent/post?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent('https://polishoritius.github.io/moshimation-order/#two-person-line');
+}
+function render() {
+var now = new Date(), p = jstParts(now);
+labelEl.textContent = labelFor(now);
+foundingEl.hidden = !(p.month === 11 && p.day === 30);
+leftEl.classList.toggle('held', heldLeft());
+rightEl.classList.toggle('held', heldRight());
+rightEl.classList.toggle('auto', solo && !heldRight());
+soloBtn.setAttribute('aria-pressed', solo ? 'true' : 'false');
+var pct = Math.min(100, progress / NEED * 100);
+if (window.matchMedia && window.matchMedia('(max-width:640px)').matches) {
+fillEl.style.width = '100%'; fillEl.style.height = pct + '%';
+} else {
+fillEl.style.height = '100%'; fillEl.style.width = pct + '%';
+}
+countEl.textContent = (Math.min(progress, NEED) / 1000).toFixed(1) + ' / 3.0 秒';
+doneEl.hidden = !done;
+cardBtn.disabled = !done;
+if (done) { shareEl.setAttribute('href', shareHref()); shareEl.removeAttribute('aria-disabled'); }
+else { shareEl.setAttribute('href', '#two-person-line'); shareEl.setAttribute('aria-disabled', 'true'); }
+statusEl.textContent = done ? '● LINE OPEN — MOSHI MOSHI' : (heldLeft() && effectiveRight() ? '● CONNECTING' : '● STANDBY');
+}
+function updateMsg() {
+if (done) { msgEl.textContent = '回線は開いた。合わせた手は、もう離してよい。'; return; }
+var l = heldLeft(), r = effectiveRight();
+if (l && r) msgEl.textContent = solo && !heldRight() ? '結社が相手役を務めている。そのまま押し続けよ。' : '合っている。そのまま押し続けよ。';
+else if (l || heldRight()) msgEl.textContent = '相手の回線を待っている。';
+else if (solo) msgEl.textContent = '相手役は結社が灯している。もう片方を押せ。';
+else if (progress > 0) msgEl.textContent = '回線は静かになった。合わせ直せば、続きから満ちる。';
+else msgEl.textContent = '端末を挟んで、二つの円に手を置け。';
+}
+function complete() {
+done = true; progress = NEED;
+doctrineEl.textContent = doctrineFor(new Date());
+persist();
+feedbackEl.textContent = '二人回線が開いた。標本カードを持ち帰れる。';
+updateMsg(); render();
+}
+function tick() {
+var nowTs = Date.now();
+if (lastTs === null) lastTs = nowTs;
+var dt = nowTs - lastTs;
+lastTs = nowTs;
+if (!done && heldLeft() && effectiveRight()) {
+progress += dt;
+if (progress >= NEED) { complete(); return; }
+render();
+}
+}
+setInterval(tick, 50);
+function bindCircle(el, side) {
+el.addEventListener('pointerdown', function (ev) {
+ev.preventDefault();
+pointers[side][ev.pointerId] = true;
+try { el.setPointerCapture(ev.pointerId); } catch (e) {}
+lastTs = Date.now();
+updateMsg(); render();
+});
+function release(ev) {
+if (pointers[side][ev.pointerId]) delete pointers[side][ev.pointerId];
+updateMsg(); render();
+}
+el.addEventListener('pointerup', release);
+el.addEventListener('pointercancel', release);
+el.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
+el.addEventListener('keydown', function (ev) {
+if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); if (!ev.repeat) { keys[side] = true; lastTs = Date.now(); updateMsg(); render(); } }
+});
+el.addEventListener('keyup', function (ev) {
+if (ev.key === ' ' || ev.key === 'Enter') { ev.preventDefault(); keys[side] = false; updateMsg(); render(); }
+});
+}
+bindCircle(leftEl, 'left');
+bindCircle(rightEl, 'right');
+function isTyping(ev) {
+var t = ev.target;
+if (!t) return false;
+var tag = (t.tagName || '').toLowerCase();
+return tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable;
+}
+document.addEventListener('keydown', function (ev) {
+if (ev.repeat || isTyping(ev)) return;
+var k = (ev.key || '').toLowerCase();
+if (k === 'a') { keys.left = true; lastTs = Date.now(); updateMsg(); render(); }
+else if (k === 'l') { keys.right = true; lastTs = Date.now(); updateMsg(); render(); }
+});
+document.addEventListener('keyup', function (ev) {
+var k = (ev.key || '').toLowerCase();
+if (k === 'a') { keys.left = false; updateMsg(); render(); }
+else if (k === 'l') { keys.right = false; updateMsg(); render(); }
+});
+document.addEventListener('visibilitychange', function () {
+if (document.hidden) { pointers.left = {}; pointers.right = {}; keys.left = false; keys.right = false; updateMsg(); render(); }
+});
+soloBtn.addEventListener('click', function () {
+solo = !solo;
+lastTs = Date.now();
+feedbackEl.textContent = solo ? '相手役を結社に任せた。片側は自動で灯る。記録は同格である。' : '相手役を戻した。二人で合わせて開こう。';
+updateMsg(); render();
+});
+resetBtn.addEventListener('click', function () {
+progress = 0; done = false;
+feedbackEl.textContent = '最初から。前の開通は、失敗ではない。';
+updateMsg(); render();
+});
+function drawCard() {
+var canvas = document.createElement('canvas'); canvas.width = 1200; canvas.height = 630;
+var ctx = canvas.getContext('2d');
+ctx.fillStyle = '#0a0908'; ctx.fillRect(0, 0, 1200, 630);
+var grad = ctx.createRadialGradient(600, 0, 60, 600, 0, 900);
+grad.addColorStop(0, 'rgba(201,162,39,0.28)'); grad.addColorStop(1, 'rgba(201,162,39,0)');
+ctx.fillStyle = grad; ctx.fillRect(0, 0, 1200, 630);
+ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 3; ctx.strokeRect(36, 36, 1128, 558);
+ctx.strokeStyle = 'rgba(197,164,94,0.45)'; ctx.lineWidth = 1; ctx.strokeRect(52, 52, 1096, 526);
+ctx.textAlign = 'center';
+ctx.fillStyle = '#9a8a68'; ctx.font = '26px Georgia, serif';
+ctx.fillText('M O S H I M A T I O N   O R D E R', 600, 104);
+ctx.fillStyle = '#e8c85a'; ctx.font = 'bold 50px sans-serif';
+ctx.fillText(labelFor(new Date()), 600, 168);
+ctx.fillStyle = '#c5bba7'; ctx.font = '24px sans-serif';
+ctx.fillText(jstKey(new Date()) + ' ― 11.30 MHz', 600, 210);
+ctx.strokeStyle = '#e8c85a'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+ctx.beginPath(); ctx.moveTo(330, 340); ctx.lineTo(870, 340); ctx.stroke();
+[330, 870].forEach(function (x) {
+ctx.beginPath(); ctx.arc(x, 340, 78, 0, Math.PI * 2);
+ctx.fillStyle = '#171410'; ctx.fill();
+ctx.strokeStyle = '#c9a227'; ctx.lineWidth = 4; ctx.stroke();
+ctx.beginPath(); ctx.arc(x, 340, 14, 0, Math.PI * 2);
+ctx.fillStyle = '#e8c85a'; ctx.fill();
+});
+ctx.fillStyle = '#fff3c4'; ctx.font = 'bold 32px sans-serif';
+ctx.fillText('もしもし。届いたのは、声だけではない。', 600, 486);
+ctx.fillStyle = '#9a8a68'; ctx.font = '21px sans-serif';
+ctx.fillText(doctrineFor(new Date()), 600, 540);
+return canvas;
+}
+cardBtn.addEventListener('click', function () {
+if (!done) return;
+var canvas = drawCard();
+var a = document.createElement('a');
+a.download = 'two-person-line-' + jstKey(new Date()) + '.png';
+a.href = canvas.toDataURL('image/png');
+document.body.appendChild(a); a.click(); document.body.removeChild(a);
+feedbackEl.textContent = '標本カードを保存した。';
+});
+updateMsg(); render();
 })();
 </script>
 </body></html>
